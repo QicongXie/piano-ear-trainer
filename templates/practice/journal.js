@@ -1,11 +1,11 @@
 // 每道题由练习模块在首次提交时写一次。旧版总分缺少逐题条件，不在此推算。
 const JOURNAL_GAMES = {
-    training: '单音听辨', direction: '偏高偏低', same: '是否相同', closer: '谁更准',
+    training: '单音听辨', direction: '音高判断（二选一）', ternary: '音高判断（三选一）', closer: '谁更准',
     tuning: '调准练习', melody: '听音接龙', sort: '音高排序', interval: '音程挑战',
-    deviation: '音程微偏差', detect: '旋律找错',
+    deviation: '音程微偏差', detect: '旋律找错', same: '旧版同异（归档）',
 };
 const JOURNAL_AXES = [
-    ['音高识别', 'training'], ['微小音差', 'direction'], ['音准调整', 'tuning'],
+    ['音高识别', 'training'], ['微小音差', 'direction', 'ternary'], ['音准调整', 'tuning'],
     ['音高记忆', 'melody'], ['音程感知', 'deviation'], ['旋律音准', 'detect'],
 ];
 const JOURNAL_LIMIT = 320;
@@ -21,12 +21,19 @@ function getPracticeStats(game) {
 
 function clearPracticeLog(game) { delete practiceLog[game]; }
 
+function validJournalError(game, row) {
+    if (game !== 'ternary') return row.error === undefined;
+    if (row.offset === undefined || row.equal !== (row.offset === 0)) return false;
+    if (row.ok) return row.error === undefined;
+    return row.equal ? row.error === 'falseAlarm' : ['miss', 'reverse'].includes(row.error);
+}
+
 function validPracticeLog(data) {
     const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
     const count = v => Number.isSafeInteger(v) && v >= 0 && v < Number.MAX_SAFE_INTEGER;
     const text = (v, n) => typeof v === 'string' && v.length <= n && !/[\x00-\x1f<>]/.test(v);
     const keys = (v, allowed) => record(v) && Object.keys(v).every(k => allowed.includes(k));
-    const rowKeys = ['t','ok','replay','lo','hi','d','v','hint','side','equal','residual','offset'];
+    const rowKeys = ['t','ok','replay','lo','hi','d','v','hint','side','equal','residual','offset','error'];
     const validRow = r => keys(r, rowKeys) && count(r.t) && r.t <= 8640000000000000 &&
         typeof r.ok === 'boolean' && typeof r.replay === 'boolean' &&
         count(r.lo) && count(r.hi) && r.lo >= 21 && r.lo <= r.hi && r.hi <= 108 &&
@@ -39,7 +46,8 @@ function validPracticeLog(data) {
         if (!Object.hasOwn(JOURNAL_GAMES, id) || !keys(value, ['total','correct','streak','rows'])) return false;
         const { total, correct, streak, rows } = value;
         if (![total, correct, streak].every(count) || correct > total || streak > correct ||
-            !Array.isArray(rows) || rows.length !== Math.min(total, JOURNAL_LIMIT) || !rows.every(validRow)) return false;
+            !Array.isArray(rows) || rows.length !== Math.min(total, JOURNAL_LIMIT) ||
+            !rows.every(row => validRow(row) && validJournalError(id, row))) return false;
         const hits = rows.filter(r => r.ok).length;
         return hits <= correct && rows.length - hits <= total - correct &&
             rows.slice(rows.length - Math.min(rows.length, streak)).every(r => r.ok) &&
@@ -68,7 +76,7 @@ function journalHints() {
 }
 
 function logPractice(game, correct, details = {}) {
-    if (!Object.hasOwn(JOURNAL_GAMES, game) || typeof correct !== 'boolean') return;
+    if (game === 'same' || !Object.hasOwn(JOURNAL_GAMES, game) || typeof correct !== 'boolean') return;
     const { low, high, valid } = readGameRange();
     if (!valid) return;
     const value = id => document.getElementById(id)?.value;
@@ -81,6 +89,8 @@ function logPractice(game, correct, details = {}) {
     if (typeof details.equal === 'boolean') row.equal = details.equal;
     if (Number.isFinite(details.residual) && details.residual >= 0 && details.residual <= 100) row.residual = details.residual;
     if (Number.isFinite(details.offset) && Math.abs(details.offset) <= 100) row.offset = details.offset;
+    if (game === 'ternary' && !correct) row.error = details.error;
+    if (!validJournalError(game, row)) return;
 
     const state = practiceLog[game] ??= { total: 0, correct: 0, streak: 0, rows: [] };
     state.total++;
@@ -105,7 +115,7 @@ function journalGroups(game) {
         if (!groups.has(key)) {
             const range = gameNoteName(row.lo) + ' 至 ' + gameNoteName(row.hi);
             const label = [row.d, row.hint, range, row.v].filter(Boolean).join(' · ');
-            groups.set(key, { key, label, rows: [] });
+            groups.set(key, { game, key, label, rows: [] });
         }
         groups.get(key).rows.push(row);
     }
@@ -121,12 +131,13 @@ function journalWindow(rows) {
 }
 
 function journalProfileAxes() {
-    return JOURNAL_AXES.map(([name, game]) => {
-        const groups = journalGroups(game);
+    return JOURNAL_AXES.map(([name, ...games]) => {
+        // 同一轴可以有多种题型。先各自分组，再选一个档位，避免合并二选一和三选一的成绩。
+        const groups = games.flatMap(journalGroups).sort((a,b) => b.rows.at(-1).t - a.rows.at(-1).t);
         // 优先有完整两组、其次一组、最后最近练过的档位。比较的两组始终来自同一个档位。
         const group = groups.find(g => g.rows.length >= 2 * JOURNAL_WINDOW)
             || groups.find(g => g.rows.length >= JOURNAL_WINDOW) || groups[0];
-        return { name, game, group, ...journalWindow(group?.rows || []) };
+        return { name, game: group?.game || games[0], group, ...journalWindow(group?.rows || []) };
     });
 }
 
@@ -197,7 +208,7 @@ function renderJournalProfile() {
          <div class="journal-grid journal-axes">
             ${full ? journalRadar(axes) + '<div>' + list + '</div>' : list}
          </div>
-         <p class="journal-note">每项取一个代表练习，调准看达标率，其他看正确率。按相同条件累计，优先展示有两组记录、其次有一组记录的最近档位。六项各满 20 题后显示雷达图，各满 40 题后叠加前一组。其他玩法可在历史曲线中查看。</p>`;
+         <p class="journal-note">调准看达标率，其他看正确率。音高判断的二选一和三选一分开统计。各项优先选同条件满 40 题、其次满 20 题的档位，同等条件选最近练过的。六项各满 20 题显示雷达图，各满 40 题叠加前一组。</p>`;
 }
 
 // 趋势以每题为横轴，显示截至该题最近 20 次同条件作答的正确率。
@@ -227,7 +238,11 @@ function journalBreakdown(game, rows) {
         return part.length ? label + ' ' + journalHits(part) + ' / ' + part.length : '';
     };
     const lines = [split(r => !r.replay,'未重听'), split(r => r.replay,'重听后')];
-    if (game === 'same') {
+    if (game === 'ternary') {
+        const count = code => rows.filter(r => r.error === code).length;
+        lines.push('方向判反 ' + count('reverse') + ' 题', '漏判 ' + count('miss') + ' 题',
+            '误报 ' + count('falseAlarm') + ' 题');
+    } else if (game === 'same') {
         const errors = (equal, label) => {
             const group = rows.filter(r => r.equal === equal);
             return group.length ? label + ' ' + (group.length - journalHits(group)) + ' / ' + group.length : '';
@@ -262,7 +277,16 @@ function journalDays(rows, tuning) {
         ).join('')}</details>`;
 }
 
+// 部分旧备份仅有同异题累计成绩，没有可供绘制曲线的逐题记录。
+function legacySameStats() {
+    if (practiceLog.same?.total) return practiceLog.same;
+    return typeof pitchCounters !== 'undefined' ? pitchCounters.same : null;
+}
+
 function renderJournalHistory(game, groupKey) {
+    const archive = game === 'same';
+    document.getElementById('journalResume').hidden = archive;
+    document.getElementById('journalClear').textContent = archive ? '清空旧版同异记录' : '重置这项练习';
     const choices = document.getElementById('journalCondition');
     const summary = document.getElementById('journalSummary');
     const groups = journalGroups(game);
@@ -272,6 +296,12 @@ function renderJournalHistory(game, groupKey) {
     for (const g of groups) choices.add(new Option(g.label + ' · ' + g.rows.length + ' 题', g.key));
     if (!selected) {
         choices.add(new Option('暂无同条件记录', ''));
+        if (archive) {
+            const stats = legacySameStats();
+            summary.textContent = stats?.total ? '旧版同异练习共 ' + stats.total + ' 题，答对 ' + stats.correct +
+                ' 题。仅有累计成绩，未计入新玩法。' : '暂无旧版同异记录。';
+            return;
+        }
         summary.innerHTML = '<p class="journal-highlight">还没有逐题记录。完成一道练习就能看到表现，旧版成绩仍保留在原练习中。</p>';
         return;
     }
@@ -322,7 +352,6 @@ function journalShow(tab, game, groupKey) {
 function journalBind(root) {
     const menu = document.getElementById('journalGame');
     const choices = document.getElementById('journalCondition');
-    for (const [id, name] of Object.entries(JOURNAL_GAMES)) menu.add(new Option(name, id));
     menu.onchange = () => renderJournalHistory(menu.value);
     choices.onchange = () => renderJournalHistory(menu.value, choices.value);
     root.addEventListener('click', event => {
@@ -336,7 +365,7 @@ function journalBind(root) {
             journalShow('history', journalDetail, axis?.group?.key);
             menu.focus();
         }
-        if (button.id === 'journalResume') openPractice(menu.value);
+        if (button.id === 'journalResume' && menu.value !== 'same') openPractice(menu.value);
         if (button.id === 'journalClear' && resetPractice(menu.value)) enterJournal('history', menu.value);
     });
     root.dataset.bound = 'yes';
@@ -358,7 +387,13 @@ function enterJournal(tab = 'profile', game) {
         }
     }
     document.getElementById('journalToday').textContent = '今日已练 ' + (clipped ? '至少 ' : '') + count + ' 题';
-    document.getElementById('journalGame').value = game || lastGame;
+    const menu = document.getElementById('journalGame');
+    menu.replaceChildren();
+    const showArchive = Boolean(legacySameStats()?.total);
+    for (const [id, name] of Object.entries(JOURNAL_GAMES)) {
+        if (id !== 'same' || showArchive) menu.add(new Option(name, id));
+    }
+    menu.value = game && (game !== 'same' || showArchive) ? game : lastGame;
     journalShow(tab);
 }
 

@@ -101,24 +101,86 @@ test('three equal-length notes must finish before scoring; comparison stays hidd
     assert.equal(events[1].replay, false);
 });
 
-test('skipping or leaving does not change difficulty or count; same / different logs misses and false alarms separately', () => {
+test('ternary draws low, equal and high evenly; binary always plays a non-zero deviation', () => {
+    const {run} = harness();
+    const result = run(`(() => {
+        const counts = [0,0,0];
+        for (let i=0; i<300; i++) {
+            Math.random = () => (i+.5)/300;
+            const [delta] = makePitchOffsets('ternary', 20);
+            if (Math.abs(makePitchOffsets('direction',20)[0]) !== 20) return null;
+            counts[delta / 20 + 1]++;
+        }
+        return counts;
+    })()`);
+    assert.deepEqual(Array.from(result),[100,100,100]);
+});
+
+test('toggle retires the question, restores settings and keeps two difficulty tracks independent', () => {
     const {run, get, finish, timers, events} = harness();
-    run("startPitch('same'); setPitchSubMode('direction')");
+    run("startPitch('direction'); setPitchSubMode('ternary'); answerPitchOption(1)");
     assert.equal(timers.size, 0);
-    run("Math.random = () => .01; startPitch('same')");
+    assert.equal(events.length,0);
+    assert.equal(get('pitchIncludeSame').checked,true);
+    run("Math.random = () => .5; startPitch('ternary')");
     finish();
-    run("answerPitchOption(0); lastPitchQuestionAt=0; newPitchQuestion(); lastPitchQuestionAt=0; newPitchQuestion()");
-    assert.equal(run('pitchCounters.same.streak'), 1);
-    assert.equal(run('pitchTracks.same.ladderIdx'), 2);
+    run("answerPitchOption(1); lastPitchQuestionAt=0; newPitchQuestion(); lastPitchQuestionAt=0; newPitchQuestion()");
+    assert.equal(run('pitchCounters.ternary.streak'),1);
+    assert.equal(run('pitchTracks.ternary.ladderIdx'),2);
+    run("setPitchSubMode('closer'); const p = snapshotPitchProgress(); setPitchSubMode('direction'); restorePitchProgress(p)");
+    assert.equal(run('pitchJudgmentMode()'),'ternary');
+    assert.equal(run('pitchTracks.direction.ladderIdx'),0);
+    assert.equal(run('pitchCounters.direction.total'),0);
+    run("setPitchSubMode('direction')");
+    assert.equal(get('pitchIncludeSame').checked,false);
+    assert.equal(events.length,1);
+});
+
+test('three answer keys distinguish wrong direction, missed difference and false alarm exactly once', () => {
+    const {run, finish, events, get} = harness();
+    const press = code => run("handlePitchKey({code:'" + code + "',preventDefault(){}})");
+    for(const [cents, key] of [[-50,'Digit3'],[50,'Digit2'],[0,'Digit1'],[-50,'KeyF'],[50,'KeyD'],[0,'KeyG']]){
+        run("makePitchOffsets=()=>[" + cents + ",0]; startPitch('ternary')");
+        press(key);
+        finish();
+        press(key);
+        press(key);
+    }
+    assert.deepEqual(events.map(e=>e.error),['reverse','miss','falseAlarm',undefined,undefined,undefined]);
+    assert.deepEqual(events.map(e=>e.ok),[false,false,false,true,true,true]);
+    assert.match(get('pitchSubStats').textContent,/方向相反 1.*漏判 1.*误报 1/);
+    assert.equal(run('pitchCounters.ternary.total'),6);
+    run("const saved=parseProgress(JSON.stringify(getProgressState()));clearPitchStats('ternary')");
+    assert.equal(run('pitchErrors.falseAlarm'),0);
+    run('restorePitchProgress(saved.pitch)');
+    assert.equal(run('pitchErrors.miss'),1);
+    assert.equal(run('pitchErrors.reverse'),1);
+    run("startPitch('direction')");
     finish();
-    run("answerPitchOption(1); Math.random = () => .91; startPitch('same')");
-    finish();
-    run('answerPitchOption(0)');
-    assert.deepEqual(events.map(e => [e.ok,e.equal]), [[true,true],[false,true],[false,false]]);
-    assert.match(get('pitchSubStats').textContent, /漏判 1 \/ 1.*误报 1 \/ 2/);
-    assert.equal(run('pitchCounters.same.total'), 3);
-    assert.equal(run('pitchTracks.direction.ladderIdx'), 0);
-    assert.equal(run('pitchCounters.direction.total'), 0);
+    run("answerPitchOption(2)");
+    assert.equal(events.length,6);
+});
+
+test('old same/different backups archive without becoming three-choice history', () => {
+    const {run} = harness();
+    run(`
+        const prev = snapshotPitchProgress();
+        delete prev.ternary;
+        delete prev.includeSame;
+        prev.subMode = 'same';
+        prev.same.counters = {correct:3,wrong:1,total:4,streak:1};
+        prev.same.jndHistory = [50,30,20,12];
+        prev.same.ladderIdx = 5;
+        restorePitchProgress(parseProgress(JSON.stringify({version:2, pitch:prev})).pitch);
+    `);
+    assert.equal(run('pitchJudgmentMode()'),'direction');
+    assert.equal(run('pitchSubMode'),'direction');
+    assert.equal(run('pitchCounters.same.total'),4);
+    assert.equal(run('pitchCounters.ternary.total'),0);
+    assert.equal(run('pitchTracks.ternary.ladderIdx'),0);
+    assert.equal(run('snapshotPitchProgress().same.jndHistory.length'),4);
+    assert.throws(()=>run('parseProgress(JSON.stringify({pitch:{includeSame:"false"}}))'));
+    assert.throws(()=>run('const invalid=snapshotPitchProgress();invalid.ternary.errors.miss++;parseProgress(JSON.stringify({pitch:invalid}))'));
 });
 
 test('staircases persist independently, require 3/4/5 successes to unlock 4/3/2 cents and reset individually', () => {
@@ -127,8 +189,8 @@ test('staircases persist independently, require 3/4/5 successes to unlock 4/3/2 
     finish();
     run("answerPitchOption(pitchTargetCents > 0 ? 0 : 1)");
     run(`
-        function hit(count) { while (count--) advancePitchTrack('same', true); }
-        function at() { return PITCH_CENTS_LADDER[pitchTracks.same.ladderIdx]; }
+        function hit(count) { while (count--) advancePitchTrack('ternary', true); }
+        function at() { return PITCH_CENTS_LADDER[pitchTracks.ternary.ladderIdx]; }
         hit(5)
     `);
     for (const [n, before, after] of [[3,5,4],[4,4,3],[5,3,2]]) {
@@ -137,7 +199,7 @@ test('staircases persist independently, require 3/4/5 successes to unlock 4/3/2 
         run("restorePitchProgress(parseProgress(JSON.stringify(getProgressState())).pitch); hit(1)");
         assert.equal(run('at()'), after);
     }
-    run("clearPitchStats('same')");
+    run("clearPitchStats('ternary')");
     assert.equal(run('at()'), 50);
     assert.equal(run('pitchTracks.direction.ladderIdx'), 2);
     assert.equal(run('pitchCounters.direction.total'), 1);

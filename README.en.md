@@ -5,7 +5,7 @@
   <b>English</b>
 </p>
 
-Train note recognition, fine pitch discrimination, tuning and melodic intonation with Salamander Grand Piano samples. In 1.1, practice at your own pace, replay questions and follow your progress without a separate exam. The interface is in Simplified Chinese.
+Train note recognition, fine pitch discrimination, tuning and melodic intonation with Salamander Grand Piano samples. Version 1.2 brings Higher or Lower and Same or Different together under **音高判断 (Pitch Judgment)**. Enable **包含相同音 (Include matching notes)** to choose lower, same or higher. The interface is in Simplified Chinese.
 
 ## 🌐 Live Demo
 
@@ -13,7 +13,7 @@ No installation needed — open and play (static build on GitHub Pages):
 
 **👉 https://qicongxie.github.io/piano-ear-trainer/**
 
-This guide covers the 1.1 source. The live site updates only after deployment from the publishing branch.
+This guide covers the 1.2 source. The live site updates only after deployment from the publishing branch.
 
 ## 📸 Screenshots
 
@@ -21,7 +21,7 @@ This guide covers the 1.1 source. The live site updates only after deployment fr
 
 ![Ear-training interface and mini-games menu](docs/screenshot-desktop-practice.jpg)
 
-## ✨ Practice in 1.1
+## ✨ Practice in 1.2
 
 Use the top bar for **Ear Training, Free Play, Mini-games and My Records**. Set the range in Ear Training (A0 to C8, default C4 to A6). Games ask you to widen a range that is too narrow. Free Play always offers all 88 keys.
 
@@ -31,7 +31,7 @@ Use the top bar for **Ear Training, Free Play, Mini-games and My Records**. Set 
 
 | Menu | Activities |
 |---|---|
-| 微分音听辨 · Fine pitch | **Higher or Lower** asks about the second note. In **Same or Different**, about half the pairs are identical. Track misses and false alarms separately. **Which Is Closer?** plays a reference, A and B. Pick the closer note and compare results for candidates on the same or opposite sides of the reference. |
+| 微分音听辨 · Fine pitch | **Pitch Judgment** asks how the second note compares to the reference. You can include notes of the same pitch. **Which Is Closer?** plays a reference, A and B. Pick the closer note and compare results for candidates on the same or opposite sides of the reference. |
 | 调准练习 · Tuning | The slider starts in the middle. The target starts 15 to 40 cents sharp or flat. Play the notes separately or together to hear beats. Adjust in 0.25-cent steps or use the 1-cent buttons. Finish within 5 cents to meet the goal. |
 | 音高记忆 · Pitch memory | **Melody Memory** grows from three to eight notes. Reproduce the sequence using up to five keys. **Pitch Sort** asks you to order three to five cards from low to high by dragging or selecting and using arrows. Choose distinct keys or small shifts of one key. |
 | 音程训练 · Intervals | **Interval Challenge** has five questions. The first three ascend and the last two may descend. **Interval Intonation** plays an ascending or descending perfect fourth, fifth or octave. Judge the second note relative to its target as flat, in tune or sharp. |
@@ -39,14 +39,17 @@ Use the top bar for **Ear Training, Free Play, Mini-games and My Records**. Set 
 
 ### Fine pitch scoring
 
-One semitone equals 100 cents. Each fine pitch activity tracks difficulty, accuracy and streak independently. Listen before answering, replay freely and skip an unanswered question without losing a streak or difficulty level.
+One semitone equals 100 cents. Two-choice Pitch Judgment, three-choice Pitch Judgment and Which Is Closer each track difficulty, accuracy and streak independently. You can reset each separately. Listen before answering, replay freely and skip an unanswered question without losing a streak or difficulty level.
 
-- Higher or Lower and Same or Different start at 50 cents. Which Is Closer starts at 40 cents. Its difficulty is the gap between the two absolute distances from the reference. If A is 25 cents flat and B is 15 cents sharp, B is closer by 10 cents.
+- **Pitch Judgment** starts with **包含相同音 (Include matching notes)** off. Choose higher or lower. Turn the option on for an equal chance of lower, same and higher. At 10 cents, for example, the second note can be −10, 0 or +10 cents from the reference. Both variants start at 50 cents. Your browser remembers the setting.
+- **Three-choice errors** distinguish reversed direction, misses (choosing same when the pitch changed) and false alarms (choosing higher or lower when the pitch stayed the same).
+- **Which Is Closer?** starts at 40 cents. Its difficulty is the gap between the two absolute distances from the reference. If A is 25 cents flat and B is 15 cents sharp, B is closer by 10 cents.
 - Before your first miss, each correct answer advances two levels down to a limit of 5 cents. After that, two consecutive correct answers usually advance one level. Entering the 4-, 3- and 2-cent levels requires streaks of 3, 4 and 5 respectively. A miss moves you back one level. The smallest correct difference records a single past success.
 
 ### My Records
 
-- **Six-axis profile** uses single notes, Higher or Lower, Tuning, Melody Memory, Interval Intonation and Melody Check. It shows tuning goal rates and answer accuracy for the other tasks. Sessions accumulate across days under matching conditions. Early results show raw counts. A radar chart appears at 20 questions on every axis. At 40 on each, it compares the latest 20 with the previous 20. Each question contributes to at most one axis.
+- **Six-axis profile** uses single notes, Pitch Judgment, Tuning, Melody Memory, Interval Intonation and Melody Check. The fine-pitch axis uses one eligible group of two-choice or three-choice results at a time, keeping the two variants separate. The chart shows tuning goal rates and answer accuracy for the other tasks. Sessions accumulate across days under matching conditions. Early results show raw counts. A radar chart appears at 20 questions on every axis. At 40 on each, it compares the latest 20 with the previous 20. Each question contributes to at most one axis.
+- **Previous records** from Higher or Lower carry over to two-choice Pitch Judgment. Same or Different results remain in a separate archive and are excluded from three-choice scores and the profile.
 - **History** filters by activity and practice conditions. Compare first-listen and replayed answers. Only the first submission counts. Each activity retains its latest 320 detailed entries and cumulative totals. You can reset an activity separately.
 - **Backup** exports or imports JSON. Export first as importing replaces local settings and scores. Older scores without individual question details stay with their original exercises. Combined legacy scores remain archived. If the backup omits the Melody Memory best round count, the local record is retained.
 
@@ -63,8 +66,8 @@ Piano samples load on demand by velocity layer. If a sample fails to load, use t
 | Mode | Keys |
 |---|---|
 | Ear Training | `A` new · `S` replay · `D` play reference · `F` reveal answer |
-| Fine pitch · Higher or Lower | `A` new · `S` replay · `D` higher · `F` lower |
-| Fine pitch · Same or Different | `A` new · `S` replay · `D` same · `F` different |
+| Pitch Judgment · Two choices | `A` new · `S` replay · `D` higher · `F` lower |
+| Pitch Judgment · Three choices | **`1` lower · `2` same · `3` higher** (left to right). `A` new · `S` replay. Alternative keys are `D` higher · `F` lower · `G` same. |
 | Fine pitch · Which Is Closer? | `A` new · `S` replay · `D` choose A · `F` choose B |
 | Tuning | `A` new · `S` tune down · `D` tune up · `F` confirm · `Z` replay reference · `X` preview adjusted · `C` play both |
 | Free Play | Lower range: `Z X C V B N M , . /` (white), `S D G H J L ;` (black). Upper: `Q W E R T Y U I O P` (white), `2 3 4 6 7 9 0` (black). Shift range with `[` / `]`. |

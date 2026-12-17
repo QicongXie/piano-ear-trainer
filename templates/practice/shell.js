@@ -4,8 +4,8 @@ function isExtraMode(mode) {
 }
 
 function openPractice(game) {
-    if (!Object.hasOwn(JOURNAL_GAMES, game)) return;
-    if (['direction', 'same', 'closer', 'tuning'].includes(game)) switchMode('pitch', game);
+    if (!Object.hasOwn(JOURNAL_GAMES, game) || game === 'same') return;
+    if (PITCH_MODES.includes(game)) switchMode('pitch', game);
     else switchMode(game);
 }
 
@@ -31,7 +31,7 @@ function resetPractice(game) {
     if (game === 'training') {
         clearTrainingStats();
         if (currentMode === 'training') resetQuestion();
-    } else if (['direction','same','closer','tuning'].includes(game)) {
+    } else if (Object.hasOwn(pitchCounters, game)) {
         clearPitchStats(game);
     } else if (game === 'melody') {
         stopMelody();

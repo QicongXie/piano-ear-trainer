@@ -102,3 +102,24 @@ button,summary,.mode-tab { transition-property:background-color,color,box-shadow
     #pitchPanel .pitch-bottom {font-size:13px}
     .status-bar .score-display {align-items:center}
 }
+
+/* 音高判断：切换是否出现相同音，两种难度和成绩分别保留。 */
+.pitch-tools #pitchSameControl { gap: 9px; color: #f2f6ff; font-size: 15px; font-weight: 550; }
+.pitch-tools #pitchIncludeSame {
+    appearance:none; -webkit-appearance:none; width:40px; height:24px; padding:0;
+    border:1px solid #8ca1bf; border-radius:20px; background:#334663;
+    cursor:pointer; display:grid; align-items:center; flex:none;
+}
+#pitchIncludeSame::before {
+    content:''; width:16px; height:16px; border-radius:50%; background:#fff;
+    transform:translateX(3px); transition:transform .14s;
+}
+.pitch-tools #pitchIncludeSame:checked {background:#de355b; border-color:#ff809e}
+#pitchIncludeSame:checked::before {transform:translateX(19px)}
+.pitch-tools > span { margin-left:auto; }
+@media(max-width:620px) {
+    #pitchSameControl:not([hidden]) ~ span {flex-basis:100%; margin-bottom:6px;}
+    #pitchSameControl:not([hidden]) + label {margin-left:auto;}
+    #pitchPanel .pitch-answers button {font-size:15px; padding-inline:3px;}
+    #pitchPanel .pitch-tools #pitchSameControl {font-size:14px; gap:6px;}
+}

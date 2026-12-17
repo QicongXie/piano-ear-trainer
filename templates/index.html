@@ -982,11 +982,15 @@
                     <span class="pitch-badge"><span id="pitchStatLabel1">当前难度</span>　<b id="pitchStatVal1">50 音分</b></span>
                 </div>
                 <div class="practice-tabs" id="pitchTabs" role="group" aria-label="微分音听辨玩法">
-                    <button id="pitchTabDirection" data-pitch-tab="direction" onclick="switchMode('pitch','direction')">偏高偏低</button>
-                    <button id="pitchTabSame" data-pitch-tab="same" onclick="switchMode('pitch','same')">是否相同</button>
+                    <button id="pitchTabDirection" data-pitch-tab="direction" onclick="switchMode('pitch', pitchJudgmentMode())">音高判断</button>
                     <button id="pitchTabCloser" data-pitch-tab="closer" onclick="switchMode('pitch','closer')">谁更准</button>
                 </div>
                 <div class="pitch-tools">
+                    <label id="pitchSameControl">
+                        <input type="checkbox" id="pitchIncludeSame" role="switch" aria-controls="pitchAnsDirection"
+                               onchange="setPitchSubMode(this.checked ? 'ternary' : 'direction')">
+                        包含相同音
+                    </label>
                     <label><input type="checkbox" id="smartPitchWeight" checked> 薄弱音区优先</label>
                     <span><span id="pitchStatLabel2">历史最小答对值</span>　<b id="pitchStatVal2">–</b></span>
                 </div>
@@ -1009,6 +1013,7 @@
                     <div class="pitch-answers" id="pitchAnsDirection">
                         <button id="pitchAnswerFirst" class="pitch-ans-btn" onclick="answerPitchOption(0)" disabled><span></span><kbd>D</kbd></button>
                         <button id="pitchAnswerSecond" class="pitch-ans-btn" onclick="answerPitchOption(1)" disabled><span></span><kbd>F</kbd></button>
+                        <button id="pitchAnswerThird" class="pitch-ans-btn" onclick="answerPitchOption(2)" disabled hidden><span></span><kbd>3</kbd></button>
                     </div>
                     <div id="pitchTuning" hidden>
                         <div class="pitch-tuning-actions" style="margin-top:10px">
@@ -1109,7 +1114,7 @@
         {% include 'practice/newgames.html' %}
         {% include 'practice/journal.html' %}
         <footer class="piano-credit">
-            钢琴练耳 1.1　·　<a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html" target="_blank" rel="noopener noreferrer">Salamander Grand Piano V3</a>　·　Alexander Holm
+            钢琴练耳 1.2　·　<a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html" target="_blank" rel="noopener noreferrer">Salamander Grand Piano V3</a>　·　Alexander Holm
         </footer>
     </div>
 
@@ -1196,9 +1201,10 @@ let resultHistory = [];     // 每题结果序列(1对/0错)，用于绘制进�
 
 // 三个听辨玩法共用阶梯规则，独立保存进度和每题出题档位。
 const PITCH_CENTS_LADDER = [50, 40, 30, 25, 20, 15, 12, 10, 8, 6, 5, 4, 3, 2];
-const PITCH_MODES = ['direction', 'same', 'closer', 'tuning'];
+// The old same/different mode is read-only and never contributes to three-choice scores.
+const PITCH_MODES = ['direction', 'ternary', 'closer', 'tuning'];
 const PITCH_OPTIONS = {
-    direction: ['偏高', '偏低'], same: ['相同', '不同'], closer: ['A 更准', 'B 更准']
+    direction: ['偏高', '偏低'], ternary: ['偏低', '相同', '偏高'], closer: ['A 更准', 'B 更准']
 };
 function emptyPitchTrack(mode) {
     // 谁更准的两个距离均在 5 至 50 音分内，距离差最多取 40 音分档。
@@ -1206,10 +1212,14 @@ function emptyPitchTrack(mode) {
         minJnd: null, jndHistory: [] };
 }
 function emptyPitchCounters() { return { correct: 0, wrong: 0, total: 0, streak: 0 }; }
-const pitchCounters = Object.fromEntries(PITCH_MODES.map(k => [k, emptyPitchCounters()]));
-const pitchTracks = Object.fromEntries(Object.keys(PITCH_OPTIONS).map(k => [k, emptyPitchTrack(k)]));
+const pitchCounters = Object.fromEntries([...PITCH_MODES, 'same'].map(k => [k, emptyPitchCounters()]));
+const pitchTracks = Object.fromEntries([...Object.keys(PITCH_OPTIONS), 'same'].map(k => [k, emptyPitchTrack(k)]));
 const pitchGroups = { same: emptyPitchCounters(), closer: emptyPitchCounters() }; // 分别记录相同题、同侧题；另一类由总数求差。
 let pitchSubMode = 'direction';
+let pitchIncludeEqual = false;
+function pitchJudgmentMode() { return pitchIncludeEqual ? 'ternary' : 'direction'; }
+function emptyPitchErrors() { return { reverse: 0, miss: 0, falseAlarm: 0 }; }
+let pitchErrors = emptyPitchErrors();
 let pitchNoteStats = {};
 let pitchLegacyCombined = null;
 let pitchBestResidual = null;
@@ -2629,8 +2639,14 @@ function handlePitchKey(e) {
     if (e.code === 'KeyA') { e.preventDefault(); newPitchQuestion(); return; }
     if (pitchSubMode !== 'tuning') {
         if (e.code === 'KeyS') { e.preventDefault(); replayPitch(); return; }
-        if (e.code === 'KeyD') { e.preventDefault(); answerPitchOption(0); return; }
-        if (e.code === 'KeyF') { e.preventDefault(); answerPitchOption(1); return; }
+        // Number keys correspond to screen order. Keep the original D/F directions.
+        const shortcuts = pitchSubMode === 'ternary'
+            ? { Digit1:0, Digit2:1, Digit3:2, Numpad1:0, Numpad2:1, Numpad3:2, KeyF:0, KeyG:1, KeyD:2 }
+            : { KeyD:0, KeyF:1 };
+        if (Object.hasOwn(shortcuts, e.code)) {
+            e.preventDefault();
+            answerPitchOption(shortcuts[e.code]);
+        }
     } else { // tuning
         if (e.code === 'KeyS') { e.preventDefault(); nudgeTune(-1);       return; } // 调低
         if (e.code === 'KeyD') { e.preventDefault(); nudgeTune(1);        return; } // 调高
@@ -2945,7 +2961,7 @@ function bindSettingsPersistence() {
 
 const PITCH_SUBMODE_DESC = {
     direction: '第二个音比基准音偏高还是偏低？',
-    same: '两次播放的音高相同吗？',
+    ternary: '第二个音比基准音偏低、相同，还是偏高？',
     closer: '先听基准音，再听 A 和 B。哪个离基准音更近？',
     tuning: '把调整音调到与基准音一致'
 };
@@ -2959,18 +2975,22 @@ function setPitchText(id, value) {
 function setPitchSubMode(mode, persist = true) {
     if (!PITCH_MODES.includes(mode)) return;
     pitchSubMode = mode;
+    const judgment = mode === 'direction' || mode === 'ternary';
+    if (judgment) pitchIncludeEqual = mode === 'ternary';
+    const toggle = document.getElementById('pitchIncludeSame');
+    if (toggle) toggle.checked = pitchIncludeEqual;
     const tuning = mode === 'tuning';
     setPitchText('pitchModeTitle', tuning ? '调准练习' : '微分音听辨');
     setPitchText('pitchSubModeDesc', PITCH_SUBMODE_DESC[mode]);
     for (const [id, hidden] of Object.entries({
-        pitchTabs: tuning, pitchAnsDirection: tuning, pitchTuning: !tuning,
+        pitchTabs: tuning, pitchSameControl: !judgment, pitchAnsDirection: tuning, pitchTuning: !tuning,
         btnPitchReplay: tuning, pitchIsolated: mode !== 'closer'
     })) {
         const el = document.getElementById(id);
         if (el) el.hidden = hidden;
     }
     document.querySelectorAll('[data-pitch-tab]').forEach(btn => {
-        const selected = btn.dataset.pitchTab === mode;
+        const selected = btn.dataset.pitchTab === (judgment ? 'direction' : mode);
         btn.classList.toggle('active', selected);
         btn.setAttribute('aria-pressed', String(selected));
     });
@@ -2982,7 +3002,7 @@ function setPitchSubMode(mode, persist = true) {
 
 function setPitchAnswerEnabled(enabled) {
     document.querySelectorAll('#pitchAnsDirection button, #pitchTuning input, #pitchTuning button')
-        .forEach(el => el.disabled = !enabled);
+        .forEach(el => el.disabled = !enabled || el.hidden);
     // 调准后允许重听结果，不再改变本题。
     for (const id of ['btnPitchRef', 'btnPitchAdjusted', 'btnPitchBoth']) {
         const el = document.getElementById(id);
@@ -3000,6 +3020,11 @@ function showPitchChoices(selected = -1, answer = -1) {
     const options = PITCH_OPTIONS[pitchSubMode];
     if (!options) return;
     document.querySelectorAll('#pitchAnsDirection button').forEach((el, i) => {
+        el.hidden = i >= options.length;
+        if (el.hidden) return;
+        const shortcut = pitchSubMode === 'ternary' ? String(i + 1) : ['D','F'][i];
+        el.querySelector('kbd').textContent = shortcut;
+        el.setAttribute('aria-keyshortcuts', shortcut);
         const wrong = selected === i && answer !== i;
         el.querySelector('span').textContent = options[i] + (answer === i ? ' ✓' : wrong ? ' ×' : '');
         el.classList.toggle('is-correct', answer === i);
@@ -3043,7 +3068,7 @@ function resetPitchRound() {
 function makePitchOffsets(mode, difficulty) {
     const sign = () => Math.random() < .5 ? -1 : 1;
     if (mode === 'tuning') return [sign() * (15 + Math.floor(Math.random() * 101) / 4), 0];
-    if (mode === 'same' && Math.random() < .5) return [0, 0];
+    if (mode === 'ternary') return [[-difficulty, 0, difficulty][Math.floor(Math.random() * 3)], 0];
     if (mode !== 'closer') return [sign() * difficulty, 0];
     const near = 5 + Math.floor(Math.random() * (46 - difficulty));
     const a = sign() * near, b = sign() * (near + difficulty);
@@ -3171,6 +3196,7 @@ function answerPitchDirection(dir) {
 function answerPitchOption(selected) {
     if (!pitchQuestionActive || pitchScored || pitchStimulusTimer !== null || pitchSubMode === 'tuning') return;
     const mode = pitchSubMode;
+    if (!Number.isInteger(selected) || selected < 0 || selected >= PITCH_OPTIONS[mode].length) return;
     const track = pitchTracks[mode];
     const step = PITCH_CENTS_LADDER[track.ladderIdx];
     const a = pitchTargetCents, b = pitchOtherCents;
@@ -3183,17 +3209,22 @@ function answerPitchOption(selected) {
             '，B ' + describePitchOffset(b) + '，' + (answer ? 'B' : 'A') + ' 离基准近 ' + step + ' 音分。';
     } else {
         meta.offset = a;
-        if (mode === 'same') {
+        if (mode === 'ternary') {
             meta.equal = a === 0;
-            answer = meta.equal ? 0 : 1;
+            answer = Math.sign(a) + 1;
+            if (answer !== selected) {
+                meta.error = meta.equal ? 'falseAlarm' : selected === 1 ? 'miss' : 'reverse';
+                pitchErrors[meta.error]++;
+            }
         } else {
             answer = a > 0 ? 0 : 1;
         }
-        detail = '目标音' + describePitchOffset(a) + '。';
+        const reason = {falseAlarm:'误报', miss:'漏判', reverse:'方向相反'}[meta.error];
+        detail = (reason ? reason + '，' : '') + '目标音' + describePitchOffset(a) + '。';
     }
     const correct = selected === answer;
     pitchScored = true;
-    if (meta.equal || meta.side === 'same') countPitchResult(pitchGroups[mode], correct);
+    if (meta.side === 'same') countPitchResult(pitchGroups.closer, correct);
     countPitchResult(pitchCounters[mode], correct);
     advancePitchTrack(mode, correct);
     recordPitchNote(pitchBaseName, correct, null);
@@ -3239,7 +3270,7 @@ function pickWeightedPitchNote() {
 
     const weights = [];
     let sum = 0;
-    const prefix = {direction: 'dir', same: 'same', closer: 'closer', tuning: 'tune'}[pitchSubMode];
+    const prefix = {direction: 'dir', ternary: 'ternary', closer: 'closer', tuning: 'tune'}[pitchSubMode];
     for (let i = lo; i <= hi; i++) {
         const st = pitchNoteStats[ALL_NOTES[i].name];
         const seen = st?.[prefix + 'N'] || 0;
@@ -3339,9 +3370,8 @@ function advancePitchTrack(mode, correct) {
 function pitchBreakdown(mode) {
     const total = pitchCounters[mode];
     const group = pitchGroups[mode];
-    if (mode === 'same') {
-        return '漏判 ' + (total.wrong - group.wrong) + ' / ' + (total.total - group.total) +
-            '　·　误报 ' + group.wrong + ' / ' + group.total;
+    if (mode === 'ternary') {
+        return '方向相反 ' + pitchErrors.reverse + '　·　漏判 ' + pitchErrors.miss + '　·　误报 ' + pitchErrors.falseAlarm;
     }
     if (mode === 'closer') {
         return '同侧答对 ' + group.correct + ' / ' + group.total + '　·　异侧答对 ' +
@@ -3383,7 +3413,8 @@ function updatePitchStats() {
 }
 
 function clearPitchStats(mode) {
-    if (!PITCH_MODES.includes(mode)) return;
+    if (!Object.hasOwn(pitchCounters, mode)) return;
+    if (mode === 'ternary') pitchErrors = emptyPitchErrors();
     pitchCounters[mode] = emptyPitchCounters();
     if (mode === 'tuning') {
         pitchBestResidual = null;
@@ -3396,7 +3427,7 @@ function clearPitchStats(mode) {
         if (mode === 'direction') { st.dirN = 0; st.dirWrong = 0; }
         else if (mode === 'tuning') { st.tuneN = 0; st.tuneResid = 0; }
         else { delete st[mode + 'N']; delete st[mode + 'Wrong']; }
-        if (!st.dirN && !st.tuneN && !st.sameN && !st.closerN) delete pitchNoteStats[name];
+        if (!st.dirN && !st.tuneN && !st.sameN && !st.ternaryN && !st.closerN) delete pitchNoteStats[name];
     }
     if (pitchSubMode === mode) {
         resetPitchRound();
@@ -3467,7 +3498,7 @@ function drawPitchCurve() {
     }
 }
 
-// 方向和调准保持旧备份字段，两个新模式各保存自己的计数、细分和阶梯。
+// 保留同异题的旧备份字段。三选一有独立的计数、错因和阶梯。
 function snapshotPitchProgress() {
     const pack = mode => ({
         counters: { ...pitchCounters[mode] }, group: { ...pitchGroups[mode] }, ...pitchTracks[mode]
@@ -3475,6 +3506,8 @@ function snapshotPitchProgress() {
     return {
         direction: { ...pitchCounters.direction }, tuning: { ...pitchCounters.tuning },
         same: pack('same'), closer: pack('closer'), ...pitchTracks.direction,
+        includeSame: pitchIncludeEqual,
+        ternary: { counters: { ...pitchCounters.ternary }, errors: { ...pitchErrors }, ...pitchTracks.ternary },
         legacyCombined: pitchLegacyCombined, subMode: pitchSubMode,
         bestResidual: pitchBestResidual, residualHistory: pitchResidualHistory, noteStats: pitchNoteStats
     };
@@ -3497,10 +3530,12 @@ function restorePitchProgress(p) {
         pitchTracks[mode] = track;
         if (mode !== 'direction') {
             pitchCounters[mode] = counters(data?.counters);
-            pitchGroups[mode] = counters(data?.group);
+            if (pitchGroups[mode]) pitchGroups[mode] = counters(data?.group);
         }
     }
-    pitchSubMode = p.subMode || 'direction';
+    pitchErrors = { ...emptyPitchErrors(), ...p.ternary?.errors };
+    pitchIncludeEqual = p.includeSame ?? (p.subMode === 'ternary');
+    pitchSubMode = ['tuning', 'closer'].includes(p.subMode) ? p.subMode : pitchJudgmentMode();
     pitchBestResidual = p.bestResidual ?? null;
     pitchResidualHistory = p.residualHistory ?? [];
     pitchNoteStats = p.noteStats ?? {};
@@ -3553,7 +3588,11 @@ function parseProgress(raw) {
         const validNewPitch = (x, floor) => x === undefined || (validTrack(x, floor) &&
             validCounters(x.counters) && validCounters(x.group) &&
             x.group.correct <= x.counters.correct && x.group.wrong <= x.counters.wrong);
-        if (!validTrack(p, 0) || !fields(p, ['correct', 'wrong', 'total', 'streak'], count) ||
+        const validTernary = x => x === undefined || (validTrack(x, 0) && validCounters(x.counters) &&
+            isRecord(x.errors) && ['reverse','miss','falseAlarm'].every(key => count(x.errors[key])) &&
+            x.errors.reverse + x.errors.miss + x.errors.falseAlarm === x.counters.wrong);
+        if (!validTrack(p, 0) || !validTernary(p.ternary) ||
+            (p.includeSame !== undefined && typeof p.includeSame !== 'boolean') || !fields(p, ['correct', 'wrong', 'total', 'streak'], count) ||
             ((p.direction !== undefined || p.tuning !== undefined) &&
                 (obj.version !== 2 || !validCounters(p.direction) || !validCounters(p.tuning))) ||
             !validNewPitch(p.same, 0) || !validNewPitch(p.closer, 1) ||
@@ -3561,11 +3600,11 @@ function parseProgress(raw) {
                 (obj.version !== 2 || !isRecord(p.legacyCombined) ||
                     !fields(p.legacyCombined, ['correct', 'wrong', 'total', 'streak'], count))) ||
             (p.bestResidual != null && !cents(p.bestResidual)) ||
-            (p.subMode !== undefined && !PITCH_MODES.includes(p.subMode)) ||
+            (p.subMode !== undefined && p.subMode !== 'same' && !PITCH_MODES.includes(p.subMode)) ||
             (p.residualHistory !== undefined && !history(p.residualHistory, cents)) ||
             (p.noteStats !== undefined && !noteMap(p.noteStats, v =>
                 count(v.dirN) && count(v.dirWrong) && count(v.tuneN) && cents(v.tuneResid) &&
-                ['same', 'closer'].every(k => (v[k+'N'] === undefined && v[k+'Wrong'] === undefined) ||
+                ['same', 'ternary', 'closer'].every(k => (v[k+'N'] === undefined && v[k+'Wrong'] === undefined) ||
                     (count(v[k+'N']) && count(v[k+'Wrong']) && v[k+'Wrong'] <= v[k+'N']))))) invalid();
     }
     return obj;
@@ -3859,7 +3898,8 @@ function setupGamesMenu() {
     document.getElementById('gamesMenuItems').addEventListener('click', e => {
         const button = e.target.closest('[data-game-mode]');
         if (!button) return;
-        switchMode(button.dataset.gameMode, button.dataset.pitchSubmode);
+        const sub = button.dataset.pitchSubmode;
+        switchMode(button.dataset.gameMode, sub === 'direction' ? pitchJudgmentMode() : sub);
         summary.focus();
     });
     details.addEventListener('keydown', e => {

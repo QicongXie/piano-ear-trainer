@@ -232,7 +232,9 @@ test('a session including all exercise histories stays valid after export, impor
     h.run(`
         lowNoteIndex = 39; highNoteIndex = 72;
         for (const game of Object.keys(JOURNAL_GAMES)) {
-            logPractice(game, true, { difficulty: '10 音分', replay: true, velocity: 'mf' });
+            if (game === 'same') continue;
+            logPractice(game, true, { difficulty: '10 音分', replay: true, velocity: 'mf',
+                ...(game === 'ternary' ? { equal: false, offset: 10 } : {}) });
         }
         exportProgress();
     `);
