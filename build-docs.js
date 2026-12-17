@@ -2,7 +2,7 @@
 /**
  * build-docs.js —— 从 templates/index.html 生成 docs/index.html（GitHub Pages / EdgeOne 静态部署版）
  *
- * 前端只维护 templates/index.html（Flask 模板版）；docs/index.html 是它的静态产物：
+ * 前端维护 templates/index.html 与 templates/practice/（Flask 模板版）；docs/index.html 是它的静态产物：
  *   1) 把 Jinja 配置占位符替换为写死的默认值（与 app.py 的 app_config 默认值保持一致）
  *   2) 把绝对采样路径 `/samples/ 改为相对路径 `samples/（静态托管没有 Flask 路由）
  *
@@ -47,7 +47,7 @@ function fail(msg) {
 }
 
 if (!fs.existsSync(SRC)) fail(`未找到源模板 ${SRC}`);
-let html = fs.readFileSync(SRC, 'utf8');
+let html = require('./scripts/template.cjs')(SRC);
 
 // 1) 配置块：Jinja 占位符 → 写死默认值
 if (!html.includes(TEMPLATE_BLOCK)) {

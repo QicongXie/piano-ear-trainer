@@ -1,11 +1,9 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
-const { join } = require('node:path');
 const vm = require('node:vm');
 
-const template = readFileSync(join(__dirname, '../templates/index.html'), 'utf8');
+const template = require('../scripts/template.cjs')(process.env.PIANO_TEMPLATE);
 const menuCode = template.slice(template.indexOf('function updateGamesMenu('), template.indexOf('function setupMelody('));
 
 test('both pitch exercises are direct menu entries with independent active state', () => {
@@ -41,4 +39,22 @@ test('both pitch exercises are direct menu entries with independent active state
     assert.match(template, /data-game-mode="pitch" data-pitch-submode="direction"/);
     assert.match(template, /data-game-mode="pitch" data-pitch-submode="tuning"/);
     assert.doesNotMatch(template, /class="pitch-submodes"/);
+});
+
+test('group selection follows each subgame and there is no separate exam', () => {
+    const entries = Array.from(template.matchAll(/<button type="button" data-game-mode="(\w+)"(?: data-pitch-submode="(\w+)")?/g),
+        ([,gameMode,pitchSubmode]) => ({
+            dataset: {gameMode, pitchSubmode},
+            removeAttribute(){ this.active=false; }, setAttribute(){ this.active=true; }
+        }));
+    const details={querySelectorAll:()=>entries}, toggle={classList:{toggle(){}}};
+    const context = vm.createContext({document:{getElementById:id=>id==='gamesMenu'?details:toggle}});
+    vm.runInContext(menuCode, context);
+    assert.equal(entries.length, 5);
+    for (const [mode, sub, idx] of [['pitch','same',0],['pitch','closer',0],['pitch','tuning',1],
+            ['sort',null,2],['deviation',null,3],['detect',null,4],['journal',null,-1]]) {
+        context.updateGamesMenu(mode,sub);
+        assert.deepEqual(entries.filter(x=>x.active),idx < 0?[]:[entries[idx]]);
+    }
+    assert.doesNotMatch(template, /能力测验|音分挑战/);
 });

@@ -1,11 +1,9 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
-const { join } = require('node:path');
 const vm = require('node:vm');
 
-const melodyScript = readFileSync(join(__dirname, '../templates/index.html'), 'utf8')
+const melodyScript = require('../scripts/template.cjs')(process.env.PIANO_TEMPLATE)
     .split('// ========== 小游戏音域 ==========')[1]
     .split('// ========== 初始化 ==========')[0];
 
@@ -21,6 +19,7 @@ function harness() {
     });
     const timers = [], saved = {}, played = [];
     const context = vm.createContext({
+        logPractice() {},
         document: { getElementById: id => nodes[id] ??= element(), querySelectorAll: () => keys, createElement: element },
         currentMode: 'melody',
         lowNoteIndex: 39, highNoteIndex: 60,

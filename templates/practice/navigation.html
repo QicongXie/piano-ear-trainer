@@ -1,0 +1,41 @@
+        <nav class="mode-tabs" aria-label="主导航">
+            <button type="button" class="mode-tab active" data-mode="training" aria-current="true" onclick="switchMode('training')">音感训练</button>
+            <button type="button" class="mode-tab" data-mode="freeplay" onclick="switchMode('freeplay')">自由弹奏</button>
+            <details class="games-menu" id="gamesMenu">
+                <summary id="gamesMenuToggle">练耳小游戏<span class="games-menu-caret" aria-hidden="true">▾</span></summary>
+                <div class="games-menu-items" id="gamesMenuItems">
+                    <button type="button" data-game-mode="pitch" data-pitch-submode="direction" aria-controls="pitchPanel">
+                        <svg viewBox="0 0 24 24"><path d="M2 12h4l2-8 4 16 3-12 2 7 2-3h3"/></svg>
+                        <span>微分音听辨<small>偏高偏低 · 是否相同 · 谁更准</small></span>
+                    </button>
+                    <button type="button" data-game-mode="pitch" data-pitch-submode="tuning" aria-controls="pitchPanel">
+                        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18M8 3v8M16 13v8"/></svg>
+                        <span>调准练习<small>听拍频，把两个音调到一致</small></span>
+                    </button>
+                    <button type="button" data-game-mode="melody" aria-controls="melodyPanel">
+                        <svg viewBox="0 0 24 24"><path d="M8 18V6l12-3v12M8 18a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0M20 15a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0"/></svg>
+                        <span>音高记忆<small>听音接龙 · 音高排序</small></span>
+                    </button>
+                    <button type="button" data-game-mode="interval" aria-controls="intervalPanel">
+                        <svg viewBox="0 0 24 24"><path d="M3 19h6M15 5h6M12 18V6M9 9l3-3 3 3M9 15l3 3 3-3"/></svg>
+                        <span>音程训练<small>音程挑战 · 音程微偏差</small></span>
+                    </button>
+                    <button type="button" data-game-mode="detect" aria-controls="extraPanel">
+                        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+                        <span>旋律找错<small>对照找错 · 盲听找错</small></span>
+                    </button>
+                </div>
+            </details>
+            <button type="button" class="mode-tab" data-mode="journal" aria-controls="journalPanel" onclick="switchMode('journal')">我的记录</button>
+        </nav>
+        <div id="practiceGroups" hidden>
+            <div class="practice-tabs" data-tabs="melody sort" role="group" aria-label="音高记忆" hidden>
+                <button type="button" data-practice="melody" onclick="switchMode('melody')">听音接龙</button>
+                <button type="button" data-practice="sort" onclick="switchMode('sort')">音高排序</button>
+            </div>
+            <div class="practice-tabs" data-tabs="interval deviation" role="group" aria-label="音程训练" hidden>
+                <button type="button" data-practice="interval" onclick="switchMode('interval')">音程挑战</button>
+                <button type="button" data-practice="deviation" onclick="switchMode('deviation')">音程微偏差</button>
+            </div>
+        </div>
+        <p id="storageNotice" role="status" hidden>浏览器未能保存本次进度，离开前请到「我的记录」导出备份。</p>

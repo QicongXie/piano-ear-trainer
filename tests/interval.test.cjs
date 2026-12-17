@@ -1,11 +1,9 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
-const { join } = require('node:path');
 const vm = require('node:vm');
 
-const html = readFileSync(process.env.PIANO_TEMPLATE || join(__dirname, '../templates/index.html'), 'utf8');
+const html = require('../scripts/template.cjs')(process.env.PIANO_TEMPLATE);
 const rangeScript = html.split('// ========== 小游戏音域 ==========')[1].split('// ========== 听音接龙 ==========')[0];
 const script = html
     .split('// ========== 音程挑战 ==========')[1]
@@ -24,6 +22,7 @@ function harness() {
     const played = [], timers = [], random = [];
     const h = { played, nodes, options, failMidi: null, random };
     const cx = vm.createContext({
+        logPractice() {},
         currentMode: 'interval', VELOCITY_LAYERS: ['mf'],
         lowNoteIndex: 39, highNoteIndex: 60,
         ALL_NOTES: Array.from({ length: 88 }, (_, i) => {

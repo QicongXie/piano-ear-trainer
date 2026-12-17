@@ -1,0 +1,48 @@
+        #journalPanel { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-align: left; color: #f1f5ff; }
+        #journalPanel[hidden], #journalPanel [hidden] { display: none; }
+        #journalPanel .practice-tabs { margin: 16px 0 20px; }
+        #journalPanel .journal-line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+        #journalPanel .journal-note { color: #b5c7e1; font-size: .88rem; line-height: 1.6; }
+        #journalPanel .journal-box { background: #ffffff09; border: 1px solid #ffffff20; border-radius: 14px; padding: 18px; }
+        #journalPanel .journal-box p { margin-top: 10px; line-height: 1.65; }
+        #journalPanel .journal-actions { justify-content: flex-start; margin: 18px 0 5px; }
+        #journalPanel .journal-actions button, #journalPanel select { min-height: 44px; }
+        #journalPanel .journal-score { color: #76e8ce; font-weight: 650; }
+        #journalPanel .journal-total { margin: 15px 0; }
+        #journalPanel .journal-big { font-size: 2.35rem; display: block; line-height: 1.25; }
+        #journalPanel .journal-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 20px; align-items: center; }
+        #journalPanel .journal-axes { margin: 8px 0 16px; }
+        #journalPanel .journal-axis { min-width: 0; display: flex; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #ffffff20; }
+        #journalPanel .journal-axis > div { flex: 1; min-width: 0; }
+        #journalPanel .journal-axis small { display: block; margin-top: 4px; font-size: .8rem; line-height: 1.5; color: #bfcee4; }
+        #journalPanel .journal-axis button { min-height: 44px; padding: 8px 11px; }
+        #journalPanel .journal-chart { display: block; width: 100%; height: auto; }
+        #journalPanel .journal-radar { max-width: 460px; margin: 0 auto; }
+        #journalPanel .journal-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; color: #76e8ce; font-size: .85rem; margin: 6px 0 16px; }
+        #journalPanel .journal-legend span::before { content: ""; display: inline-block; border-top: 2px solid; width: 20px; margin: 0 6px 4px 0; }
+        #journalPanel .journal-legend .previous { color: #ffbc76; }
+        #journalPanel .journal-legend .previous::before { border-top-style: dashed; }
+        #journalPanel .journal-filters { display: grid; gap: 12px; grid-template-columns: minmax(150px, 1fr) 2fr; }
+        #journalPanel .journal-filters label { min-width: 0; display: grid; gap: 6px; font-size: .88rem; color: #cedbee; }
+        #journalPanel .journal-filters select { width: 100%; min-width: 0; font-size: 1rem; text-overflow: ellipsis; padding-left: 10px; }
+        #journalPanel option { background: #202f50; color: #f5f7ff; }
+        #journalPanel .journal-bars { display: grid; gap: 12px; }
+        #journalPanel .journal-bars > div { display: grid; gap: 10px; grid-template-columns: 6em 1fr 4em; align-items: center; font-size: .94rem; }
+        #journalPanel .journal-bars b { text-align: right; }
+        #journalPanel .journal-track { border-radius: 6px; background: #ffffff19; overflow: hidden; }
+        #journalPanel .journal-track i { display: block; background: #76e8ce; height: 10px; border-radius: inherit; }
+        #journalPanel .previous .journal-track i { background: #ffbc76; }
+        #journalPanel .journal-highlight { color: #dce8fa; line-height: 1.7; background: #5c9fe422; padding: 12px 16px; border-radius: 10px; margin: 14px 0; font-size: .92rem; }
+        #journalPanel .journal-spark { max-width: 620px; margin: 6px auto 0; }
+        #journalPanel #journalClear { color: #ffadbc; font-size: .88rem; }
+        #journalPanel details { margin-top: 18px; }
+        #journalPanel summary { color: #d5e3fa; padding: 12px 0; cursor: pointer; }
+        #journalPanel .journal-day { border-bottom: 1px solid #ffffff19; padding: 9px 0; font-size: .88rem; }
+        @media (max-width:720px) {
+            #journalPanel .journal-grid, #journalPanel .journal-filters { grid-template-columns: minmax(0,1fr); gap: 8px; }
+            #journalPanel .journal-box { padding: 14px; }
+            #journalPanel .journal-actions > button { flex: 1 1 auto; padding: 9px 10px; }
+            #journalPanel .journal-bars > div { font-size: .85rem; gap: 6px; }
+            #journalPanel .journal-big { font-size: 2rem; }
+            #journalPanel .journal-highlight { font-size: .88rem; padding: 10px 12px; }
+        }

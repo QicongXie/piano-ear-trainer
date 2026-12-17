@@ -1,10 +1,9 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const vm = require('node:vm');
-const script = readFileSync(process.env.PIANO_TEMPLATE || join(__dirname, '../templates/index.html'), 'utf8')
+const script = require('../scripts/template.cjs')(process.env.PIANO_TEMPLATE)
     .split('<script>').at(-1).split('</script>')[0]
     .replace('{{ velocity_layers | tojson }}', '["mf"]')
     .replace(/\binit\(\);\s*$/, '');
@@ -226,4 +225,29 @@ test('malformed or unversioned melody best does not replace existing practice da
     assert.equal(h.state().stored.melodyBest, 4);
     assert.equal(h.state().writes, 0);
     assert.equal(h.state().reloads, 0);
+});
+
+test('a session including all exercise histories stays valid after export, import and a single reset', () => {
+    const h = harness();
+    h.run(`
+        lowNoteIndex = 39; highNoteIndex = 72;
+        for (const game of Object.keys(JOURNAL_GAMES)) {
+            logPractice(game, true, { difficulty: '10 音分', replay: true, velocity: 'mf' });
+        }
+        exportProgress();
+    `);
+    const data=h.state().exported;
+    assert.equal(Object.keys(data.practiceLog).length,10);
+    const target = harness();
+    target.import(JSON.stringify(data));
+    target.run('restorePracticeLog(loadState().practiceLog); resetPractice("sort");');
+    const after=target.state().stored.practiceLog;
+    assert.equal(Object.keys(after).length,9);
+    assert.equal(after.sort,undefined);
+    assert.deepEqual(after.detect,data.practiceLog.detect);
+    const bad = JSON.parse(JSON.stringify(data));
+    bad.practiceLog.detect.rows[0].v = '<invalid>';
+    target.import(JSON.stringify(bad));
+    assert.deepEqual(target.state().stored.practiceLog,after);
+    assert.equal(target.state().reloads,1);
 });

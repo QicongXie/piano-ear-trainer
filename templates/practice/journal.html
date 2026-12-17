@@ -1,0 +1,33 @@
+        <section id="journalPanel" class="practice-shell" hidden aria-labelledby="journalTitle">
+            <div class="journal-line">
+                <h2 id="journalTitle">我的记录</h2>
+                <span id="journalToday" class="journal-note"></span>
+            </div>
+            <div class="practice-tabs" role="group" aria-label="记录视图">
+                <button type="button" data-journal-tab="profile" aria-pressed="true" class="active" aria-controls="journalProfile">六维画像</button>
+                <button type="button" data-journal-tab="history" aria-pressed="false" aria-controls="journalHistory">历史曲线</button>
+                <button type="button" data-journal-tab="backup" aria-pressed="false" aria-controls="journalBackup">备份</button>
+            </div>
+            <div id="journalProfile"></div>
+            <div id="journalHistory" hidden>
+                <div class="journal-filters">
+                    <label>练习项目<select id="journalGame"></select></label>
+                    <label>练习条件<select id="journalCondition"></select></label>
+                </div>
+                <div id="journalSummary" aria-live="polite"></div>
+                <div class="journal-line journal-actions">
+                    <button type="button" id="journalResume" class="primary">继续练习</button>
+                    <button type="button" id="journalClear">重置这项练习</button>
+                </div>
+            </div>
+            <div id="journalBackup" class="journal-box" hidden>
+                <h3>在不同设备间迁移记录</h3>
+                <p>记录保存在当前浏览器。换设备或清除网站数据前，可将练习设置、成绩和分项历史导出为 JSON。</p>
+                <div class="journal-line journal-actions">
+                    <button type="button" class="primary" onclick="exportProgress()">导出记录</button>
+                    <button type="button" onclick="document.getElementById('journalImport').click()">导入记录</button>
+                    <input type="file" accept=".json,application/json" id="journalImport" onchange="importProgress(this)" hidden>
+                </div>
+                <p class="journal-note">导入前请先备份当前记录。旧版中缺少日期或难度信息的成绩会保留在原练习统计中，不会换算成画像数据。</p>
+            </div>
+        </section>

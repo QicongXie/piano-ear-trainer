@@ -131,7 +131,7 @@
             font-weight: 600;
             line-height: 1.2;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: background-color .18s, border-color .18s, color .18s;
         }
         .mode-tab.active, .games-menu > summary.active {
             border-color: #e94560;
@@ -214,70 +214,89 @@
         }
         #curveCanvas { width: 100%; height: 160px; display: block; }
 
-        /* ===== 音准（微分音）训练模式 ===== */
-        #pitchPanel { margin-top: 6px; }
+        /* 音准练习 */
+        #pitchPanel { max-width: 920px; margin: 6px auto 0; }
+        #pitchPanel [hidden] { display: none !important; }
+        #pitchPanel button { min-height: 44px; }
         .pitch-block {
-            background: rgba(255,255,255,0.03);
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.08);
-            padding: 16px 20px;
+            background: rgba(255,255,255,.035);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,.10);
+            padding: 22px 25px;
             margin-bottom: 16px;
         }
-        .pitch-mode-title { text-align: center; margin: 0 0 8px; font-size: 1.25em; }
-        .pitch-submode-desc { font-size: 0.8em; color: #777; margin-bottom: 12px; text-align: center; line-height: 1.5; }
-        .pitch-status {
-            display: flex; flex-wrap: wrap; gap: 18px; justify-content: center;
-            margin-bottom: 14px; font-size: 0.9em; color: #aaa;
+        .pitch-mode-title { font-size: 1.4em; color: #f5f8ff; }
+        .pitch-heading, .pitch-tools, .pitch-axis, .pitch-bottom {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 8px 16px;
         }
-        .pitch-status b { color: #ffd166; font-size: 1.15em; }
-        .pitch-play-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
-        .pitch-answers { display: flex; gap: 12px; justify-content: center; margin-bottom: 14px; }
-        .pitch-ans-btn {
-            flex: 1; max-width: 190px; padding: 18px 10px; font-size: 1.1em; font-weight: bold;
-            border: none; border-radius: 12px; cursor: pointer; color: #fff; transition: transform .1s, opacity .2s;
+        .pitch-tools { font-size: .85em; color: #bdcbe0; margin: 10px 0; }
+        .pitch-tools label { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer; }
+        .pitch-tools input { accent-color: #ed5573; width: 17px; height: 17px; }
+        .pitch-badge { border-radius: 8px; background: #ffffff12; padding: 6px 11px; font-size: .87em; color: #dae6f6; }
+        .pitch-task { border: 1px solid #ffffff20; padding: 19px; background: #ffffff0b; border-radius: 14px; }
+        .pitch-submode-desc { font-size: 1.05em; font-weight: 600; color: #f3f7ff; line-height: 1.5; margin-bottom: 15px; }
+        .pitch-play-row, .pitch-answers, .pitch-tuning-actions, #pitchIsolated {
+            display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
         }
-        .pitch-ans-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-        .pitch-ans-btn:not(:disabled):active { transform: scale(0.96); }
-        .pitch-ans-up { background: #e94560; }
-        .pitch-ans-down { background: #3d84f7; }
-        .pitch-ans-yes { background: #2ecc71; }
-        .pitch-ans-no { background: #e94560; }
+        #pitchIsolated { flex: 1.8; }
+        #pitchTabs { margin-top: 15px; }
+        #pitchIsolated button { white-space: nowrap; }
+        #pitchIsolated button, .pitch-tuning-actions button, .pitch-play-row > button { flex: 1; }
+        #pitchPanel kbd { color: inherit; opacity: .85; font-family: inherit; font-size: .8em; margin-left: 6px; }
+        .pitch-answers { margin-top: 14px; }
+        .pitch-ans-btn { flex: 1; padding: 12px 8px; font-size: 1.05em; font-weight: 600; border-radius: 11px; }
+        .pitch-ans-btn:not(:disabled):active { transform: scale(.98); }
+        #pitchPanel .pitch-ans-btn.is-correct { color: #98ffdd; background: #4ce5c01f; border-color: #5bcaa5; opacity: 1; }
+        #pitchPanel .pitch-ans-btn.is-wrong { color: #ffaab6; background: #e9456021; border-color: #ea607b; opacity: 1; }
         .pitch-feedback {
-            min-height: 46px; text-align: center; font-size: 1.02em; padding: 12px;
-            border-radius: 10px; background: rgba(255,255,255,0.04); margin-bottom: 14px;
-            display: flex; align-items: center; justify-content: center; color: #ccc;
+            color: #c9dbf1; margin-top: 15px; padding: 13px 16px; line-height: 1.6;
+            background: #438dd325; border-radius: 10px; overflow-wrap: anywhere;
         }
-        .pitch-feedback.correct { color: #4caf50; }
-        .pitch-feedback.wrong { color: #e94560; }
-        .pitch-stats { display: flex; gap: 20px; justify-content: center; align-items: center; flex-wrap: wrap; }
-        .pitch-stat { text-align: center; }
-        .pitch-stat .v { font-size: 1.4em; font-weight: bold; color: #4dd0e1; }
-        .pitch-stat .l { font-size: 0.75em; color: #888; }
+        .pitch-feedback.correct { color: #91f5d9; background: #39c5ad1c; }
+        .pitch-feedback.wrong { color: #ffbdc7; background: #ed5d7920; }
+        .pitch-stats { display: flex; justify-content: space-around; align-items: start; gap: 8px; padding: 21px 0 14px; }
+        .pitch-stat { flex: 1; text-align: center; }
+        .pitch-stat + .pitch-stat { border-left: 1px solid #ffffff24; }
+        .pitch-stat .v { font-size: 1.28em; font-weight: 600; color: #f1f6ff; font-variant-numeric: tabular-nums; }
+        .pitch-stat .l { font-size: .83em; color: #bfcbde; margin-top: 4px; }
         #pitchCurveCanvas { width: 100%; height: 150px; display: block; }
-        .pitch-tuning-label { text-align: center; color: #ccc; font-size: 0.95em; margin-bottom: 12px; }
-        .pitch-tune-slider {
-            width: 100%; height: 8px; border-radius: 4px; -webkit-appearance: none; appearance: none;
-            background: linear-gradient(90deg, #3d84f7, #6c5ce7, #e94560); outline: none; cursor: pointer;
-        }
-        .pitch-tune-slider:disabled { opacity: 0.4; cursor: not-allowed; }
-        .pitch-tune-slider::-webkit-slider-thumb {
-            -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
-            background: #fff; border: 2px solid #6c5ce7; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.4);
-        }
-        .pitch-tune-slider::-moz-range-thumb {
-            width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #6c5ce7; cursor: pointer;
-        }
-        .pitch-tuning-hint { text-align: center; color: #777; font-size: 0.75em; margin: 8px 0 16px; }
-        .pitch-tuning-actions { display: flex; gap: 12px; justify-content: center; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
-        /* 导出/导入工具栏 */
-        .data-tools { display: flex; gap: 10px; justify-content: center; margin: 24px 0 4px; }
-        .data-tools button, .data-import-label {
-            padding: 6px 12px; font-size: 0.85em; border-radius: 8px; cursor: pointer;
-            background: rgba(255,255,255,0.08); color: #ccc; border: 1px solid rgba(255,255,255,0.15);
-            display: inline-flex; align-items: center;
-        }
-        .data-tools button:hover, .data-import-label:hover { background: rgba(255,255,255,0.15); }
+        #pitchCurveTitle { font-size: .95em; color: #bdc9dc; margin-bottom: 9px; }
+        .pitch-tune-slider { width: 100%; height: 44px; accent-color: #fb6684; cursor: pointer; }
+        .pitch-axis, .pitch-bottom, .pitch-tuning-hint { color: #c1cee4; font-size: .87em; line-height: 1.6; }
+        .pitch-axis { margin-bottom: 12px; }
+        .pitch-bottom { margin-top: 7px; }
+        #pitchPanel .pitch-reset { background: transparent; border-color: transparent; padding: 7px 1px; color: #bbcae2; font-size: .98em; }
+        #pitchPanel .pitch-reset:hover { color: #fff; text-decoration: underline; }
 
+        /* 提交后才绘制，A、B 分两行以保证 2 音分的差也能读清。 */
+        #pitchReveal { margin: 16px 0; }
+        .pitch-marker { display: grid; grid-template-columns: 1.4em 1fr 4.2em; align-items: center; font-size: .9em; line-height: 2; }
+        .pitch-marker:first-child { color: #97d4ff; }
+        .pitch-marker + .pitch-marker { color: #ff9eb2; }
+        .pitch-marker b { text-align: right; font-variant-numeric: tabular-nums; }
+        .pitch-track { height: 3px; background: #ffffff28; position: relative; }
+        .pitch-track::before, .pitch-track span::after { content: ''; position: absolute; }
+        .pitch-track::before { height: 28px; width: 1px; top: -13px; left: 50%; background: #bfccddaa; }
+        .pitch-track span { display: block; position: absolute; height: 3px; background: currentColor; }
+        .pitch-track span::after { width: 10px; height: 10px; top: -3px; border-radius: 50%; right: -5px; background: currentColor; }
+        .pitch-track span.negative::after { left: -5px; right: auto; }
+        .pitch-legend { margin: 4px 4.2em 0 1.4em; font-size: .9em; display: flex; justify-content: space-between; color: #bbc7da; }
+
+        @media (max-width: 620px) {
+            #pitchPanel kbd { display: none; }
+            .pitch-mode-title { font-size: 1.17em; }
+            .pitch-task { padding: 13px 10px; }
+            .pitch-tools { font-size: .8em; margin: 6px 0 10px; gap: 0 8px; }
+            #pitchPanel .pitch-task button { padding: 9px 6px; }
+            #pitchIsolated { flex-basis: 100%; }
+            .pitch-play-row, .pitch-answers, .pitch-tuning-actions, #pitchIsolated { gap: 7px; }
+            .pitch-stat .v { font-size: 1.08em; }
+            .pitch-stat .l, .pitch-legend { font-size: .77em; }
+            .pitch-submode-desc, .pitch-feedback { font-size: .94em; }
+            .pitch-feedback { padding: 10px; }
+            .pitch-bottom { gap: 2px; }
+        }
         /* 提示信息 */
         .hint-area {
             background: rgba(255,255,255,0.05);
@@ -646,7 +665,7 @@
             h1 { font-size: 1.5em; }
             .subtitle { font-size: 0.82em; margin-bottom: 16px; }
 
-            /* 小屏导航：三组等宽，保持足够的触控高度。 */
+            /* 小屏导航 */
             .mode-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
             .mode-tab, .games-menu > summary {
                 box-sizing: border-box; min-width: 0; min-height: 44px;
@@ -670,14 +689,8 @@
             /* 钢琴：靠横向滚动查看（键宽固定不变，避免黑键错位） */
             .piano-wrapper { padding: 12px 0; }
 
-            /* 音准模式：面板/按钮更紧凑 */
             .pitch-block { padding: 12px 14px; }
-            .pitch-status { gap: 12px; font-size: 0.82em; }
-            .pitch-ans-btn { padding: 16px 6px; font-size: 1em; }
-            .pitch-tuning-actions { gap: 8px; }
-            .pitch-tuning-actions button { flex: 1; min-width: 0; font-size: 0.82em; padding: 8px 6px; }
 
-            .data-tools { flex-wrap: wrap; margin-top: 18px; }
         }
         /* 听音接龙 */
         .games-menu { position: relative; }
@@ -744,6 +757,215 @@
         .interval-options button.incorrect { background: #74374f; border-color: #df86a5; opacity: 1; }
         .interval-options kbd { margin-right: 6px; font-size: 0.8em; color: #ded4f2; }
         #intervalFeedback { margin-top: 12px; color: #e3daf7; text-align: center; line-height: 1.55; }
+        /* Shared controls and palette for the existing exercises and the grouped games. */
+:root { color-scheme:dark; --ice:#9ed5ff; --rose:#ff839f; --sea:#72e4cb; --secondary-ink:#b8c8e2; }
+body { background:#0e1830 radial-gradient(ellipse 87% 78% at 90% 28%,#19395a99,transparent) fixed; color:#edf2fc; }
+body:not(.freeplay-expanded) .container { padding-top:clamp(16px,3.4vw,40px); }
+button, input, select { font:inherit; }
+button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #ffcc89; outline-offset:3px; }
+button, select, summary { touch-action:manipulation; }
+button:disabled { cursor:default; }
+button:not(:disabled):hover:not(.primary,.secondary,.accent,.mode-tab) { border-color:#96bfeb96; }
+select { color:#edf4ff; background:#203250; }
+option { background:#142442; }
+h1.site-title { font-size:clamp(21px,2.2vw,30px); display:flex; justify-content:center; align-items:center; gap:12px; margin-bottom:8px; background:none; color:#fff; -webkit-text-fill-color:currentColor; letter-spacing:.03em; }
+.site-title svg { width:1.18em; height:1.18em; }
+.subtitle { color:#a6bad6; font-size:14px; letter-spacing:.06em; margin-bottom:22px; }
+#storageNotice { font-size:.92em; background:#694324; color:#ffe7b2; padding:12px; margin-bottom:16px; border-radius:10px; }
+.mode-tabs { position:relative; max-width:920px; margin:0 auto 22px; z-index:8; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.mode-tab,.games-menu > summary { color:#d7e1f3; border:1px solid #ffffff30; border-radius:11px; font-size:16px; min-height:46px; padding:12px 5px; font-weight:550; background:#2536557a; }
+.mode-tab.active,.games-menu > summary.active,.games-menu[open] > summary { color:#ff95ac; background:#dc456d24; border-color:#f25d81; }
+.games-menu-items { width:min(360px,calc(100vw - 24px)); max-height:min(440px,65vh); overflow-y:auto; padding:6px 12px; top:calc(100% + 9px); left:50%; right:auto; transform:translateX(-50%); background:#14223d; border:1px solid #47597a; border-radius:16px; box-shadow:0 18px 42px #05091ba6; }
+.games-menu-items button { display:flex; align-items:center; padding:12px 8px; gap:14px; min-height:60px; font-size:16px; font-weight:600; color:#f0f6ff; border:0; border-radius:8px; white-space:normal; }
+.games-menu-items button + button { border-top:1px solid #ffffff14; }
+.games-menu-items button:hover,.games-menu-items button[aria-current="true"] { background:#2b3d61; }
+.games-menu-items button::after { content:"›"; margin-left:auto; color:#a8bfdc; font-size:22px; font-weight:400; }
+.games-menu-items button small { font-size:13px; display:block; margin-top:4px; font-weight:400; color:#b9c9df; }
+.games-menu-items svg { width:36px; height:36px; padding:7px; background:#ffffff0c; border-radius:10px; fill:none; stroke:var(--rose); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+.games-menu-items button:nth-child(2) svg { stroke:var(--sea); }
+.games-menu-items button:nth-child(3) svg { stroke:var(--ice); }
+.games-menu-items button:nth-child(4) svg { stroke:#ffc57b; }
+.games-menu-items button:nth-child(5) svg { stroke:#bdb1f6; }
+.practice-shell,.melody-panel,#pitchPanel .pitch-block {
+    max-width:920px; margin:0 auto 22px; padding:clamp(18px,3vw,28px);
+    background:linear-gradient(130deg,#1c2643,#172d4b 76%,#153554);
+    border:1px solid #a4bfec33; border-radius:20px; box-shadow:0 10px 32px #040b1e23;
+    color:#eff4fe; font-variant-numeric:tabular-nums; line-height:1.5;
+}
+.practice-shell h2,.melody-panel h2 { font-size:clamp(20px,3vw,24px); font-weight:600; }
+[hidden] { display:none !important; }
+.practice-tabs { display:flex; gap:4px; align-items:stretch; background:#0b1933bd; padding:4px; border-radius:12px; }
+.practice-tabs > button { flex:1; min-width:0; border-radius:8px; background:transparent; padding:9px 5px; color:#c3d1e8; font-size:16px; font-weight:550; border:1px solid transparent; line-height:1.4; }
+.practice-tabs > button:hover { background:#ffffff0d; }
+.practice-tabs > button.active,.practice-tabs > button[aria-pressed="true"] { background:#415374; color:white; }
+#practiceGroups { max-width:920px; margin:0 auto 12px; }
+#practiceGroups .practice-tabs { background:#ffffff0a; border:1px solid #ffffff18; }
+#practiceGroups .practice-tabs > button.active { background:#304667; }
+.controls,.accordion,.status-bar,.hint-area,.curve-panel,.history { border-color:#a2bbe833; background:#263b5b73; }
+.control-group label,.score-item .label,.range-scope,.keyboard-hint {color:#b8c9e1}
+.melody-intro,.melody-score,.melody-status { color:#c5d5ee; }
+#pitchPanel .pitch-submode-desc,#pitchPanel .pitch-status { color:#c3d1eb; }
+#pitchPanel .pitch-feedback.correct,.score-display .correct .value { color:var(--sea); }
+#pitchPanel .pitch-feedback.wrong,.score-display .wrong .value { color:var(--rose); }
+#pitchCurveTitle,#curvePanel h3 { color:#b4c6de!important; }
+.piano-credit { padding:18px 5px 6px; font-size:12px; color:#94abc7; text-align:center; line-height:1.8; }
+.piano-credit a { color:inherit; text-underline-offset:3px; }
+@media(max-width:740px){
+    .mode-tabs { gap:5px; margin-bottom:14px; grid-template-columns:1fr 1fr 1.34fr 1fr; }
+    .mode-tab,.games-menu > summary {font-size:clamp(12px,3.45vw,15px); padding:8px 1px; gap:2px; min-height:44px; border-radius:8px; }
+    .games-menu {position:static}
+    .practice-tabs > button {font-size:14px;min-height:44px;padding:8px 2px}
+    .practice-shell,.melody-panel,#pitchPanel .pitch-block { padding:15px; border-radius:15px; }
+    button, select { min-height:44px; }
+    .keyboard-hint {line-height:1.65}
+    .subtitle {font-size:12px;letter-spacing:0;margin-bottom:16px;}
+    .controls-row {gap:8px}
+    .control-group {min-width:0}
+    .container {padding-left:12px;padding-right:12px}
+    .controls-row>button {flex:1 1 43%}
+    .accordion-content > .controls-row {align-items:stretch}
+    .accordion-content .control-group {flex-wrap:wrap;max-width:100%}
+    .control-group select {max-width:100%}
+    .score-display {flex:1 0 100%; gap:10px}
+    .status-text {font-size:14px}
+    .hint-area {padding:10px 12px;font-size:14px}
+}
+@media(max-width:355px){
+    .container {padding-left:8px;padding-right:8px}
+    .practice-shell,.melody-panel,#pitchPanel .pitch-block {padding:10px}
+    .practice-tabs > button {font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Keep action labels and both listening controls on one line. */
+button,summary,.mode-tab { transition-property:background-color,color,box-shadow,border-color,transform; }
+.controls-row>button {min-height:44px; white-space:nowrap; }
+.controls-row>button kbd {font:inherit; font-size:13px; margin-left:4px; opacity:.85}
+.controls-row>button.accent {color:#222336}
+#pitchIsolated button {padding-left:9px;padding-right:9px;}
+#pitchPanel .pitch-submode-desc {color:#edf2fc}
+#pitchPanel .pitch-feedback.wrong {color:#ffbcca}
+#pitchPanel .pitch-tools {margin:6px 0 10px}
+#pitchPanel .pitch-block {margin-bottom:16px}
+#pitchPanel .pitch-legend {align-items:center}
+#history:has(#historyList:empty) {display:none}
+@media(max-width:740px) {
+    .mode-tab,.games-menu > summary { white-space:nowrap; font-size:clamp(11.5px,3.43vw,15px); transition:none }
+    .games-menu-items {left:auto;right:0;transform:none;min-width:0;width:min(100%,355px);}
+    .controls-row>button kbd {display:none}
+    .controls-row>button.primary,.controls-row>button.secondary,.controls-row>button.accent { font-size:15px; padding:8px 9px; }
+    #pitchPanel #pitchIsolated {flex-basis:100%}
+    #pitchPanel #pitchIsolated button {padding:8px 5px}
+    #pitchPanel button {white-space:nowrap}
+    #pitchPanel .pitch-badge {padding:6px 8px}
+    #pitchPanel .pitch-answers {margin-top:10px}
+    #pitchPanel .pitch-bottom {font-size:13px}
+    .status-bar .score-display {align-items:center}
+}
+                #extraPanel [hidden], #extraPanel[hidden] { display:none !important; }
+        #extraPanel :is(button, select) { min-height:44px; min-width:44px; touch-action:manipulation; }
+        #extraPanel button:disabled { cursor:default; }
+        #extraPanel :focus-visible { outline:3px solid #9ddcff; outline-offset:3px; }
+        #extraPanel .extra-heading, #extraPanel .extra-footer, #extraSettings > div,
+        #extraListen, #extraArrange, #extraAnswers {
+            display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+        }
+        #extraPanel .extra-heading, #extraPanel .extra-footer { justify-content:space-between; }
+        #extraPanel h2 { font-size:1.4rem; color:#f4f7ff; margin:0; }
+        #extraRange, #extraStats, #extraSettings label { color:#c2cee6; font-size:0.92rem; line-height:1.6; }
+        #extraDetectTabs, #extraSettings, #extraPanel .extra-footer { margin-top:16px; }
+        #extraSettings > div { gap:12px 16px; }
+        #extraSettings label { display:flex; gap:7px; align-items:center; }
+        #extraSettings select { font-size:1rem; padding:7px 10px; color:#f6f8ff; background-color:#203558; }
+        #extraStage { margin-top:16px; padding:20px; background:#ffffff0b; border:1px solid #ffffff21; border-radius:14px; }
+        #extraPrompt { color:#f2f6ff; font-size:1.06rem; font-weight:600; line-height:1.65; }
+        #extraListen, #extraAnswers:not(:empty), #extraArrange, #extraChart, #extraFeedback:not(:empty) { margin-top:16px; }
+        #extraAnswers button { min-width:54px; padding:10px 14px; font-size:1rem; flex:1; font-weight:600; }
+        #extraAnswers button:disabled { opacity:.72; }
+        #extraAnswers button:is(.selected,.miss) { border-color:#ff788e; background:#fd416125; color:#ffb1be; }
+        #extraAnswers button.is-sounding { background:#5498cb40; border-color:#89c6ff; opacity:1; }
+        #extraAnswers button.hit { background:#3ad9b821; border-color:#55dcb7; color:#89f8d8; opacity:1; }
+        #extraAnswers button.miss { opacity:1; }
+        #extraAnswers button.extra-card { min-height:66px; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+        #extraAnswers button.extra-card.movable { cursor:grab; }
+        #extraAnswers button.extra-card.moving { cursor:grabbing; background:#5471ac; }
+        #extraAnswers button.drop-here { box-shadow:0 0 0 3px #8ad7f9; }
+        #extraAnswers .extra-clean { white-space:nowrap; }
+        #extraListen button, #extraArrange button { flex:1; }
+        #extraFeedback:not(:empty) { font-size:.96rem; padding:13px 15px; color:#d0e4ff; background:#6591d91c; border-radius:11px; line-height:1.7; white-space:pre-line; }
+        #extraFeedback.hit { background:#40cfad1c; color:#99f5d8; }
+        #extraFeedback.miss { background:#efa65320; color:#ffd7a4; }
+        #extraPanel #extraReset { color:#bfcee7; background:transparent; font-size:.86rem; border:0; text-decoration:underline; text-underline-offset:4px; padding:0 2px; margin-top:6px; }
+        #extraChart { display:grid; gap:12px 4px; }
+        #extraChart .extra-column { text-align:center; color:#d4dff1; font-size:.83rem; }
+        #extraChart .extra-track { height:84px; position:relative; margin:4px 0; background:linear-gradient(to top,#94b7ff0a,#d7e7fc0a); }
+        #extraChart .extra-track i { position:absolute; height:6px; left:8%; right:8%; border-radius:4px; background:#69e3c7; }
+        #extraChart .extra-track i.off { background:#ff8198; }
+        #extraChart .extra-delta { color:#ffb6c5; font-weight:600; }
+        @media (max-width:640px) {
+            #extraStage { padding:14px; }
+            #extraSettings > div { gap:8px; }
+            #extraSettings label { flex-direction:column; align-items:stretch; gap:3px; flex:auto; font-size:.83rem; }
+            #extraSettings select { padding:7px 6px; }
+            #extraAnswers, #extraListen, #extraArrange { gap:7px; }
+            #extraAnswers button, #extraListen button, #extraArrange button { padding:9px 4px; min-width:44px; }
+            #extraAnswers .extra-clean { flex-basis:100%; }
+            #extraPanel #extraNext { flex:auto; }
+            #extraStats { font-size:.88rem; }
+            #extraAnswers button.extra-card { min-height:58px; flex-basis:0; }
+        }
+        @media (max-width:370px) {
+            #extraStage { padding:12px 8px; }
+            #extraAnswers { gap:5px; }
+            #extraAnswers button.extra-card { padding:9px 1px; }
+        }
+                #journalPanel { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-align: left; color: #f1f5ff; }
+        #journalPanel[hidden], #journalPanel [hidden] { display: none; }
+        #journalPanel .practice-tabs { margin: 16px 0 20px; }
+        #journalPanel .journal-line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+        #journalPanel .journal-note { color: #b5c7e1; font-size: .88rem; line-height: 1.6; }
+        #journalPanel .journal-box { background: #ffffff09; border: 1px solid #ffffff20; border-radius: 14px; padding: 18px; }
+        #journalPanel .journal-box p { margin-top: 10px; line-height: 1.65; }
+        #journalPanel .journal-actions { justify-content: flex-start; margin: 18px 0 5px; }
+        #journalPanel .journal-actions button, #journalPanel select { min-height: 44px; }
+        #journalPanel .journal-score { color: #76e8ce; font-weight: 650; }
+        #journalPanel .journal-total { margin: 15px 0; }
+        #journalPanel .journal-big { font-size: 2.35rem; display: block; line-height: 1.25; }
+        #journalPanel .journal-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 20px; align-items: center; }
+        #journalPanel .journal-axes { margin: 8px 0 16px; }
+        #journalPanel .journal-axis { min-width: 0; display: flex; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #ffffff20; }
+        #journalPanel .journal-axis > div { flex: 1; min-width: 0; }
+        #journalPanel .journal-axis small { display: block; margin-top: 4px; font-size: .8rem; line-height: 1.5; color: #bfcee4; }
+        #journalPanel .journal-axis button { min-height: 44px; padding: 8px 11px; }
+        #journalPanel .journal-chart { display: block; width: 100%; height: auto; }
+        #journalPanel .journal-radar { max-width: 460px; margin: 0 auto; }
+        #journalPanel .journal-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; color: #76e8ce; font-size: .85rem; margin: 6px 0 16px; }
+        #journalPanel .journal-legend span::before { content: ""; display: inline-block; border-top: 2px solid; width: 20px; margin: 0 6px 4px 0; }
+        #journalPanel .journal-legend .previous { color: #ffbc76; }
+        #journalPanel .journal-legend .previous::before { border-top-style: dashed; }
+        #journalPanel .journal-filters { display: grid; gap: 12px; grid-template-columns: minmax(150px, 1fr) 2fr; }
+        #journalPanel .journal-filters label { min-width: 0; display: grid; gap: 6px; font-size: .88rem; color: #cedbee; }
+        #journalPanel .journal-filters select { width: 100%; min-width: 0; font-size: 1rem; text-overflow: ellipsis; padding-left: 10px; }
+        #journalPanel option { background: #202f50; color: #f5f7ff; }
+        #journalPanel .journal-bars { display: grid; gap: 12px; }
+        #journalPanel .journal-bars > div { display: grid; gap: 10px; grid-template-columns: 6em 1fr 4em; align-items: center; font-size: .94rem; }
+        #journalPanel .journal-bars b { text-align: right; }
+        #journalPanel .journal-track { border-radius: 6px; background: #ffffff19; overflow: hidden; }
+        #journalPanel .journal-track i { display: block; background: #76e8ce; height: 10px; border-radius: inherit; }
+        #journalPanel .previous .journal-track i { background: #ffbc76; }
+        #journalPanel .journal-highlight { color: #dce8fa; line-height: 1.7; background: #5c9fe422; padding: 12px 16px; border-radius: 10px; margin: 14px 0; font-size: .92rem; }
+        #journalPanel .journal-spark { max-width: 620px; margin: 6px auto 0; }
+        #journalPanel #journalClear { color: #ffadbc; font-size: .88rem; }
+        #journalPanel details { margin-top: 18px; }
+        #journalPanel summary { color: #d5e3fa; padding: 12px 0; cursor: pointer; }
+        #journalPanel .journal-day { border-bottom: 1px solid #ffffff19; padding: 9px 0; font-size: .88rem; }
+        @media (max-width:720px) {
+            #journalPanel .journal-grid, #journalPanel .journal-filters { grid-template-columns: minmax(0,1fr); gap: 8px; }
+            #journalPanel .journal-box { padding: 14px; }
+            #journalPanel .journal-actions > button { flex: 1 1 auto; padding: 9px 10px; }
+            #journalPanel .journal-bars > div { font-size: .85rem; gap: 6px; }
+            #journalPanel .journal-big { font-size: 2rem; }
+            #journalPanel .journal-highlight { font-size: .88rem; padding: 10px 12px; }
+        }
     </style>
 </head>
 <body>
@@ -755,32 +977,55 @@
     </div>
 
     <div class="container">
-        <h1>🎹 钢琴音感与音准训练器</h1>
-        <p class="subtitle">单音听辨 · 音准训练 · 自由弹奏 · 练耳小游戏，用真实钢琴采样打磨你的耳朵</p>
+        <h1 class="site-title"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e14163" rx="8"/><path fill="#fff" d="M5 8h22v16H5z"/><path fill="#e14163" d="M10 8h4v9h-4zM18 8h4v9h-4zM11.5 17h1v7h-1zM19.5 17h1v7h-1z"/></svg>钢琴音感与音准训练器</h1>
+        <p class="subtitle">Salamander 三角钢琴采样 · 十二平均律</p>
 
         <div class="sample-notice" id="sampleNotice" hidden>
             <p id="sampleNoticeText" role="status" aria-live="polite"></p>
             <button type="button" id="sampleRetry" class="secondary" onclick="retrySamples()">重试加载</button>
         </div>
 
-        <!-- 模式选择 -->
-        <nav class="mode-tabs" aria-label="训练模式">
-            <button type="button" class="mode-tab active" data-mode="training" aria-current="true" onclick="switchMode('training')">
-                🎵 音感训练
-            </button>
-            <button type="button" class="mode-tab" data-mode="freeplay" onclick="switchMode('freeplay')">
-                🎹 自由弹奏
-            </button>
+                <nav class="mode-tabs" aria-label="主导航">
+            <button type="button" class="mode-tab active" data-mode="training" aria-current="true" onclick="switchMode('training')">音感训练</button>
+            <button type="button" class="mode-tab" data-mode="freeplay" onclick="switchMode('freeplay')">自由弹奏</button>
             <details class="games-menu" id="gamesMenu">
-                <summary id="gamesMenuToggle">练耳小游戏 <span class="games-menu-caret" aria-hidden="true">▾</span></summary>
+                <summary id="gamesMenuToggle">练耳小游戏<span class="games-menu-caret" aria-hidden="true">▾</span></summary>
                 <div class="games-menu-items" id="gamesMenuItems">
-                    <button type="button" data-game-mode="pitch" data-pitch-submode="direction" aria-controls="pitchPanel">🎯 偏差方向</button>
-                    <button type="button" data-game-mode="pitch" data-pitch-submode="tuning" aria-controls="pitchPanel">🎼 调准练习</button>
-                    <button type="button" data-game-mode="melody" aria-controls="melodyPanel">🎶 听音接龙</button>
-                    <button type="button" data-game-mode="interval" aria-controls="intervalPanel">🎼 音程挑战</button>
+                    <button type="button" data-game-mode="pitch" data-pitch-submode="direction" aria-controls="pitchPanel">
+                        <svg viewBox="0 0 24 24"><path d="M2 12h4l2-8 4 16 3-12 2 7 2-3h3"/></svg>
+                        <span>微分音听辨<small>偏高偏低 · 是否相同 · 谁更准</small></span>
+                    </button>
+                    <button type="button" data-game-mode="pitch" data-pitch-submode="tuning" aria-controls="pitchPanel">
+                        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18M8 3v8M16 13v8"/></svg>
+                        <span>调准练习<small>听拍频，把两个音调到一致</small></span>
+                    </button>
+                    <button type="button" data-game-mode="melody" aria-controls="melodyPanel">
+                        <svg viewBox="0 0 24 24"><path d="M8 18V6l12-3v12M8 18a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0M20 15a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0"/></svg>
+                        <span>音高记忆<small>听音接龙 · 音高排序</small></span>
+                    </button>
+                    <button type="button" data-game-mode="interval" aria-controls="intervalPanel">
+                        <svg viewBox="0 0 24 24"><path d="M3 19h6M15 5h6M12 18V6M9 9l3-3 3 3M9 15l3 3 3-3"/></svg>
+                        <span>音程训练<small>音程挑战 · 音程微偏差</small></span>
+                    </button>
+                    <button type="button" data-game-mode="detect" aria-controls="extraPanel">
+                        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+                        <span>旋律找错<small>对照找错 · 盲听找错</small></span>
+                    </button>
                 </div>
             </details>
+            <button type="button" class="mode-tab" data-mode="journal" aria-controls="journalPanel" onclick="switchMode('journal')">我的记录</button>
         </nav>
+        <div id="practiceGroups" hidden>
+            <div class="practice-tabs" data-tabs="melody sort" role="group" aria-label="音高记忆" hidden>
+                <button type="button" data-practice="melody" onclick="switchMode('melody')">听音接龙</button>
+                <button type="button" data-practice="sort" onclick="switchMode('sort')">音高排序</button>
+            </div>
+            <div class="practice-tabs" data-tabs="interval deviation" role="group" aria-label="音程训练" hidden>
+                <button type="button" data-practice="interval" onclick="switchMode('interval')">音程挑战</button>
+                <button type="button" data-practice="deviation" onclick="switchMode('deviation')">音程微偏差</button>
+            </div>
+        </div>
+        <p id="storageNotice" role="status" hidden>浏览器未能保存本次进度，离开前请到「我的记录」导出备份。</p>
 
         <!-- 控制面板 -->
         <div class="controls">
@@ -794,16 +1039,16 @@
                     <select id="highNote" aria-describedby="rangeScope"></select>
                 </div>
                 <button class="primary" id="btnNewQuestion" onclick="newQuestion()">
-                    🎲 出题 (A)
+                    出题 <kbd>A</kbd>
                 </button>
                 <button class="secondary" id="btnReplay" onclick="replayCurrentNote()" disabled>
-                    🔁 重听 (S)
+                    重听 <kbd>S</kbd>
                 </button>
                 <button class="accent" id="btnPlayOctave" onclick="playOctaveHint()" style="display:none;">
-                    🎼 播放参考 (D)
+                    播放参考 <kbd>D</kbd>
                 </button>
                 <button class="secondary" id="btnShowAnswer" onclick="showAnswer()" disabled>
-                    💡 显示答案 (F)
+                    显示答案 <kbd>F</kbd>
                 </button>
             </div>
             <p class="range-scope" id="rangeScope">此音域适用于所有练习和小游戏；自由弹奏不受限制。</p>
@@ -812,7 +1057,7 @@
         <!-- 高级设置（折叠） -->
         <div class="accordion">
             <div class="accordion-header" onclick="toggleAccordion(this)">
-                <span>⚙️ 高级设置</span>
+                <span>参考音与高级设置</span>
                 <span class="arrow">▼</span>
             </div>
             <div class="accordion-body">
@@ -914,7 +1159,7 @@
 
         <!-- 状态栏 -->
         <div class="status-bar">
-            <div class="status-text" id="statusText">请设置音域范围后点击「出题」开始练习</div>
+            <div class="status-text" id="statusText">请选择一个音域</div>
             <div class="score-display">
                 <div class="score-item correct">
                     <div class="value" id="correctCount">0</div>
@@ -942,7 +1187,7 @@
 
         <!-- 提示区域 -->
         <div class="hint-area" id="hintArea">
-        <span class="hint-info">选择音域范围和参考模式，开始音感训练之旅 🎵</span>
+        <span class="hint-info">点击「出题」听钢琴音，再按下对应琴键。</span>
         </div>
 
         <!-- 钢琴键盘 -->
@@ -976,74 +1221,80 @@
             </div>
         </div>
 
-        <!-- 音准（微分音）训练模式面板 -->
-        <div id="pitchPanel" style="display:none;">
+        <section id="pitchPanel" aria-labelledby="pitchModeTitle" style="display:none;">
             <div class="pitch-block">
-                <h2 class="pitch-mode-title" id="pitchModeTitle">🎯 偏差方向</h2>
-                <div class="pitch-submode-desc" id="pitchSubModeDesc"></div>
-
-                <div class="controls-row" style="justify-content:center; margin-bottom:14px;">
-                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:0.85em; color:#aaa;">
-                        <input type="checkbox" id="smartPitchWeight" checked style="cursor:pointer;">
-                        智能出题·薄弱音区优先（按历史表现，给更难练的音更多机会）
-                    </label>
+                <div class="pitch-heading">
+                    <h2 class="pitch-mode-title" id="pitchModeTitle">微分音听辨</h2>
+                    <span class="pitch-badge"><span id="pitchStatLabel1">当前难度</span>　<b id="pitchStatVal1">50 音分</b></span>
                 </div>
-
-                <div class="pitch-status">
-                    <span><span id="pitchStatLabel1">当前难度</span>：<b id="pitchStatVal1">50 音分</b></span>
-                    <span><span id="pitchStatLabel2">最小可辨</span>：<b id="pitchStatVal2">-</b></span>
+                <div class="practice-tabs" id="pitchTabs" role="group" aria-label="微分音听辨玩法">
+                    <button id="pitchTabDirection" data-pitch-tab="direction" onclick="switchMode('pitch','direction')">偏高偏低</button>
+                    <button id="pitchTabSame" data-pitch-tab="same" onclick="switchMode('pitch','same')">是否相同</button>
+                    <button id="pitchTabCloser" data-pitch-tab="closer" onclick="switchMode('pitch','closer')">谁更准</button>
                 </div>
-
-                <div class="pitch-play-row">
-                    <button class="primary" id="btnPitchNew" onclick="newPitchQuestion()">🎲 出题 / 下一题 (A)</button>
-                    <button class="secondary" id="btnPitchReplay" onclick="replayPitch()" disabled>🔁 重听 (S)</button>
+                <div class="pitch-tools">
+                    <label><input type="checkbox" id="smartPitchWeight" checked> 薄弱音区优先</label>
+                    <span><span id="pitchStatLabel2">历史最小答对值</span>　<b id="pitchStatVal2">–</b></span>
                 </div>
-
-                <!-- 偏差方向答题按钮 -->
-                <div class="pitch-answers" id="pitchAnsDirection">
-                    <button class="pitch-ans-btn pitch-ans-up" onclick="answerPitchDirection('up')" disabled>⬆️ 偏高 (D)</button>
-                    <button class="pitch-ans-btn pitch-ans-down" onclick="answerPitchDirection('down')" disabled>⬇️ 偏低 (F)</button>
-                </div>
-                <!-- 调准练习：滑块 + 试听 + 确认 -->
-                <div id="pitchTuning" style="display:none;">
-                    <div class="pitch-tuning-label">拖动滑块，把目标音「调准」到与基准音一致（同时听时消除嗡嗡的拍频）：</div>
-                    <input type="range" id="pitchTuneSlider" class="pitch-tune-slider" min="0" max="100" step="0.25" value="50"
-                           oninput="updateTuneFromSlider(this.value)" onchange="playPitchAdjusted()" disabled>
-                    <div class="pitch-tuning-hint">← 偏低　　　　　　偏高 →（准点位置随机隐藏，请靠耳朵找；键盘 S 调低 / D 调高，滑块聚焦时方向键可更精细微调）</div>
-                    <div class="pitch-tuning-actions">
-                        <button class="secondary" id="btnPitchDown" onclick="nudgeTune(-1)" disabled>🔽 调低 (S)</button>
-                        <button class="secondary" id="btnPitchUp" onclick="nudgeTune(1)" disabled>🔼 调高 (D)</button>
+                <div class="pitch-task">
+                    <div class="pitch-submode-desc" id="pitchSubModeDesc"></div>
+                    <div class="pitch-play-row">
+                        <button class="primary" id="btnPitchNew" onclick="newPitchQuestion()"><span id="pitchAction">出题</span> <kbd>A</kbd></button>
+                        <button class="secondary" id="btnPitchReplay" onclick="replayPitch()" disabled>重听整题 <kbd>S</kbd></button>
+                        <div id="pitchIsolated" hidden>
+                            <button onclick="replayPitchPart(0)" disabled>基准音</button>
+                            <button onclick="replayPitchPart(1)" disabled>候选 A</button>
+                            <button onclick="replayPitchPart(2)" disabled>候选 B</button>
+                        </div>
                     </div>
-                    <div class="pitch-tuning-actions">
-                        <button class="secondary" id="btnPitchRef" onclick="playPitchRef()" disabled>🎵 重听基准音 (Z)</button>
-                        <button class="secondary" id="btnPitchAdjusted" onclick="playPitchAdjusted()" disabled>🎚️ 试听调整音 (X)</button>
-                        <button class="secondary" id="btnPitchBoth" onclick="playPitchBoth()" disabled>🎯 两音同时听 (C)</button>
+                    <div id="pitchReveal" hidden>
+                        <div class="pitch-marker"><strong>A</strong><div class="pitch-track"><span id="pitchLineA"></span></div><b id="pitchValueA"></b></div>
+                        <div class="pitch-marker"><strong>B</strong><div class="pitch-track"><span id="pitchLineB"></span></div><b id="pitchValueB"></b></div>
+                        <div class="pitch-legend"><span>−50</span><span>基准音　0</span><span>+50</span></div>
                     </div>
-                    <div class="pitch-tuning-actions">
-                        <button class="pitch-ans-btn pitch-ans-yes" id="btnPitchConfirm" onclick="confirmTuning()" disabled style="max-width:220px;">✅ 确认调准 (F)</button>
+                    <div class="pitch-answers" id="pitchAnsDirection">
+                        <button id="pitchAnswerFirst" class="pitch-ans-btn" onclick="answerPitchOption(0)" disabled><span></span><kbd>D</kbd></button>
+                        <button id="pitchAnswerSecond" class="pitch-ans-btn" onclick="answerPitchOption(1)" disabled><span></span><kbd>F</kbd></button>
+                    </div>
+                    <div id="pitchTuning" hidden>
+                        <div class="pitch-tuning-actions" style="margin-top:10px">
+                            <button id="btnPitchRef" onclick="playPitchRef()" disabled>基准音 <kbd>Z</kbd></button>
+                            <button id="btnPitchAdjusted" onclick="playPitchAdjusted()" disabled>调整音 <kbd>X</kbd></button>
+                            <button class="secondary" id="btnPitchBoth" onclick="playPitchBoth()" disabled>同时听 <kbd>C</kbd></button>
+                        </div>
+                        <input type="range" id="pitchTuneSlider" class="pitch-tune-slider" min="0" max="100" step="0.25" value="50"
+                               aria-label="相对起点的调整量（音分）" oninput="updateTuneFromSlider(this.value)" onchange="playPitchAdjusted()" disabled>
+                        <div class="pitch-axis"><span>调低</span><span>起点</span><span>调高</span></div>
+                        <div class="pitch-tuning-actions">
+                            <button id="btnPitchDown" onclick="nudgeTune(-1)" disabled>− 1 音分 <kbd>S</kbd></button>
+                            <button id="btnPitchUp" onclick="nudgeTune(1)" disabled>+ 1 音分 <kbd>D</kbd></button>
+                        </div>
+                        <div class="pitch-bottom">
+                            <span>松开滑块即可试听</span>
+                            <button class="primary" id="btnPitchConfirm" onclick="confirmTuning()" disabled>确认调准 <kbd>F</kbd></button>
+                        </div>
                     </div>
                 </div>
-
-                <div class="pitch-feedback" id="pitchFeedback">选择子模式后点击「出题」开始 🎧</div>
-
+                <div class="pitch-feedback" id="pitchFeedback" role="status" aria-live="polite">点击「出题」开始</div>
                 <div class="pitch-stats">
                     <div class="pitch-stat"><div class="v" id="pitchStreak">0</div><div class="l">连对</div></div>
-                    <div class="pitch-stat"><div class="v" id="pitchAccuracy">-</div><div class="l">正确率</div></div>
+                    <div class="pitch-stat"><div class="v" id="pitchAccuracy">–</div><div class="l" id="pitchAccuracyLabel">正确率</div></div>
                     <div class="pitch-stat"><div class="v" id="pitchTotal">0</div><div class="l">总题数</div></div>
-                    <button class="secondary" onclick="resetPitchStats()" style="padding:6px 12px;">↺ 重置</button>
+                </div>
+                <div class="pitch-bottom">
+                    <span id="pitchSubStats"></span>
+                    <button class="pitch-reset" onclick="resetPitchStats()">重置本项</button>
                 </div>
             </div>
-
             <p id="pitchLegacyArchive" class="pitch-tuning-hint" hidden></p>
-
             <div class="pitch-block">
-                <h3 id="pitchCurveTitle" style="font-size:0.9em;color:#888;margin-bottom:8px;">📉 听辨阈值曲线（数值越低越好，单位：音分）</h3>
-                <canvas id="pitchCurveCanvas"></canvas>
+                <h3 id="pitchCurveTitle">练习难度曲线（音分）</h3>
+                <canvas id="pitchCurveCanvas" aria-labelledby="pitchCurveTitle"></canvas>
             </div>
-        </div>
+        </section>
 
         <section id="melodyPanel" class="melody-panel" aria-labelledby="melodyTitle" hidden>
-            <h2 id="melodyTitle">🎶 听音接龙</h2>
+            <h2 id="melodyTitle">听音接龙</h2>
             <p class="melody-intro">先试听下方琴键，再按「开始接龙」。从三个音开始，听完后按顺序复现；答对一轮就加一个音，成功复现八个音即通关。琴键取自首页音域。</p>
             <div class="melody-score">
                 <span>本局 <strong id="melodyScore">0</strong> 轮</span>
@@ -1065,7 +1316,7 @@
         </section>
 
         <section id="intervalPanel" class="melody-panel" aria-labelledby="intervalTitle" hidden>
-            <h2 id="intervalTitle">🎼 音程挑战</h2>
+            <h2 id="intervalTitle">音程挑战</h2>
             <p class="melody-intro">每轮五题。听两个钢琴音，猜它们相隔多远，不用猜音名。前三题只上行，后两题也可能下行。两音都从首页音域中选取。</p>
             <div class="melody-score">
                 <span>进度 <strong id="intervalProgress">0 / 5</strong></span>
@@ -1086,28 +1337,173 @@
         </section>
 
         <div class="keyboard-hint" id="keyboardHint">
-            💡 点击钢琴键来回答 | 在范围内的琴键有蓝色底边标记 | 绿色=正确 红色=错误 黄色=正确答案
+            蓝边为练习音域　·　绿色为答对　·　红色为错选　·　黄色为揭晓的答案
         </div>
 
         <!-- 操作历史 -->
         <div class="history" id="history" style="margin-top: 15px;">
-            <h3>📋 练习记录</h3>
+            <h3>本次练习</h3>
             <div id="historyList"></div>
         </div>
 
         <!-- 进步曲线 -->
         <div class="curve-panel" id="curvePanel">
-            <h3>📈 进步曲线（累计正确率）</h3>
+            <h3>历史正确率</h3>
             <canvas id="curveCanvas"></canvas>
         </div>
 
-        <!-- 练习记录 导出/导入（全模式通用）-->
-        <div class="data-tools">
-            <button class="secondary" onclick="exportProgress()">💾 导出记录</button>
-            <label class="data-import-label">📂 导入记录
-                <input type="file" accept="application/json" onchange="importProgress(this)" style="display:none;">
-            </label>
-        </div>
+                <section id="extraPanel" class="practice-shell" aria-labelledby="extraTitle" hidden>
+            <div class="extra-heading">
+                <h2 id="extraTitle"></h2>
+                <span id="extraRange"></span>
+            </div>
+            <div id="extraDetectTabs" class="practice-tabs" role="group" aria-label="找错方式" hidden>
+                <button type="button" data-detect="compare">对照找错</button>
+                <button type="button" data-detect="blind">盲听找错</button>
+            </div>
+            <div id="extraSettings">
+                <div data-extra-mode="deviation" hidden>
+                    <label>方向
+                        <select id="extraDirection">
+                            <option value="up">上行</option>
+                            <option value="down">下行</option>
+                        </select>
+                    </label>
+                    <label>音程
+                        <select id="extraInterval">
+                            <option value="5">纯四度</option>
+                            <option value="7" selected>纯五度</option>
+                            <option value="12">纯八度</option>
+                        </select>
+                    </label>
+                    <label>偏差档
+                        <select id="extraDeviation">
+                            <option value="50">50 音分</option>
+                            <option value="40">40 音分</option>
+                            <option value="30">30 音分</option>
+                            <option value="25">25 音分</option>
+                            <option value="20" selected>20 音分</option>
+                            <option value="15">15 音分</option>
+                            <option value="10">10 音分</option>
+                            <option value="5">5 音分</option>
+                        </select>
+                    </label>
+                </div>
+                <div data-extra-mode="sort" hidden>
+                    <label>数量
+                        <select id="extraCount">
+                            <option value="3">3 张</option>
+                            <option value="4" selected>4 张</option>
+                            <option value="5">5 张</option>
+                        </select>
+                    </label>
+                    <label>音高范围
+                        <select id="extraGap">
+                            <option value="0">不同琴键</option>
+                            <option value="30">同一琴键 · 至少 30 音分</option>
+                            <option value="20">同一琴键 · 至少 20 音分</option>
+                            <option value="15" selected>同一琴键 · 至少 15 音分</option>
+                            <option value="10">同一琴键 · 至少 10 音分</option>
+                            <option value="5">同一琴键 · 至少 5 音分</option>
+                        </select>
+                    </label>
+                </div>
+                <div data-extra-mode="detect" hidden>
+                    <select id="extraDetectMode" aria-label="找错方式" hidden>
+                        <option value="compare">对照</option>
+                        <option value="blind">盲听</option>
+                    </select>
+                    <label>长度
+                        <select id="extraLength">
+                            <option value="5">5 音</option>
+                            <option value="6">6 音</option>
+                            <option value="7">7 音</option>
+                            <option value="8">8 音</option>
+                            <option value="9">9 音</option>
+                            <option value="10">10 音</option>
+                            <option value="11">11 音</option>
+                            <option value="12">12 音</option>
+                        </select>
+                    </label>
+                    <label>速度
+                        <select id="extraSpeed">
+                            <option value="760">慢速</option>
+                            <option value="550" selected>中速</option>
+                            <option value="380">快速</option>
+                        </select>
+                    </label>
+                    <label>偏差档
+                        <select id="extraDrift">
+                            <option value="50">50 音分</option>
+                            <option value="40">40 音分</option>
+                            <option value="30">30 音分</option>
+                            <option value="25" selected>25 音分</option>
+                            <option value="20">20 音分</option>
+                            <option value="15">15 音分</option>
+                            <option value="10">10 音分</option>
+                            <option value="5">5 音分</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <div id="extraStage">
+                <p id="extraPrompt"></p>
+                <div id="extraListen" hidden>
+                    <button type="button" id="extraReference">▶ 标准句</button>
+                    <button type="button" id="extraReplay" class="secondary">▶ 重听</button>
+                    <button type="button" id="extraStop">停止</button>
+                </div>
+                <div id="extraChart" hidden></div>
+                <div id="extraAnswers" role="group" aria-label="选择答案"></div>
+                <div id="extraArrange" hidden>
+                    <button type="button" id="extraLeft">← 左移</button>
+                    <button type="button" id="extraRight">右移 →</button>
+                    <button type="button" id="extraSubmit" class="primary">确认顺序</button>
+                </div>
+                <div id="extraFeedback" role="status"></div>
+            </div>
+            <div class="extra-footer">
+                <div id="extraStats"></div>
+                <button type="button" id="extraNext" class="primary" aria-keyshortcuts="A">开始练习</button>
+            </div>
+            <button type="button" id="extraReset">重置此项记录</button>
+        </section>
+                <section id="journalPanel" class="practice-shell" hidden aria-labelledby="journalTitle">
+            <div class="journal-line">
+                <h2 id="journalTitle">我的记录</h2>
+                <span id="journalToday" class="journal-note"></span>
+            </div>
+            <div class="practice-tabs" role="group" aria-label="记录视图">
+                <button type="button" data-journal-tab="profile" aria-pressed="true" class="active" aria-controls="journalProfile">六维画像</button>
+                <button type="button" data-journal-tab="history" aria-pressed="false" aria-controls="journalHistory">历史曲线</button>
+                <button type="button" data-journal-tab="backup" aria-pressed="false" aria-controls="journalBackup">备份</button>
+            </div>
+            <div id="journalProfile"></div>
+            <div id="journalHistory" hidden>
+                <div class="journal-filters">
+                    <label>练习项目<select id="journalGame"></select></label>
+                    <label>练习条件<select id="journalCondition"></select></label>
+                </div>
+                <div id="journalSummary" aria-live="polite"></div>
+                <div class="journal-line journal-actions">
+                    <button type="button" id="journalResume" class="primary">继续练习</button>
+                    <button type="button" id="journalClear">重置这项练习</button>
+                </div>
+            </div>
+            <div id="journalBackup" class="journal-box" hidden>
+                <h3>在不同设备间迁移记录</h3>
+                <p>记录保存在当前浏览器。换设备或清除网站数据前，可将练习设置、成绩和分项历史导出为 JSON。</p>
+                <div class="journal-line journal-actions">
+                    <button type="button" class="primary" onclick="exportProgress()">导出记录</button>
+                    <button type="button" onclick="document.getElementById('journalImport').click()">导入记录</button>
+                    <input type="file" accept=".json,application/json" id="journalImport" onchange="importProgress(this)" hidden>
+                </div>
+                <p class="journal-note">导入前请先备份当前记录。旧版中缺少日期或难度信息的成绩会保留在原练习统计中，不会换算成画像数据。</p>
+            </div>
+        </section>
+        <footer class="piano-credit">
+            钢琴练耳 1.1　·　<a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html" target="_blank" rel="noopener noreferrer">Salamander Grand Piano V3</a>　·　Alexander Holm
+        </footer>
     </div>
 
 <script>
@@ -1174,6 +1570,7 @@ let highNoteIndex = 87;     // 高音范围索引
 let correctCount = 0;
 let wrongCount = 0;
 let totalCount = 0;
+const playingNotes = new Set();
 let currentPlayingSource = null;  // 当前播放的音源
 let freeplayOctave = 4;  // 自由弹奏映射的起始八度
 let activeKeySources = {};  // 自由弹奏时同时按下的键 -> {source, gain}
@@ -1190,34 +1587,988 @@ let lastNewQuestionAt = 0;  // 上次出题时间戳（用于出题防抖，避�
 let noteStats = {};         // 每个音的答题统计: name -> {correct, wrong}，用于薄弱音加权
 let resultHistory = [];     // 每题结果序列(1对/0错)，用于绘制进步曲线
 
-// ===== 音准（微分音）训练模式状态 =====
-const PITCH_CENTS_LADDER = [50, 40, 30, 25, 20, 15, 12, 10, 8, 6, 5, 4, 3, 2]; // 难度阶梯（音分），越靠后越难；末段已超出常人听辨极限
-let pitchSubMode = 'direction';   // 'direction'(偏差方向) | 'tuning'(调准练习)
-let pitchLadderIdx = 0;           // 当前难度档位索引（自适应阶梯）
-let pitchConsecCorrect = 0;       // 连续答对计数（2-down-1-up 阶梯用）
-let pitchBaseMidi = null;         // 当前基准音 MIDI
-let pitchTargetCents = 0;         // 目标偏移（含符号；拍频模式 0 表示对齐）
-let pitchQuestionActive = false;  // 是否有活动题
-let pitchScored = false;          // 当前题是否已计分
+// 三个听辨玩法共用阶梯规则，独立保存进度和每题出题档位。
+const PITCH_CENTS_LADDER = [50, 40, 30, 25, 20, 15, 12, 10, 8, 6, 5, 4, 3, 2];
+const PITCH_MODES = ['direction', 'same', 'closer', 'tuning'];
+const PITCH_OPTIONS = {
+    direction: ['偏高', '偏低'], same: ['相同', '不同'], closer: ['A 更准', 'B 更准']
+};
+function emptyPitchTrack(mode) {
+    // 谁更准的两个距离均在 5 至 50 音分内，距离差最多取 40 音分档。
+    return { ladderIdx: mode === 'closer' ? 1 : 0, consecutive: 0, reversed: false,
+        minJnd: null, jndHistory: [] };
+}
 function emptyPitchCounters() { return { correct: 0, wrong: 0, total: 0, streak: 0 }; }
-const pitchCounters = { direction: emptyPitchCounters(), tuning: emptyPitchCounters() };
-let pitchLegacyCombined = null; // 旧版两种练习共用的统计，只归档，不混入任何一个模式。
-let pitchMinJnd = null;           // 历史最小可辨（音分，偏差方向模式）
-let pitchJndHistory = [];         // 每题被测难度序列，用于阈值曲线（偏差方向模式）
-let lastPitchQuestionAt = 0;      // 出题防抖时间戳
-let pitchStimulusTimer = null;    // “先后播两个音”的延时器（用于清理，避免连点出题声音串味）
+const pitchCounters = Object.fromEntries(PITCH_MODES.map(k => [k, emptyPitchCounters()]));
+const pitchTracks = Object.fromEntries(Object.keys(PITCH_OPTIONS).map(k => [k, emptyPitchTrack(k)]));
+const pitchGroups = { same: emptyPitchCounters(), closer: emptyPitchCounters() }; // 分别记录相同题、同侧题；另一类由总数求差。
+let pitchSubMode = 'direction';
+let pitchNoteStats = {};
+let pitchLegacyCombined = null;
+let pitchBestResidual = null;
+let pitchResidualHistory = [];
+let pitchBaseMidi = null;
+let pitchBaseName = '';
+let pitchVelocityLayer = null;
+let pitchTargetCents = 0; // 听辨目标音或候选 A；调准练习的初始偏差
+let pitchOtherCents = 0;  // 候选 B
+let pitchTuneCents = 0;   // 滑块调节后的偏差
+let pitchQuestionActive = false;
+let pitchScored = false;
+let pitchReplayed = false;
+let pitchStimulusTimer = null;
 let pitchPlayingSources = [];
-let pitchVelocityLayer = null;    // 同一题的参考音和目标音共享力度与音色
-let pitchReversed = false;        // 偏差方向：是否已出现首次答错（用于粗搜→细搜切换）
-let pitchBaseName = '';           // 当前基准音名（用于薄弱音区统计）
-let pitchNoteStats = {};          // 每个音的音准表现: name -> {dirN,dirWrong,tuneN,tuneResid}
-// 调准练习专属
-let pitchBestResidual = null;     // 历史最小调准残差（音分）
-let pitchResidualHistory = [];    // 每题调准残差序列，用于残差曲线
-let pitchTrueRaw = 50;            // 调准题隐藏的"准点"滑块位置
-let pitchTuneCents = 0;           // 当前滑块对应的目标音分偏差
+let lastPitchQuestionAt = 0;
 const LS_KEY = 'pianoEarTrainer_v1';
-const SETTING_IDS = ['lowNote','highNote','octaveSpeed','octaveRefMode','hintType','contextRange','intervalType','intervalDirection','velocityMode','velocityLevel','smartWeight','smartPitchWeight'];
+const SETTING_IDS = ['lowNote','highNote','octaveSpeed','octaveRefMode','hintType','contextRange','intervalType','intervalDirection','velocityMode','velocityLevel','smartWeight','smartPitchWeight',
+    'extraInterval','extraDirection','extraDeviation','extraCount','extraGap','extraDetectMode','extraLength','extraSpeed','extraDrift'];
+
+// Measured attack-decay fundamental minus 12-TET, cents in AVAILABLE_SAMPLES order.
+// Regenerate via python3 scripts/calibrate.py when replacing the samples.
+const SAMPLE_DEVIATIONS = {
+    mf: [-27.22, -26.41, -16.54, -11.01, -8.43, -11.55, -11.18, -5.34, -5.89, -13.57, -1.85, -5.53, 0.65, -1.6, 1.06, -2.73, 1.64, 3.25, 3.31, 4.79, 7.44, 8.63, 10.73, 13.56, 10.01, 21.87, 20.12, 26.81, 38.08, 99.32],
+    pp: [-25.63, -25.91, -17.1, -10.83, -8.2, -11.27, -11.25, -5.26, -5.94, -15.18, -1.69, -6.2, 0.86, -1.3, 0.98, -2.78, 1.1, 3.41, 3.42, 4.97, 7.75, 8.64, 11.49, 13.9, 11.42, 22.22, 20.55, 27.62, 38.47, 99.55],
+    p: [-28.82, -25.38, -16.18, -10.84, -8.37, -11.41, -11.24, -5.38, -5.95, -13.56, -1.82, -5.83, 0.77, -1.39, 0.91, -2.75, 1.42, 3.33, 3.38, 4.86, 7.6, 8.55, 11.0, 13.7, 10.74, 22.25, 20.33, 27.2, 38.28, 99.49],
+    mp: [-26.77, -26.27, -16.04, -11.08, -8.37, -11.47, -11.19, -5.35, -5.94, -13.52, -1.83, -5.83, 0.71, -1.51, 1.02, -2.73, 1.55, 3.32, 3.33, 4.82, 7.48, 8.28, 10.78, 13.57, 10.35, 22.0, 20.26, 26.98, 38.2, 99.41],
+    f: [-28.43, -25.94, -16.61, -11.09, -8.3, -11.53, -11.13, -5.34, -5.9, -13.71, -1.87, -6.67, 0.64, -1.68, 1.1, -2.7, 1.72, 3.18, 3.29, 4.76, 7.43, 8.49, 10.69, 13.69, 9.81, 21.59, 16.92, 26.72, 37.98, 99.2],
+    ff: [-25.97, -26.06, -16.46, -10.91, -8.6, -11.45, -11.14, -5.41, -5.82, -14.03, -1.76, -9.16, 0.64, -1.83, 1.22, -2.62, 1.83, 3.07, 3.45, 4.69, 7.45, 8.46, 10.63, 14.13, 9.69, 20.97, 19.93, 26.62, 37.73, 98.91],
+};
+// 每道题由练习模块在首次提交时写一次。旧版总分缺少逐题条件，不在此推算。
+const JOURNAL_GAMES = {
+    training: '单音听辨', direction: '偏高偏低', same: '是否相同', closer: '谁更准',
+    tuning: '调准练习', melody: '听音接龙', sort: '音高排序', interval: '音程挑战',
+    deviation: '音程微偏差', detect: '旋律找错',
+};
+const JOURNAL_AXES = [
+    ['音高识别', 'training'], ['微小音差', 'direction'], ['音准调整', 'tuning'],
+    ['音高记忆', 'melody'], ['音程感知', 'deviation'], ['旋律音准', 'detect'],
+];
+const JOURNAL_LIMIT = 320;
+const JOURNAL_WINDOW = 20;
+let practiceLog = {};
+
+function getPracticeLog() { return practiceLog; }
+
+function getPracticeStats(game) {
+    const { total = 0, correct = 0, streak = 0 } = practiceLog[game] || {};
+    return { total, correct, streak };
+}
+
+function clearPracticeLog(game) { delete practiceLog[game]; }
+
+function validPracticeLog(data) {
+    const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+    const count = v => Number.isSafeInteger(v) && v >= 0 && v < Number.MAX_SAFE_INTEGER;
+    const text = (v, n) => typeof v === 'string' && v.length <= n && !/[\x00-\x1f<>]/.test(v);
+    const keys = (v, allowed) => record(v) && Object.keys(v).every(k => allowed.includes(k));
+    const rowKeys = ['t','ok','replay','lo','hi','d','v','hint','side','equal','residual','offset'];
+    const validRow = r => keys(r, rowKeys) && count(r.t) && r.t <= 8640000000000000 &&
+        typeof r.ok === 'boolean' && typeof r.replay === 'boolean' &&
+        count(r.lo) && count(r.hi) && r.lo >= 21 && r.lo <= r.hi && r.hi <= 108 &&
+        text(r.d, 64) && text(r.v, 12) && (r.hint === undefined || text(r.hint, 60)) &&
+        (r.side === undefined || r.side === 'same' || r.side === 'opposite') &&
+        (r.equal === undefined || typeof r.equal === 'boolean') &&
+        (r.residual === undefined || (Number.isFinite(r.residual) && r.residual >= 0 && r.residual <= 100)) &&
+        (r.offset === undefined || (Number.isFinite(r.offset) && Math.abs(r.offset) <= 100));
+    return record(data) && Object.entries(data).every(([id, value]) => {
+        if (!Object.hasOwn(JOURNAL_GAMES, id) || !keys(value, ['total','correct','streak','rows'])) return false;
+        const { total, correct, streak, rows } = value;
+        if (![total, correct, streak].every(count) || correct > total || streak > correct ||
+            !Array.isArray(rows) || rows.length !== Math.min(total, JOURNAL_LIMIT) || !rows.every(validRow)) return false;
+        const hits = rows.filter(r => r.ok).length;
+        return hits <= correct && rows.length - hits <= total - correct &&
+            rows.slice(rows.length - Math.min(rows.length, streak)).every(r => r.ok) &&
+            (streak >= rows.length || !rows[rows.length - streak - 1].ok);
+    });
+}
+
+function restorePracticeLog(data) {
+    practiceLog = validPracticeLog(data) ? data : {};
+}
+
+function journalHints() {
+    const read = id => document.getElementById(id)?.value || '';
+    const ref = read('octaveRefMode');
+    const label = { none:'无参考', chromatic:'半音阶', diatonic:'自然音阶', context:'窗口',
+        tonic:'主音', standardA:'标准 A', interval:'音程参考' }[ref] || ref;
+    const parts = [label, {none:'无提示', direction:'方向提示', distance:'距离提示'}[read('hintType')]];
+    if (ref === 'context') parts.push(read('contextRange'));
+    if (ref === 'interval') {
+        const size = read('intervalType'), dir = read('intervalDirection');
+        parts.push(size === 'random' ? '随机音程' : size + ' 半音',
+            {up:'上行',down:'下行',both:'先上后下',random:'随机方向'}[dir]);
+    }
+    if (ref && ref !== 'none') parts.push(read('octaveSpeed') + 'ms');
+    return parts.filter(Boolean).join(' · ');
+}
+
+function logPractice(game, correct, details = {}) {
+    if (!Object.hasOwn(JOURNAL_GAMES, game) || typeof correct !== 'boolean') return;
+    const { low, high, valid } = readGameRange();
+    if (!valid) return;
+    const value = id => document.getElementById(id)?.value;
+    const trim = (str, n) => String(str ?? '').replace(/[\x00-\x1f<>]/g, '').slice(0, n);
+    const velocity = details.velocity || (value('velocityMode') === 'random' ? '随机力度' : value('velocityLevel'));
+    const row = { t: Date.now(), ok: correct, replay: Boolean(details.replay),
+        lo: low, hi: high, d: trim(details.difficulty, 64), v: trim(velocity, 12) };
+    if (game === 'training') row.hint = trim(journalHints(), 60);
+    if (details.side === 'same' || details.side === 'opposite') row.side = details.side;
+    if (typeof details.equal === 'boolean') row.equal = details.equal;
+    if (Number.isFinite(details.residual) && details.residual >= 0 && details.residual <= 100) row.residual = details.residual;
+    if (Number.isFinite(details.offset) && Math.abs(details.offset) <= 100) row.offset = details.offset;
+
+    const state = practiceLog[game] ??= { total: 0, correct: 0, streak: 0, rows: [] };
+    state.total++;
+    if (correct) state.correct++;
+    state.streak = correct ? state.streak + 1 : 0;
+    state.rows.push(row);
+    if (state.rows.length > JOURNAL_LIMIT) state.rows.shift();
+    saveState();
+}
+
+function journalDate(t) {
+    const date = new Date(t);
+    const pad = n => String(n).padStart(2, '0');
+    return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+}
+
+// 使用 Map 精确区分音域、题型、难度、力度和提示。各组只比较自身的时间窗口。
+function journalGroups(game) {
+    const groups = new Map();
+    for (const row of practiceLog[game]?.rows || []) {
+        const key = JSON.stringify([row.d, row.lo, row.hi, row.v, row.hint]);
+        if (!groups.has(key)) {
+            const range = gameNoteName(row.lo) + ' 至 ' + gameNoteName(row.hi);
+            const label = [row.d, row.hint, range, row.v].filter(Boolean).join(' · ');
+            groups.set(key, { key, label, rows: [] });
+        }
+        groups.get(key).rows.push(row);
+    }
+    return [...groups.values()].sort((a,b) => b.rows.at(-1).t - a.rows.at(-1).t);
+}
+
+function journalHits(rows) { return rows.reduce((n, r) => n + Number(r.ok), 0); }
+
+function journalWindow(rows) {
+    const recent = rows.slice(-JOURNAL_WINDOW);
+    const previous = rows.length >= 2 * JOURNAL_WINDOW ? rows.slice(-2 * JOURNAL_WINDOW, -JOURNAL_WINDOW) : [];
+    return { recent, previous, hits: journalHits(recent), before: journalHits(previous) };
+}
+
+function journalProfileAxes() {
+    return JOURNAL_AXES.map(([name, game]) => {
+        const groups = journalGroups(game);
+        // 优先有完整两组、其次一组、最后最近练过的档位。比较的两组始终来自同一个档位。
+        const group = groups.find(g => g.rows.length >= 2 * JOURNAL_WINDOW)
+            || groups.find(g => g.rows.length >= JOURNAL_WINDOW) || groups[0];
+        return { name, game, group, ...journalWindow(group?.rows || []) };
+    });
+}
+
+function journalText(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function journalDelta(now, before, tuning = false) {
+    const n = now - before;
+    if (n === 0) return '与此前持平';
+    return '比此前' + (n > 0 ? '多' : '少') + (tuning ? '达标 ' : '答对 ') + Math.abs(n) + ' 题';
+}
+
+function journalRadar(axes) {
+    const point = (i, r) => {
+        const a = i * Math.PI / 3;
+        return [(210 + Math.sin(a) * r).toFixed(2), (158 - Math.cos(a) * r).toFixed(2)];
+    };
+    const radius = 118;
+    const ring = ratio => axes.map((a, i) => point(i, radius * ratio(a)).join(',')).join(' ');
+    const hasBefore = axes.every(a => a.previous.length === JOURNAL_WINDOW);
+    const description = axes.map(a => a.name + ' ' + a.hits * 5 + '%' +
+        (hasBefore ? '，此前 ' + a.before * 5 + '%' : '')).join('。');
+    return `<div class="journal-radar">
+        <svg class="journal-chart" role="img" aria-label="${description}" viewBox="0 0 420 316" font-size="17">
+        ${[.2,.4,.6,.8,1].map(q => `<polygon fill="none" stroke="#506681" points="${ring(() => q)}"/>`).join('')}
+        ${axes.map((a, i) => {
+            const [endX, endY] = point(i, radius);
+            const [x,y] = point(i, 141);
+            const anchor = i === 0 || i === 3 ? 'middle' : i < 3 ? 'start' : 'end';
+            return `<line x1="210" y1="158" x2="${endX}" y2="${endY}" stroke="#506681"/>
+                <text fill="#e7f0ff" x="${x}" y="${Number(y)+6}" text-anchor="${anchor}">${a.name}</text>`;
+        }).join('')}
+        ${hasBefore ? `<polygon points="${ring(a => a.before / JOURNAL_WINDOW)}" stroke="#ffbc76" fill="none" stroke-width="2.5" stroke-dasharray="5 4"/>` : ''}
+        <polygon points="${ring(a => a.hits / JOURNAL_WINDOW)}" stroke="#76e8ce" fill="#76e8ce" fill-opacity=".19" stroke-width="3"/>
+        ${axes.map((a,i) => {
+            const [x,y] = point(i, radius * a.hits / JOURNAL_WINDOW);
+            return `<circle cx="${x}" cy="${y}" r="4" fill="#76e8ce"/>`;
+        }).join('')}
+        </svg>
+        <div class="journal-legend"><span>最近 20 题</span>${hasBefore ? '<span class="previous">此前 20 题</span>' : ''}</div>
+        <p class="journal-note">从中心到外圈为 0 至 100%。各项题型不同，适合比较同一项前后的变化。</p>
+    </div>`;
+}
+
+function renderJournalProfile() {
+    const axes = journalProfileAxes();
+    const ready = axes.filter(axis => axis.recent.length === JOURNAL_WINDOW).length;
+    const full = ready === axes.length;
+    const list = axes.map(a => {
+        const n = a.recent.length;
+        const result = n ? a.hits + ' / ' + n + ' · ' + Math.round(100 * a.hits / n) + '%' : '尚未练习';
+        const comparison = a.previous.length ? '<small>' + journalDelta(a.hits, a.before, a.game === 'tuning') + '</small>' : '';
+        const detail = a.group ? ' · ' + journalText(a.group.label) : '';
+        return `<div class="journal-axis">
+            <div>
+                <div class="journal-line"><strong>${a.name}</strong><b class="journal-score">${result}</b></div>
+                <small>${JOURNAL_GAMES[a.game]}${detail}</small>${comparison}
+            </div>
+            <button type="button" ${n ? 'data-journal-detail' : 'data-journal-play'}="${a.game}"
+                aria-label="${JOURNAL_GAMES[a.game]} · ${n ? '查看分项' : '去练习'}">${n ? '分项' : '去练习'}</button>
+        </div>`;
+    }).join('');
+    document.getElementById('journalProfile').innerHTML =
+        `<div class="journal-line"><h3>近 20 题表现</h3>
+            <span class="journal-note">同条件已满 20 题　${ready} / 6 项</span></div>
+         <div class="journal-grid journal-axes">
+            ${full ? journalRadar(axes) + '<div>' + list + '</div>' : list}
+         </div>
+         <p class="journal-note">每项取一个代表练习，调准看达标率，其他看正确率。按相同条件累计，优先展示有两组记录、其次有一组记录的最近档位。六项各满 20 题后显示雷达图，各满 40 题后叠加前一组。其他玩法可在历史曲线中查看。</p>`;
+}
+
+// 趋势以每题为横轴，显示截至该题最近 20 次同条件作答的正确率。
+function journalTrend(rows, tuning) {
+    if (rows.length < 2) return '';
+    let sum = 0;
+    const points = rows.map((r,i) => {
+        sum += Number(r.ok);
+        if (i >= JOURNAL_WINDOW) sum -= Number(rows[i - JOURNAL_WINDOW].ok);
+        const y = 114 - 100 * sum / Math.min(i + 1, JOURNAL_WINDOW);
+        return (49 + 372 * i / (rows.length - 1)).toFixed(1) + ',' + y.toFixed(1);
+    });
+    const title = '近 20 题' + (tuning ? '达标率' : '正确率') + '变化';
+    return `<div class="journal-spark">
+        <div class="journal-note">${title} · 不足 20 题按实际题数计算</div>
+        <svg class="journal-chart" role="img" aria-label="${title}，共 ${rows.length} 题" viewBox="0 0 438 142" font-size="14" fill="#c6d8ee">
+        ${[0,50,100].map(y => `<text x="40" y="${119-y}" text-anchor="end">${y}%</text>
+            <path stroke="#475f7f" d="M49 ${114-y}H421"/>`).join('')}
+        <polyline fill="none" stroke="#81caff" stroke-width="2" stroke-linejoin="round" points="${points.join(' ')}"/>
+        <text x="49" y="136">第 1 题</text><text x="421" y="136" text-anchor="end">第 ${rows.length} 题</text>
+        </svg></div>`;
+}
+
+function journalBreakdown(game, rows) {
+    const split = (test, label) => {
+        const part = rows.filter(test);
+        return part.length ? label + ' ' + journalHits(part) + ' / ' + part.length : '';
+    };
+    const lines = [split(r => !r.replay,'未重听'), split(r => r.replay,'重听后')];
+    if (game === 'same') {
+        const errors = (equal, label) => {
+            const group = rows.filter(r => r.equal === equal);
+            return group.length ? label + ' ' + (group.length - journalHits(group)) + ' / ' + group.length : '';
+        };
+        lines.push(errors(false, '漏判'), errors(true, '误报'));
+    } else if (game === 'closer') {
+        lines.push(split(r => r.side === 'same', '同侧'), split(r => r.side === 'opposite', '异侧'));
+    } else if (game === 'tuning') {
+        const values = rows.map(r => r.residual).filter(Number.isFinite).sort((a,b) => a - b);
+        if (values.length) {
+            const middle = values.length / 2;
+            const median = (values[Math.ceil(middle) - 1] + values[Math.floor(middle)]) / 2;
+            lines.push('残差中位数 ' + median.toFixed(1) + ' 音分');
+        }
+    } else if (game === 'direction') {
+        lines.push(split(r => r.offset > 0, '偏高题'), split(r => r.offset < 0, '偏低题'));
+    }
+    return lines.filter(Boolean).join('　·　');
+}
+
+function journalDays(rows, tuning) {
+    const days = new Map();
+    for (const r of rows) {
+        const day = journalDate(r.t);
+        if (!days.has(day)) days.set(day, []);
+        days.get(day).push(r);
+    }
+    return `<details><summary>按日期查看 · ${days.size} 天</summary>
+        ${[...days.entries()].reverse().map(([day, data]) =>
+            `<div class="journal-line journal-day"><time>${day}</time>
+            <span>${tuning ? '达标' : '答对'} ${journalHits(data)} / ${data.length}　重听 ${data.filter(r => r.replay).length} 题</span></div>`
+        ).join('')}</details>`;
+}
+
+function renderJournalHistory(game, groupKey) {
+    const choices = document.getElementById('journalCondition');
+    const summary = document.getElementById('journalSummary');
+    const groups = journalGroups(game);
+    const selected = groups.find(g => g.key === groupKey) || groups[0];
+    choices.disabled = !selected;
+    choices.replaceChildren();
+    for (const g of groups) choices.add(new Option(g.label + ' · ' + g.rows.length + ' 题', g.key));
+    if (!selected) {
+        choices.add(new Option('暂无同条件记录', ''));
+        summary.innerHTML = '<p class="journal-highlight">还没有逐题记录。完成一道练习就能看到表现，旧版成绩仍保留在原练习中。</p>';
+        return;
+    }
+    choices.value = selected.key;
+    const { rows, label } = selected;
+    const { recent, previous, hits, before } = journalWindow(rows);
+    const n = recent.length;
+    const tuning = game === 'tuning';
+    const delta = previous.length ? journalDelta(hits, before, tuning) :
+        '最近 ' + n + ' 题' + (tuning ? '达标率 ' : '正确率 ') + Math.round(100 * hits / n) + '%';
+    function bar(title, correct, size, cls) {
+        return `<div class="${cls}"><span>${title} ${size} 题</span><span class="journal-track"><i style="width:${100 * correct / size}%"></i></span><b>${correct} / ${size}</b></div>`;
+    }
+    const stats = getPracticeStats(game);
+    summary.innerHTML = `
+        <div class="journal-line journal-total">
+            <div><span class="journal-note">${tuning ? '达标' : '答对'}</span><b class="journal-big">${hits} / ${n}</b></div>
+            <div><strong class="journal-score">${delta}</strong><div class="journal-note">${journalText(label)}</div></div>
+        </div>
+        <div class="journal-box">
+            <div class="journal-bars">
+                ${bar('最近', hits, n, 'recent')}
+                ${previous.length ? bar('此前', before, previous.length, 'previous') : ''}
+            </div>
+            <div class="journal-highlight">最近 ${n} 题　·　${journalBreakdown(game, recent)}</div>
+            ${journalTrend(rows, tuning)}
+            ${journalDays(rows, tuning)}
+        </div>
+        <p class="journal-note" style="margin-top:12px">该项目累计 ${stats.total} 题，${tuning ? '达标' : '答对'} ${stats.correct} 题。保留最近 ${JOURNAL_LIMIT} 题的逐题记录，按同一练习条件比较。</p>`;
+}
+
+function journalShow(tab, game, groupKey) {
+    const root = document.getElementById('journalPanel');
+    root.querySelectorAll('[data-journal-tab]').forEach(button => {
+        const active = tab === button.dataset.journalTab;
+        button.setAttribute('aria-pressed', String(active));
+        button.classList.toggle('active', active);
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    });
+    if (tab === 'profile') renderJournalProfile();
+    if (tab === 'history') {
+        const menu = document.getElementById('journalGame');
+        if (game) menu.value = game;
+        renderJournalHistory(menu.value, groupKey);
+    }
+}
+
+function journalBind(root) {
+    const menu = document.getElementById('journalGame');
+    const choices = document.getElementById('journalCondition');
+    for (const [id, name] of Object.entries(JOURNAL_GAMES)) menu.add(new Option(name, id));
+    menu.onchange = () => renderJournalHistory(menu.value);
+    choices.onchange = () => renderJournalHistory(menu.value, choices.value);
+    root.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const { journalTab, journalPlay, journalDetail } = button.dataset;
+        if (journalTab) journalShow(journalTab, menu.value, choices.value);
+        if (journalPlay) openPractice(journalPlay);
+        if (journalDetail) {
+            const axis = journalProfileAxes().find(a => a.game === journalDetail);
+            journalShow('history', journalDetail, axis?.group?.key);
+            menu.focus();
+        }
+        if (button.id === 'journalResume') openPractice(menu.value);
+        if (button.id === 'journalClear' && resetPractice(menu.value)) enterJournal('history', menu.value);
+    });
+    root.dataset.bound = 'yes';
+}
+
+function enterJournal(tab = 'profile', game) {
+    const root = document.getElementById('journalPanel');
+    if (!root) return;
+    root.hidden = false;
+    if (!root.dataset.bound) journalBind(root);
+    const today = journalDate(Date.now());
+    let count = 0, latest = 0, lastGame = 'training', clipped = false;
+    for (const [id, value] of Object.entries(practiceLog)) {
+        count += value.rows.filter(row => journalDate(row.t) === today).length;
+        if (value.total > value.rows.length && journalDate(value.rows[0].t) === today) clipped = true;
+        if (value.rows.length && value.rows.at(-1).t >= latest) {
+            latest = value.rows.at(-1).t;
+            lastGame = id;
+        }
+    }
+    document.getElementById('journalToday').textContent = '今日已练 ' + (clipped ? '至少 ' : '') + count + ' 题';
+    document.getElementById('journalGame').value = game || lastGame;
+    journalShow(tab);
+}
+
+function leaveJournal() {
+    const root = document.getElementById('journalPanel');
+    if (root) root.hidden = true;
+}
+// ========== 音程微偏差、音高排序、旋律找错：出题 ==========
+// 为偏移留出一个半音的边距，不让音域边界泄露题目的答案。
+const EXTRA_INTERVAL_NAMES = { 5: '纯四度', 7: '纯五度', 12: '纯八度' };
+function extraInteger(low, high) {
+    return low + Math.floor(Math.random() * (high - low + 1));
+}
+function extraPick(values) {
+    return values[extraInteger(0, values.length - 1)];
+}
+function extraShuffle(values) {
+    for (let i = values.length - 1; i > 0; i--) {
+        const k = extraInteger(0, i);
+        [values[i], values[k]] = [values[k], values[i]];
+    }
+    return values;
+}
+
+function makeDeviation(range, semitones, up, cents) {
+    if (!range.valid || range.high - range.low < semitones + 1) return null;
+    const sign = up ? 1 : -1;
+    const root = up ? extraInteger(range.low, range.high - semitones - 1)
+        : extraInteger(range.low + semitones + 1, range.high);
+    const target = root + sign * semitones;
+    // 下行时也按落音相对于目标的高低判分，不用音程宽窄反推方向。
+    const offset = extraPick([-cents, 0, cents]);
+    const label = (up ? '上行' : '下行') + EXTRA_INTERVAL_NAMES[semitones];
+    return {
+        root, target, offset, label, span: Math.abs(sign * semitones * 100 + offset),
+        answer: Math.sign(offset), difficulty: label + ' · ' + cents + ' 音分'
+    };
+}
+
+function makeSort(range, count, gap) {
+    if (!range.valid) return null;
+    const cards = [];
+    if (gap) {
+        const slack = 100 - gap * (count - 1);
+        if (slack < 0 || range.high - range.low < 2) return null;
+        const midi = extraInteger(range.low + 1, range.high - 1);
+        // 将剩余空间随机分配，严格保证最小间距；不做可能卡住的重复抽样。
+        const positions = Array.from({ length: count }, () => extraInteger(0, slack)).sort((a, b) => a - b);
+        for (let i = 0; i < count; i++) {
+            cards.push({ midi, cents: positions[i] + i * gap - 50 });
+        }
+    } else {
+        if (range.high - range.low + 1 < count) return null;
+        const keys = Array.from({ length: range.high - range.low + 1 }, (_, i) => range.low + i);
+        for (const midi of extraShuffle(keys).slice(0, count)) cards.push({ midi, cents: 0 });
+    }
+    extraShuffle(cards);
+    cards.forEach((c, i) => { c.id = 'ABCDE'[i]; });
+    const answer = cards.slice().sort((a, b) => a.midi - b.midi || a.cents - b.cents);
+    return { cards, answer, difficulty: count + ' 张 · ' + (gap ? '最小间距 ' + gap + ' 音分' : '不同琴键') };
+}
+
+// 短句以主音收尾，用五声音阶里的级进、三度和小跳构造前后呼应的动机。
+// 每个音都留出微调空间。窄音域时，保留三音动机。
+function makeDetect(range, length, speed, cents, blind) {
+    const width = range.high - range.low - 2;
+    if (!range.valid || width < 4) return null;
+    const scales = [[0, 2, 4, 7, 9], [0, 3, 5, 7, 10]].filter(s => s[2] <= width);
+    const steps = extraPick(scales).filter(step => step <= width);
+    const motifs = [[0, 1, 2], [0, 2, 1], [2, 1, 0]];
+    if (steps.length >= 4) motifs.push([0, 2, 3], [0, 1, 3], [3, 2, 1], [2, 3, 2]);
+    if (steps.length >= 5) motifs.push([2, 3, 4], [4, 3, 2], [3, 4, 3]);
+    const degrees = [];
+    while (degrees.length < length - 2) {
+        const last = degrees[degrees.length - 1];
+        const candidates = motifs.filter(m => last == null || (m[0] !== last && Math.abs(m[0] - last) <= 2));
+        const motif = extraPick(candidates);
+        degrees.push(...motif.slice(0, length - 2 - degrees.length));
+    }
+    degrees.push(degrees[degrees.length - 1] >= 3 ? 2 : degrees[degrees.length - 1] === 1 ? 2 : 1, 0);
+    const base = extraInteger(range.low + 1, range.high - 1 - steps[Math.max(...degrees)]);
+    const notes = degrees.map(degree => base + steps[degree]);
+    const answer = Math.random() < 0.25 ? -1 : extraInteger(0, length - 1);
+    const offset = answer < 0 ? 0 : extraPick([-cents, cents]);
+    const tempo = { 380: '快速', 550: '中速', 760: '慢速' }[speed];
+    return { notes, answer, offset, speed, blind, difficulty: (blind ? '盲听' : '对照') +
+        '找错 · ' + length + ' 音 · ' + cents + ' 音分 · ' + tempo };
+}
+
+// ========== 三项练习的交互与播放 ==========
+const extraGame = {
+    mode: '', round: null, playing: false, sources: new Set(), token: 0,
+    timer: null, drag: null, ready: false, skipClick: false,
+};
+const extraEl = id => document.getElementById('extra' + id);
+const extraLayer = () => VELOCITY_LAYERS.includes('mf') ? 'mf' : VELOCITY_LAYERS[0];
+const extraOffset = n => n === 0 ? '准确' : '偏' + (n > 0 ? '高 ' : '低 ') + Math.abs(n) + ' 音分';
+
+function extraFeedback(text, kind = '') {
+    extraEl('Feedback').textContent = text;
+    extraEl('Feedback').className = kind;
+}
+
+function refreshExtraStats() {
+    const { correct, total, streak } = getPracticeStats(extraGame.mode);
+    extraEl('Stats').textContent = '答对 ' + correct + ' / ' + total + '　·　连对 ' + streak + ' 题';
+    extraEl('Reset').disabled = !total;
+}
+
+function stopExtraAudio() {
+    clearTimeout(extraGame.timer);
+    extraGame.timer = null;
+    extraGame.token++;
+    extraGame.playing = false;
+    for (const source of extraGame.sources) {
+        try { source.stop(); } catch (_) {}
+    }
+    extraGame.sources.clear();
+    extraEl('Answers').querySelectorAll('.is-sounding').forEach(el => el.classList.remove('is-sounding'));
+}
+
+function extraTone(midi, duration, cents) {
+    const played = playNote(midi, duration, true, extraLayer(), cents, true);
+    if (!played) return false;
+    extraGame.sources.add(played.source);
+    played.source.addEventListener('ended', () => extraGame.sources.delete(played.source), {once:true});
+    return true;
+}
+
+function syncExtraActions() {
+    const { round: q, playing } = extraGame;
+    const sort = extraGame.mode === 'sort';
+    const completed = q && q.done;
+    extraEl('Next').textContent = !q ? (sort ? '抽取卡片' : '开始练习') : completed ? '下一题' : '换一题';
+    extraEl('Listen').hidden = !q || sort;
+    extraEl('Stop').hidden = !playing;
+    extraEl('Reference').hidden = !q || !q.notes || (q.blind && !completed);
+    extraEl('Replay').textContent = q && q.notes ? '▶ 待判断句' : '▶ 重听';
+    extraEl('Replay').disabled = playing;
+    extraEl('Reference').disabled = playing;
+    extraEl('Arrange').hidden = !sort || !q || completed;
+    if (!q) return;
+    const choices = extraEl('Answers').children;
+    if (sort) {
+        const selected = q.cards.findIndex(card => card.id === q.selected);
+        extraEl('Left').disabled = selected <= 0;
+        extraEl('Right').disabled = selected < 0 || selected === q.cards.length - 1;
+        extraEl('Submit').disabled = completed || q.heard.size !== q.cards.length;
+        for (const el of choices) {
+            const active = el.dataset.answer === q.selected;
+            el.classList.toggle('selected', active && !completed);
+            el.classList.toggle('movable', !completed);
+            el.setAttribute('aria-pressed', String(active));
+        }
+    } else {
+        for (const el of choices) el.disabled = !q.heard || completed || playing;
+    }
+}
+
+function playExtraSequence(kind) {
+    const q = extraGame.round;
+    if (!q || q.cards || (kind === 'reference' && q.blind && !q.done)) return;
+    stopExtraAudio();
+    const token = extraGame.token;
+    const eventList = [];
+    if (q.notes) {
+        for (const reference of (kind === 'pair' ? [true, false] : [kind === 'reference'])) {
+            q.notes.forEach((midi, i) => eventList.push({
+                midi, i, reference, offset: !reference && i === q.answer ? q.offset : 0,
+                pause: q.speed + (reference && i === q.notes.length - 1 && kind === 'pair' ? 450 : 0)
+            }));
+        }
+    } else {
+        eventList.push({ midi:q.root, offset:0, pause:820 }, { midi:q.target, offset:q.offset, pause:820 });
+    }
+    extraGame.playing = true;
+    syncExtraActions();
+    const choices = extraEl('Answers').children;
+    function advance(i) {
+        if (token !== extraGame.token) return;
+        if (i === eventList.length) {
+            if (kind !== 'reference') q.heard = true;
+            stopExtraAudio();
+            syncExtraActions();
+            if (q.done) extraFeedback(q.message, q.correct ? 'hit' : 'miss');
+            else extraFeedback(q.heard ? '请选择答案，也可以再听一次。' : '请继续听待判断句。');
+            return;
+        }
+        const note = eventList[i];
+        const step = q.notes ? q.speed : 820;
+        if (!extraTone(note.midi, (step - 50) / 1000, note.offset)) {
+            stopExtraAudio();
+            syncExtraActions();
+            extraFeedback('采样未能播放。重试加载后，可在本题重新试听。', 'miss');
+            return;
+        }
+        if (q.notes) {
+            for (let j = 0; j < choices.length; j++) choices[j].classList.toggle('is-sounding', note.i === j);
+            extraFeedback((note.reference ? '标准句' : '待判断句') + '　' + (note.i + 1) + ' / ' + q.notes.length);
+        } else {
+            extraFeedback(i === 0 ? '正在播放起始音…' : '正在播放第二音…');
+        }
+        extraGame.timer = setTimeout(() => advance(i + 1), note.pause);
+    }
+    advance(0);
+}
+
+function extraChoices(items) {
+    const isSort = extraGame.mode === 'sort';
+    extraEl('Answers').replaceChildren(...items.map(([id, label]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.answer = id;
+        button.textContent = label;
+        if (isSort) {
+            button.className = 'extra-card';
+            button.setAttribute('aria-label', '试听并选择卡片 ' + label);
+        } else if (String(id) === '-1' && extraGame.mode === 'detect') {
+            button.className = 'extra-clean';
+        }
+        return button;
+    }));
+}
+
+function clearExtraRound() {
+    stopExtraAudio();
+    extraGame.round = null;
+    extraGame.drag = null;
+    extraGame.skipClick = false;
+    extraEl('Chart').hidden = true;
+    extraEl('Chart').replaceChildren();
+    extraEl('Answers').replaceChildren();
+    extraFeedback('');
+    syncExtraActions();
+}
+
+function extraSettingsChanged() {
+    clearExtraRound();
+    const range = readGameRange();
+    const mode = extraGame.mode;
+    const counts = Number(extraEl('Count').value);
+    const gap = extraEl('Gap');
+    // 排序张数改变时同步收紧可选间距，避免无法生成的参数组合。
+    for (const option of gap.options) option.disabled = Number(option.value) * (counts - 1) > 100;
+    if (gap.selectedOptions[0]?.disabled) gap.value = '20';
+    const blind = extraEl('DetectMode').value === 'blind';
+    for (const button of extraEl('DetectTabs').querySelectorAll('button')) {
+        const active = button.dataset.detect === extraEl('DetectMode').value;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+    }
+    const required = mode === 'detect' ? 6 : mode === 'sort'
+        ? (Number(gap.value) ? 2 : counts - 1) : Number(extraEl('Interval').value) + 1;
+    extraEl('Next').disabled = !range.valid || range.high - range.low < required;
+    extraEl('Range').textContent = range.valid ? gameNoteName(range.low) + ' 至 ' + gameNoteName(range.high) : '';
+    const instructions = {
+        deviation: '先看目标音程。请判断第二个音比目标偏高、偏低，还是准确。',
+        sort: '点字母试听，把卡片从低到高排好。听过全部卡片后可以确认。',
+        detect: (blind ? '只听待判断句。' : '先听标准句，再听待判断句。') + '选出走调的位置，或选“全准”。'
+    };
+    extraEl('Prompt').textContent = instructions[mode];
+    if (extraEl('Next').disabled) {
+        extraFeedback('当前设置需要音域跨度至少 ' + required + ' 个半音。请在音感训练中扩大音域，或更换设置。', 'miss');
+    }
+}
+
+function extraNewQuestion() {
+    const mode = extraGame.mode;
+    if (!mode) return;
+    extraSettingsChanged();
+    if (extraEl('Next').disabled) return;
+    const range = readGameRange();
+    const number = id => Number(extraEl(id).value);
+    let q;
+    if (mode === 'sort') {
+        q = makeSort(range, number('Count'), number('Gap'));
+    } else if (mode === 'deviation') {
+        q = makeDeviation(range, number('Interval'), extraEl('Direction').value === 'up', number('Deviation'));
+    } else {
+        q = makeDetect(range, number('Length'), number('Speed'), number('Drift'), extraEl('DetectMode').value === 'blind');
+    }
+    if (!q) return;
+    Object.assign(q, { done:false, replay:false, heard: q.cards ? new Set() : false });
+    extraGame.round = q;
+    if (q.cards) {
+        extraEl('Prompt').textContent = '从低到高排列。点字母试听，拖动卡片或点箭头换位。';
+        extraChoices(q.cards.map(c => [c.id, c.id]));
+        syncExtraActions();
+        extraFeedback('需要听完全部 ' + q.cards.length + ' 张卡片才能提交。');
+    } else if (q.notes) {
+        extraEl('Prompt').textContent = '待判断的旋律里，哪个音走调了？';
+        extraChoices([...q.notes.map((_, i) => [i, String(i + 1)]), [-1, '全准']]);
+        playExtraSequence(q.blind ? 'trial' : 'pair');
+    } else {
+        extraEl('Prompt').textContent = '从 ' + gameNoteName(q.root) + ' ' + q.label + '，第二个音相对目标音如何？';
+        extraChoices([[-1, '偏低'], [0, '准确'], [1, '偏高']]);
+        playExtraSequence('trial');
+    }
+}
+
+function showDetectContour(q) {
+    const chart = extraEl('Chart');
+    const min = Math.min(...q.notes);
+    const span = Math.max(...q.notes) - min;
+    chart.style.gridTemplateColumns = 'repeat(auto-fit, minmax(min(50px, 18%), 1fr))';
+    q.notes.forEach((note, i) => {
+        const column = document.createElement('div');
+        column.className = 'extra-column';
+        const track = document.createElement('div');
+        track.className = 'extra-track';
+        const y = 62 - 46 * (note - min) / span;
+        const mark = document.createElement('i');
+        mark.style.top = y + 'px';
+        track.appendChild(mark);
+        column.append(String(i + 1), track, gameNoteName(note));
+        if (i === q.answer) {
+            const off = document.createElement('i');
+            off.className = 'off';
+            off.style.top = (y - 13 * Math.sign(q.offset)) + 'px';
+            track.appendChild(off);
+            column.classList.add('extra-delta');
+        }
+        chart.appendChild(column);
+    });
+    chart.hidden = false;
+}
+
+function submitExtra(choice) {
+    const { mode, round: q, playing } = extraGame;
+    if (!q || q.done || playing || !q.heard || (q.cards && q.heard.size !== q.cards.length)) return;
+    q.done = true;
+    q.correct = q.cards ? q.cards.every((c, i) => c.id === q.answer[i].id) : choice === q.answer;
+    stopExtraAudio();
+    const choices = extraEl('Answers').children;
+    for (let i = 0; i < choices.length; i++) {
+        const el = choices[i];
+        const hit = q.cards ? el.dataset.answer === q.answer[i].id : Number(el.dataset.answer) === q.answer;
+        el.classList.toggle('hit', hit);
+        el.classList.toggle('miss', !hit && (q.cards || Number(el.dataset.answer) === choice));
+    }
+    let detail;
+    if (q.cards) {
+        const sequence = q.answer.map(c => c.id).join(' → ');
+        const tuning = q.answer.map(c => c.id + '　' + gameNoteName(c.midi) +
+            (c.cents ? ' ' + (c.cents > 0 ? '+' : '') + c.cents + ' 音分' : '')).join('，');
+        detail = '从低到高为 ' + sequence + '。\n' + tuning + '。点字母可复听。';
+    } else if (q.notes) {
+        showDetectContour(q);
+        detail = q.answer < 0 ? '这一句全准。' : '第 ' + (q.answer + 1) + ' 音' + extraOffset(q.offset) +
+            '，目标为 ' + gameNoteName(q.notes[q.answer]) + '。红线放大了偏差，绿线表示标准句。';
+    } else {
+        detail = '第二音' + extraOffset(q.offset) + '。目标为 ' + gameNoteName(q.target) +
+            '，实际' + (q.target > q.root ? '上行 ' : '下行 ') + q.span + ' 音分。';
+    }
+    q.message = (q.correct ? '答对了！' : '再试试。') + detail;
+    extraFeedback(q.message, q.correct ? 'hit' : 'miss');
+    logPractice(mode, q.correct, {
+        difficulty: q.difficulty, velocity: extraLayer(), replay: q.replay, offset: q.offset
+    });
+    syncExtraActions();
+    refreshExtraStats();
+}
+
+function selectExtraCard(id) {
+    const q = extraGame.round;
+    if (!q?.cards) return;
+    const card = q.cards.find(c => c.id === id);
+    if (!card) return;
+    stopExtraAudio();
+    if (!extraTone(card.midi, 1.4, card.cents)) {
+        extraFeedback('这个音没有播放成功。请先重试加载，再试听卡片。', 'miss');
+        return;
+    }
+    if (q.done) {
+        extraFeedback(q.message, q.correct ? 'hit' : 'miss');
+        return;
+    }
+    q.replay ||= q.heard.has(id);
+    q.heard.add(id);
+    q.selected = id;
+    syncExtraActions();
+    extraFeedback('已选 ' + id + '，已听 ' + q.heard.size + ' / ' + q.cards.length + ' 张。');
+}
+
+function reorderExtraCard(index) {
+    const q = extraGame.round;
+    if (!q?.cards || q.done || index < 0 || index >= q.cards.length) return;
+    const from = q.cards.findIndex(c => c.id === q.selected);
+    if (from < 0 || index === from) return;
+    q.cards.splice(index, 0, q.cards.splice(from, 1)[0]);
+    extraChoices(q.cards.map(c => [c.id, c.id]));
+    syncExtraActions();
+    extraFeedback('已将 ' + q.selected + ' 移至第 ' + (index + 1) + ' 位。');
+}
+
+function shiftExtraCard(delta) {
+    const q = extraGame.round;
+    if (q?.cards) reorderExtraCard(q.cards.findIndex(c => c.id === q.selected) + delta);
+}
+
+// 横向拖卡。纵向手势留给页面滚动，窄屏和键盘用户也可以改用左右按钮。
+function setupExtraDrags(answers) {
+    answers.addEventListener('pointerdown', event => {
+        extraGame.skipClick = false;
+        const button = event.target.closest('.extra-card.movable');
+        if (!button || !event.isPrimary || event.button !== 0) return;
+        extraGame.drag = { id: event.pointerId, button, x: event.clientX, over: null };
+        button.setPointerCapture(event.pointerId);
+    });
+    answers.addEventListener('pointermove', event => {
+        const drag = extraGame.drag;
+        if (!drag || drag.id !== event.pointerId || Math.abs(event.clientX - drag.x) < 6 && !drag.active) return;
+        drag.active = true;
+        drag.button.classList.add('moving');
+        drag.over?.classList.remove('drop-here');
+        drag.over = document.elementFromPoint(event.clientX, event.clientY)?.closest('.extra-card.movable');
+        if (drag.over && drag.over !== drag.button) drag.over.classList.add('drop-here');
+    });
+    function finishDrag(event) {
+        const drag = extraGame.drag;
+        if (!drag || drag.id !== event.pointerId) return;
+        extraGame.drag = null;
+        drag.button.classList.remove('moving');
+        drag.over?.classList.remove('drop-here');
+        if (event.type !== 'pointerup' || !drag.active) return;
+        extraGame.skipClick = true;
+        if (drag.over && drag.over !== drag.button) {
+            extraGame.round.selected = drag.button.dataset.answer;
+            reorderExtraCard([...answers.children].indexOf(drag.over));
+        }
+    }
+    answers.addEventListener('pointerup', finishDrag);
+    answers.addEventListener('pointercancel', finishDrag);
+    answers.addEventListener('lostpointercapture', finishDrag);
+}
+
+function setupExtra() {
+    const answers = extraEl('Answers');
+    setupExtraDrags(answers);
+    answers.addEventListener('click', e => {
+        const button = e.target.closest('[data-answer]');
+        if (!button || button.disabled || (extraGame.skipClick && e.detail)) return;
+        if (extraGame.mode === 'sort') selectExtraCard(button.dataset.answer);
+        else submitExtra(Number(button.dataset.answer));
+    });
+    extraEl('Next').addEventListener('click', extraNewQuestion);
+    extraEl('Left').addEventListener('click', () => shiftExtraCard(-1));
+    extraEl('Right').addEventListener('click', () => shiftExtraCard(1));
+    extraEl('Submit').addEventListener('click', () => submitExtra());
+    function listen(kind) {
+        const q = extraGame.round;
+        if (!q || q.cards || extraGame.playing) return;
+        if (!q.done) q.replay = true;
+        playExtraSequence(kind);
+    }
+    extraEl('Replay').addEventListener('click', () => listen('trial'));
+    extraEl('Reference').addEventListener('click', () => listen('reference'));
+    extraEl('Stop').addEventListener('click', () => {
+        stopExtraAudio();
+        syncExtraActions();
+        extraFeedback('已停止。可重听或换一题。');
+    });
+    extraEl('Reset').addEventListener('click', () => {
+        if (resetPractice(extraGame.mode)) resetExtra(extraGame.mode);
+    });
+    extraEl('Settings').addEventListener('change', () => {
+        extraSettingsChanged();
+        saveState();
+    });
+    extraEl('DetectTabs').addEventListener('click', e => {
+        const button = e.target.closest('[data-detect]');
+        if (!button || button.classList.contains('active')) return;
+        extraEl('DetectMode').value = button.dataset.detect;
+        extraSettingsChanged();
+        saveState();
+    });
+}
+
+function enterExtra(mode) {
+    if (!['detect', 'deviation', 'sort'].includes(mode)) return;
+    if (!extraGame.ready) {
+        setupExtra();
+        extraGame.ready = true;
+    }
+    extraGame.mode = mode;
+    extraEl('Panel').hidden = false;
+    extraEl('Title').textContent = { deviation:'音程微偏差', sort:'音高排序', detect:'旋律找错' }[mode];
+    extraEl('DetectTabs').hidden = mode !== 'detect';
+    for (const group of extraEl('Settings').querySelectorAll('[data-extra-mode]')) {
+        group.hidden = group.dataset.extraMode !== mode;
+    }
+    extraSettingsChanged();
+    refreshExtraStats();
+}
+
+function leaveExtra() {
+    if (!extraGame.mode) return;
+    clearExtraRound();
+    extraEl('Panel').hidden = true;
+    extraGame.mode = '';
+}
+
+function resetExtra(mode) {
+    if (mode && extraGame.mode === mode) {
+        extraSettingsChanged();
+        refreshExtraStats();
+    }
+}
+
+function handleExtraKey(e) {
+    if (!extraGame.mode || e.altKey || e.ctrlKey || e.metaKey || e.repeat ||
+        e.target?.isContentEditable || ['SELECT','INPUT','TEXTAREA'].includes(e.target?.tagName)) return;
+    const q = extraGame.round;
+    let control;
+    if (e.code === 'KeyA') control = extraEl('Next');
+    else if (e.code === 'KeyS' && q && !q.cards) control = extraEl('Replay');
+    else if (e.code === 'ArrowLeft' && q?.cards) control = extraEl('Left');
+    else if (e.code === 'ArrowRight' && q?.cards) control = extraEl('Right');
+    else if (/^[1-9]$/.test(e.key)) control = extraEl('Answers').children[Number(e.key) - 1];
+    if (control && !control.disabled) {
+        e.preventDefault();
+        control.click();
+    }
+}
+// Navigation owns the lifecycle: only the active exercise may receive shortcuts or emit sound.
+function isExtraMode(mode) {
+    return mode === 'sort' || mode === 'detect' || mode === 'deviation';
+}
+
+function openPractice(game) {
+    if (!Object.hasOwn(JOURNAL_GAMES, game)) return;
+    if (['direction', 'same', 'closer', 'tuning'].includes(game)) switchMode('pitch', game);
+    else switchMode(game);
+}
+
+function activateGroup(mode) {
+    let visible = false;
+    document.querySelectorAll('#practiceGroups [data-tabs]').forEach(group => {
+        group.hidden = !group.dataset.tabs.split(' ').includes(mode);
+        if (!group.hidden) visible = true;
+    });
+    document.querySelectorAll('#practiceGroups [data-practice]').forEach(button => {
+        const active = button.dataset.practice === mode;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+    });
+    const groups = document.getElementById('practiceGroups');
+    if (groups) groups.hidden = !visible;
+}
+
+function resetPractice(game) {
+    if (!Object.hasOwn(JOURNAL_GAMES, game)) return false;
+    if (!confirm('清空「' + JOURNAL_GAMES[game] + '」的练习成绩与历史？其他玩法不受影响。')) return false;
+    clearPracticeLog(game);
+    if (game === 'training') {
+        clearTrainingStats();
+        if (currentMode === 'training') resetQuestion();
+    } else if (['direction','same','closer','tuning'].includes(game)) {
+        clearPitchStats(game);
+    } else if (game === 'melody') {
+        stopMelody();
+        Object.assign(melodyRound, {best:0, rangeKey:null});
+        syncMelodyRange();
+        if (currentMode === 'melody') renderMelody();
+    } else if (game === 'interval') {
+        intervalRound.range = null;
+        syncIntervalRange();
+        if (currentMode === 'interval') renderInterval();
+    }
+    saveState();
+    return true;
+}
+
+// The offline packager replaces this marker with the same 6 layers of samples.
+const embeddedSamples = null;
 
 // ========== 音频引擎 ==========
 
@@ -1283,7 +2634,7 @@ function getSampleBuffer(sampleName, requestedLayer) {
     return layer === undefined ? null : sampleBuffers[layer][sampleName];
 }
 
-function playNote(midi, duration = 3.0, polyphonic = false, velocityOverride = null, centsOffset = 0) {
+function playNote(midi, duration = 3.0, polyphonic = false, velocityOverride = null, centsOffset = 0, calibrated = false) {
     const velLayer = velocityOverride || getVelocityLayer();
     const { sampleName, semitoneOffset } = findNearestSample(midi);
     const finalBuffer = getSampleBuffer(sampleName, velLayer);
@@ -1314,7 +2665,10 @@ function playNote(midi, duration = 3.0, polyphonic = false, velocityOverride = n
     source.buffer = finalBuffer;
 
     // 变调: 每个半音的频率比是 2^(1/12)；centsOffset 为微分音偏移（音分/1200 八度）
-    source.playbackRate.value = Math.pow(2, semitoneOffset / 12 + centsOffset / 1200);
+    // Correct the sampled piano's stretch only in cross-note, cents-graded exercises.
+    const actualLayer = calibrated && VELOCITY_LAYERS.find(key => sampleBuffers[key]?.[sampleName] === finalBuffer);
+    const correction = calibrated ? SAMPLE_DEVIATIONS[actualLayer]?.[AVAILABLE_SAMPLES.indexOf(sampleName)] ?? 0 : 0;
+    source.playbackRate.value = Math.pow(2, semitoneOffset / 12 + (centsOffset - correction) / 1200);
 
     // 音量控制 - 根据力度层微调基础音量
     const velocityGains = { 'pp': 0.35, 'p': 0.50, 'mp': 0.65, 'mf': 0.80, 'f': 0.92, 'ff': 1.0 };
@@ -1327,6 +2681,7 @@ function playNote(midi, duration = 3.0, polyphonic = false, velocityOverride = n
     source.connect(gainNode);
     gainNode.connect(audioCtx.destination);
     source.start();
+    playingNotes.add(source);
 
     if (!polyphonic) {
         currentPlayingSource = source;
@@ -1334,6 +2689,7 @@ function playNote(midi, duration = 3.0, polyphonic = false, velocityOverride = n
 
     // 播放结束（自然结束或被 stop）后断开节点，避免长时间大量播放导致节点堆积
     source.onended = () => {
+        playingNotes.delete(source);
         try { source.disconnect(); gainNode.disconnect(); } catch(e) {}
     };
     // 自动停止（兜底；playbackRate 变调下 setTimeout 与真实时长可能有偏差）
@@ -1389,6 +2745,12 @@ async function loadSingleLayer(layer, onProgress, retry = false) {
             for (const url of candidates) {
                 if (request.signal.aborted) break;
                 try {
+                    if (embeddedSamples) {
+                        if (!embeddedSamples[url]) continue;
+                        const bytes = Uint8Array.from(atob(embeddedSamples[url]), ch => ch.charCodeAt(0));
+                        buffers[name] = await audioCtx.decodeAudioData(bytes.buffer);
+                        break;
+                    }
                     const response = await fetch(url, { signal: request.signal });
                     if (!response.ok) continue;
                     const arrayBuffer = await response.arrayBuffer();
@@ -1595,7 +2957,7 @@ function populateSelects() {
     // 默认范围: 由后端配置传入
     const defaultLowIdx = ALL_NOTES.findIndex(n => n.name === DEFAULT_LOW_NOTE);
     const defaultHighIdx = ALL_NOTES.findIndex(n => n.name === DEFAULT_HIGH_NOTE);
-    // 如果配置的音名无效则回退到 C3 - C5
+    // 如果配置的音名无效则回退到 C4 - A6
     const fallbackLowIdx = ALL_NOTES.findIndex(n => n.name === 'C4');
     const fallbackHighIdx = ALL_NOTES.findIndex(n => n.name === 'A6');
     const lowIdx = defaultLowIdx >= 0 ? defaultLowIdx : fallbackLowIdx;
@@ -1635,6 +2997,11 @@ function isTrainingNoteInRange(index) {
 
 // 取消旧范围相关的参考音；如果已排除当前答案，无扣分地作废旧题。
 function updateTrainingRange() {
+    if (isExtraMode(currentMode)) {
+        leaveExtra();
+        enterExtra(currentMode);
+        return;
+    }
     if (currentMode === 'pitch') {
         resetPitchRound();
         lastPitchQuestionAt = 0;
@@ -1642,6 +3009,7 @@ function updateTrainingRange() {
     }
     if (currentMode !== 'training') return;
     updateRangeHighlight();
+    scrollPianoToRange([lowNoteIndex, highNoteIndex]);
     invalidateTrainingReference();
     if (!currentAnswer || isTrainingNoteInRange(currentAnswer.index)) return;
     stopCurrentNote();
@@ -1653,10 +3021,17 @@ function updateTrainingRange() {
 // ========== 游戏逻辑 ==========
 
 function switchMode(mode, requestedPitchMode = pitchSubMode) {
+    if (isExtraMode(currentMode)) leaveExtra();
+    if (currentMode === 'journal') leaveJournal();
     if (mode !== currentMode) {
         if (currentMode === 'pitch') resetPitchRound();
         if (currentMode === 'freeplay') releaseFreeplayKeys();
         stopCurrentNote();
+        // Touch-screen free-play chords also need to stop before another exercise.
+        for (const source of playingNotes) {
+            try { source.stop(); } catch {}
+        }
+        playingNotes.clear();
     }
     currentMode = mode;
     document.querySelectorAll('.mode-tab').forEach(t => {
@@ -1666,6 +3041,9 @@ function switchMode(mode, requestedPitchMode = pitchSubMode) {
         else t.removeAttribute('aria-current');
     });
     updateGamesMenu(mode, requestedPitchMode);
+    activateGroup(mode);
+    if (mode === 'journal') enterJournal();
+    if (isExtraMode(mode)) enterExtra(mode);
 
     // 音感训练模式下，根据参考模式决定是否显示播放参考按钮
     updateRefButtonVisibility();
@@ -1702,13 +3080,14 @@ function switchMode(mode, requestedPitchMode = pitchSubMode) {
 
     // 钢琴键盘：音准模式隐藏（答题不在琴键上）
     const pianoWrap = document.querySelector('.piano-wrapper');
-    if (pianoWrap) pianoWrap.style.display = isPitch || isMelody || isInterval ? 'none' : '';
+    if (pianoWrap) pianoWrap.style.display = isTraining || isFreeplay ? '' : 'none';
     updateFreeplayKeyLabels(isFreeplay);
     syncFreeplayStage();
 
     // 非训练模式下清除范围高亮
     if (isTraining) {
         updateRangeHighlight();
+        scrollPianoToRange([lowNoteIndex, highNoteIndex], false);
     } else {
         clearKeyHighlights();
         document.querySelectorAll('.in-range').forEach(el => el.classList.remove('in-range'));
@@ -1718,11 +3097,7 @@ function switchMode(mode, requestedPitchMode = pitchSubMode) {
     resetQuestion();
 
     // 进入音准模式：刷新其 UI 与曲线
-    if (isPitch) {
-        setPitchSubMode(requestedPitchMode);
-        updatePitchStats();
-        drawPitchCurve();
-    }
+    if (isPitch) setPitchSubMode(requestedPitchMode);
 }
 
 /**
@@ -1780,18 +3155,7 @@ function newQuestion() {
         return;
     }
 
-    // 跳过计错：上一题已出但未作答（未计分）时，按「跳过/答错」计入统计，
-    // 使无限换题逃避计分变得有代价（连对清零、正确率下降），但仍允许跳过难题。
-    if (currentAnswer && !questionScored) {
-        questionScored = true;
-        wrongCount++;
-        totalCount++;
-        streakCount = 0;
-        recordAnswer(false);
-        addHistory(`⏭️ 跳过未答: ${currentAnswer.name}`, false);
-        updateScore();
-    }
-
+    // 未提交就换题不计入成绩。
     clearKeyHighlights();
     isAnswered = false;
     lastWrongIndex = null;
@@ -1801,6 +3165,7 @@ function newQuestion() {
 
     lastAnswerIndex = randomIdx;
     currentAnswer = nextAnswer;
+    currentAnswer.velocity = currentVelocityLayer;
 
     document.getElementById('btnReplay').disabled = false;
     document.getElementById('btnShowAnswer').disabled = false;
@@ -1823,11 +3188,7 @@ function newQuestion() {
 function replayCurrentNote() {
     if (!currentAnswer) return;
     cancelReferencePlayback();
-    playNote(currentAnswer.midi);
-    // 不在自由模式下闪烁
-    if (currentMode === 'training' && !isAnswered) {
-        // 不做键盘提示
-    }
+    if (playNote(currentAnswer.midi, 3, false, currentAnswer.velocity)) currentAnswer.replayed = true;
 }
 
 /**
@@ -2052,7 +3413,9 @@ async function playOctaveHint() {
         hint.innerHTML = `<span class="hint-info">🎵 ${description}播放完毕，接下来重播目标音。</span>`;
         run.message = hint.innerHTML;
         await sleep(300);
-        if (referencePlayback === run) playNote(run.midi);
+        if (referencePlayback === run && currentAnswer && playNote(run.midi, 3, false, currentAnswer.velocity)) {
+            currentAnswer.replayed = true;
+        }
     } finally {
         if (referencePlayback === run) {
             clearReferenceKey(run);
@@ -2071,7 +3434,7 @@ function flashKey(index) {
  * 将钢琴键盘平滑滚动到指定音符索引范围的中心位置
  * @param {number[]} noteIndices - ALL_NOTES 索引数组
  */
-function scrollPianoToRange(noteIndices) {
+function scrollPianoToRange(noteIndices, smooth = true) {
     if (!noteIndices || noteIndices.length === 0) return;
     const wrapper = document.querySelector('.piano-wrapper');
     if (!wrapper) return;
@@ -2079,7 +3442,7 @@ function scrollPianoToRange(noteIndices) {
     // 找到范围内最左和最右的琴键元素
     const firstEl = document.querySelector(`[data-index="${noteIndices[0]}"]`);
     const lastEl = document.querySelector(`[data-index="${noteIndices[noteIndices.length - 1]}"]`);
-    if (!firstEl || !lastEl) return;
+    if (!firstEl || !lastEl || !wrapper.clientWidth) return;
 
     // 计算范围的中心位置（相对于钢琴容器）
     const firstLeft = firstEl.offsetLeft;
@@ -2088,7 +3451,7 @@ function scrollPianoToRange(noteIndices) {
 
     // 滚动使范围中心处于可视区域中央
     const targetScroll = rangeCenter - wrapper.clientWidth / 2;
-    wrapper.scrollTo({ left: targetScroll, behavior: 'smooth' });
+    wrapper.scrollTo({ left: targetScroll, behavior: smooth ? 'smooth' : 'instant' });
 }
 
 function onKeyClick(noteIndex) {
@@ -2219,15 +3582,8 @@ function showAnswer() {
     document.getElementById('statusText').textContent = '已显示答案，点击「出题」继续';
 
     addHistory(`💡 揭示答案: ${currentAnswer.name}`, false);
-    // 未作答就直接看答案，本题计为一次错误（每题仅计一次）
-    if (!questionScored) {
-        questionScored = true;
-        totalCount++;
-        wrongCount++;
-        streakCount = 0;
-        recordAnswer(false);
-        updateScore();
-    }
+    // 直接揭晓等同于跳过。之前已实际作答的题目不会重复计分。
+    questionScored = true;
 }
 
 function updateScore() {
@@ -2601,11 +3957,12 @@ function releaseFreeplayKeys() {
 
 // 音准模式快捷键分发（与音感训练统一：A=出题；各动作函数内部自带可用性守卫）
 function handlePitchKey(e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target?.isContentEditable) return;
     if (e.code === 'KeyA') { e.preventDefault(); newPitchQuestion(); return; }
-    if (pitchSubMode === 'direction') {
-        if (e.code === 'KeyS') { e.preventDefault(); replayPitch();                return; } // 重听
-        if (e.code === 'KeyD') { e.preventDefault(); answerPitchDirection('up');   return; } // 偏高
-        if (e.code === 'KeyF') { e.preventDefault(); answerPitchDirection('down'); return; } // 偏低
+    if (pitchSubMode !== 'tuning') {
+        if (e.code === 'KeyS') { e.preventDefault(); replayPitch(); return; }
+        if (e.code === 'KeyD') { e.preventDefault(); answerPitchOption(0); return; }
+        if (e.code === 'KeyF') { e.preventDefault(); answerPitchOption(1); return; }
     } else { // tuning
         if (e.code === 'KeyS') { e.preventDefault(); nudgeTune(-1);       return; } // 调低
         if (e.code === 'KeyD') { e.preventDefault(); nudgeTune(1);        return; } // 调高
@@ -2623,9 +3980,11 @@ document.addEventListener('keydown', (e) => {
         return;
     }
     // 忽略长按产生的自动重复事件（避免连续触发出题、抢占音源等）
-    if (e.repeat) return;
+    if (e.repeat || document.getElementById('gamesMenu')?.open) return;
     const tag = (e.target && e.target.tagName) || '';
 
+    if (currentMode === 'journal' || e.altKey || e.ctrlKey || e.metaKey || e.target?.isContentEditable) return;
+    if (isExtraMode(currentMode)) { handleExtraKey(e); return; }
     if (currentMode === 'melody' || currentMode === 'interval') {
         const melodyMode = currentMode === 'melody';
         if (!e.altKey && !e.ctrlKey && !e.metaKey && !e.target?.isContentEditable &&
@@ -2740,7 +4099,7 @@ function recordAnswer(isCorrect) {
     }
     resultHistory.push(isCorrect ? 1 : 0);
     if (resultHistory.length > 500) resultHistory.shift();
-    saveState();
+    logPractice('training', isCorrect, { replay: currentAnswer?.replayed, velocity:currentAnswer?.velocity });
     drawCurve();
 }
 
@@ -2829,8 +4188,9 @@ function drawCurve() {
 /**
  * 清空所有练习统计
  */
-function resetStats() {
-    if (!confirm('确定要清空所有练习统计（正确率、连对、薄弱音记录、进步曲线和练习记录）吗？')) return;
+function resetStats() { resetPractice('training'); }
+
+function clearTrainingStats() {
     correctCount = 0;
     wrongCount = 0;
     totalCount = 0;
@@ -2843,7 +4203,6 @@ function resetStats() {
     if (list) list.innerHTML = '';
     updateScore();
     drawCurve();
-    saveState();
 }
 
 // ---------- 本地存储 ----------
@@ -2870,8 +4229,6 @@ function loadState() {
 function getProgressState() {
     // 限制历史数组长度，防止 localStorage 膨胀与序列化变慢（曲线只需看趋势）
     if (resultHistory.length > 500) resultHistory = resultHistory.slice(-500);
-    if (pitchJndHistory.length > 500) pitchJndHistory = pitchJndHistory.slice(-500);
-    if (pitchResidualHistory.length > 500) pitchResidualHistory = pitchResidualHistory.slice(-500);
     return {
         version: 2,
         settings: getSettingsSnapshot(),
@@ -2879,22 +4236,18 @@ function getProgressState() {
         noteStats,
         resultHistory,
         melodyBest: melodyRound.best,
-        pitch: {
-            direction: { ...pitchCounters.direction }, tuning: { ...pitchCounters.tuning },
-            legacyCombined: pitchLegacyCombined,
-            minJnd: pitchMinJnd,
-            ladderIdx: pitchLadderIdx, jndHistory: pitchJndHistory,
-            subMode: pitchSubMode,
-            bestResidual: pitchBestResidual, residualHistory: pitchResidualHistory,
-            reversed: pitchReversed, noteStats: pitchNoteStats
-        }
+        practiceLog: getPracticeLog(),
+        pitch: snapshotPitchProgress()
     };
 }
 
 function saveState() {
     try {
         localStorage.setItem(LS_KEY, JSON.stringify(getProgressState()));
-    } catch (e) {}
+    } catch (e) {
+        const notice = document.getElementById('storageNotice');
+        if (notice) notice.hidden = false;
+    }
 }
 
 function applySavedSettings(s) {
@@ -2923,213 +4276,283 @@ function bindSettingsPersistence() {
 // ===================== 音准（微分音）训练模式 =====================
 
 const PITCH_SUBMODE_DESC = {
-    direction: '先播放基准音，再播放目标音，判断目标音相对基准是「偏高」还是「偏低」。难度会随你的表现自动逼近你的听辨极限。',
-    tuning: '同时播放基准音和一个走音的目标音，拖动滑块把目标音「调准」到与基准合一（消除嗡嗡的拍频）。考验你能把音调到多准——残差越小越好，直接对应拉弦/调音的真实功夫。'
+    direction: '第二个音比基准音偏高还是偏低？',
+    same: '两次播放的音高相同吗？',
+    closer: '先听基准音，再听 A 和 B。哪个离基准音更近？',
+    tuning: '把调整音调到与基准音一致'
 };
+const TUNE_PASS = 5;
 
-// 调准练习参数
-const TUNE_PASS = 5;     // 达标线：残差 ≤ 5 音分算达标（约受训耳的听辨极限）
-const TUNE_SCALE = 1.0;  // 滑块每单位对应的音分（step=0.25 → 最细可调 0.25 音分）
+function setPitchText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+}
 
-function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-
-// 切换子模式（偏差方向 / 调准练习）
 function setPitchSubMode(mode, persist = true) {
+    if (!PITCH_MODES.includes(mode)) return;
     pitchSubMode = mode;
-    const title = document.getElementById('pitchModeTitle');
-    if (title) title.textContent = mode === 'tuning' ? '🎼 调准练习' : '🎯 偏差方向';
-    const desc = document.getElementById('pitchSubModeDesc');
-    if (desc) desc.textContent = PITCH_SUBMODE_DESC[mode] || '';
-    const dirEl = document.getElementById('pitchAnsDirection');
-    const tuneEl = document.getElementById('pitchTuning');
-    if (dirEl) dirEl.style.display = (mode === 'direction') ? 'flex' : 'none';
-    if (tuneEl) tuneEl.style.display = (mode === 'tuning') ? 'block' : 'none';
-    // 共享的「重听」按钮仅偏差方向模式用；调准模式有自己的三个试听按钮
-    const sharedReplay = document.getElementById('btnPitchReplay');
-    if (sharedReplay) sharedReplay.style.display = (mode === 'direction') ? 'inline-block' : 'none';
+    const tuning = mode === 'tuning';
+    setPitchText('pitchModeTitle', tuning ? '调准练习' : '微分音听辨');
+    setPitchText('pitchSubModeDesc', PITCH_SUBMODE_DESC[mode]);
+    for (const [id, hidden] of Object.entries({
+        pitchTabs: tuning, pitchAnsDirection: tuning, pitchTuning: !tuning,
+        btnPitchReplay: tuning, pitchIsolated: mode !== 'closer'
+    })) {
+        const el = document.getElementById(id);
+        if (el) el.hidden = hidden;
+    }
+    document.querySelectorAll('[data-pitch-tab]').forEach(btn => {
+        const selected = btn.dataset.pitchTab === mode;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+    });
     resetPitchRound();
     updatePitchStats();
     drawPitchCurve();
     if (persist) saveState();
 }
 
-// 启用/禁用答题控件（含调准滑块）
 function setPitchAnswerEnabled(enabled) {
-    document.querySelectorAll('#pitchAnsDirection .pitch-ans-btn').forEach(b => b.disabled = !enabled);
-    const slider = document.getElementById('pitchTuneSlider');
-    if (slider) slider.disabled = !enabled;
-    ['btnPitchDown', 'btnPitchUp', 'btnPitchRef', 'btnPitchAdjusted', 'btnPitchBoth', 'btnPitchConfirm'].forEach(id => {
+    document.querySelectorAll('#pitchAnsDirection button, #pitchTuning input, #pitchTuning button')
+        .forEach(el => el.disabled = !enabled);
+    // 调准后允许重听结果，不再改变本题。
+    for (const id of ['btnPitchRef', 'btnPitchAdjusted', 'btnPitchBoth']) {
         const el = document.getElementById(id);
-        if (el) el.disabled = !enabled;
-    });
+        if (el) el.disabled = !pitchQuestionActive;
+    }
+    const canReplay = pitchQuestionActive && pitchStimulusTimer === null;
+    const replay = document.getElementById('btnPitchReplay');
+    if (replay) replay.disabled = !canReplay;
+    document.querySelectorAll('#pitchIsolated button').forEach(el => el.disabled = !canReplay);
 }
 
-// 清空当前题状态（不影响累计统计）
+function showPitchChoices(selected = -1, answer = -1) {
+    const reveal = document.getElementById('pitchReveal');
+    if (reveal) reveal.hidden = true;
+    const options = PITCH_OPTIONS[pitchSubMode];
+    if (!options) return;
+    document.querySelectorAll('#pitchAnsDirection button').forEach((el, i) => {
+        const wrong = selected === i && answer !== i;
+        el.querySelector('span').textContent = options[i] + (answer === i ? ' ✓' : wrong ? ' ×' : '');
+        el.classList.toggle('is-correct', answer === i);
+        el.classList.toggle('is-wrong', wrong);
+    });
+    if (answer < 0 || pitchSubMode !== 'closer' || !reveal) return;
+    for (const [key, offset] of [['A', pitchTargetCents], ['B', pitchOtherCents]]) {
+        const line = document.getElementById('pitchLine' + key);
+        line.style.left = (50 + Math.min(offset, 0)) + '%';
+        line.style.width = Math.abs(offset) + '%';
+        line.classList.toggle('negative', offset < 0);
+        setPitchText('pitchValue' + key, (offset > 0 ? '+' : '−') + Math.abs(offset));
+    }
+    reveal.hidden = false;
+}
+
+function pitchFeedback(text, result = '') {
+    const el = document.getElementById('pitchFeedback');
+    if (!el) return;
+    el.className = 'pitch-feedback' + (result ? ' ' + result : '');
+    el.textContent = text;
+}
+
 function resetPitchRound() {
     stopPitchPlayback();
     pitchQuestionActive = false;
     pitchScored = false;
+    pitchReplayed = false;
+    lastPitchQuestionAt = 0;
+    showPitchChoices();
     setPitchAnswerEnabled(false);
-    const replay = document.getElementById('btnPitchReplay');
-    if (replay) replay.disabled = true;
-    const fb = document.getElementById('pitchFeedback');
-    if (fb) { fb.className = 'pitch-feedback'; fb.textContent = '点击「出题」开始 🎧'; }
+    const slider = document.getElementById('pitchTuneSlider');
+    if (slider) {
+        slider.value = 50;
+        slider.setAttribute?.('aria-valuetext', '起点');
+    }
+    setPitchText('pitchAction', '出题');
+    pitchFeedback('点击「出题」开始，听完后可随时重听。');
 }
 
-// 出题（含出题防抖 + 跳过未答计错）
+function makePitchOffsets(mode, difficulty) {
+    const sign = () => Math.random() < .5 ? -1 : 1;
+    if (mode === 'tuning') return [sign() * (15 + Math.floor(Math.random() * 101) / 4), 0];
+    if (mode === 'same' && Math.random() < .5) return [0, 0];
+    if (mode !== 'closer') return [sign() * difficulty, 0];
+    const near = 5 + Math.floor(Math.random() * (46 - difficulty));
+    const a = sign() * near, b = sign() * (near + difficulty);
+    return Math.random() < .5 ? [a, b] : [b, a];
+}
+
 function newPitchQuestion() {
     const now = Date.now();
     if (now - lastPitchQuestionAt < 400) return;
-    lastPitchQuestionAt = now;
-
     const idx = pickWeightedPitchNote();
     if (idx < 0) {
-        document.getElementById('pitchFeedback').textContent =
-            '音准练习需要至少 3 个连续半音键（例如 C4–D4），才能让两个方向和调准滑块都保持在所选音域内。请先扩大主页音域。';
+        pitchFeedback('音准练习需要至少 3 个连续半音键（例如 C4–D4）。请先扩大练习音域。');
         return;
     }
     const nextNote = ALL_NOTES[idx];
     const requestedLayer = getVelocityLayer();
     const { sampleName } = findNearestSample(nextNote.midi);
     if (!loadedLayers.has(requestedLayer)) loadSingleLayer(requestedLayer);
-    if (!getSampleBuffer(sampleName, requestedLayer)) {
-        const message = '这次没有播放音准练习。重试加载后再出题。';
+    // 同一道题所有音使用同一个已解码的采样，避免播放中途切换音色。
+    const layer = [requestedLayer, 'mf', ...VELOCITY_LAYERS].find(l => sampleBuffers[l]?.[sampleName]);
+    if (!layer) {
+        const message = '这次没有播放音准练习。请重试加载后再出题。';
         showAudioIssue(requestedLayer, message);
-        document.getElementById('pitchFeedback').textContent = message;
+        pitchFeedback(message);
         return;
     }
 
-    // 跳过只计入当前练习。
-    const counters = pitchCounters[pitchSubMode];
-    if (pitchQuestionActive && !pitchScored) {
-        counters.total++; counters.wrong++; counters.streak = 0;
-        if (pitchSubMode === 'direction') {
-            pitchJndHistory.push(PITCH_CENTS_LADDER[pitchLadderIdx]);
-            pitchLadderIdx = Math.max(0, pitchLadderIdx - 1);
-            pitchConsecCorrect = 0;
-            recordPitchNote(pitchBaseName, false, null);
-        } else {
-            pitchResidualHistory.push(50);
-            recordPitchNote(pitchBaseName, false, 50);
-        }
-    }
-
+    // 切题不算错，也不改变连对和阶梯。
+    resetPitchRound();
+    lastPitchQuestionAt = now;
     pitchBaseMidi = nextNote.midi;
     pitchBaseName = nextNote.name;
-    // 锁定已解码的采样，避免两音之间刚好完成加载、听到不同的音色。
-    pitchVelocityLayer = [requestedLayer, 'mf', ...VELOCITY_LAYERS]
-        .find(layer => sampleBuffers[layer]?.[sampleName]) || requestedLayer;
-
-    if (pitchSubMode === 'direction') {
-        const stepCents = PITCH_CENTS_LADDER[pitchLadderIdx];
-        const dir = Math.random() < 0.5 ? -1 : 1;
-        pitchTargetCents = dir * stepCents;
-    } else {
-        // 调准练习：随机隐藏"准点"位置，起点故意走音，避免靠滑块视觉居中作弊
-        pitchTrueRaw = 20 + Math.random() * 60;   // 准点在 [20,80]
-        const offsetUnits = (Math.random() < 0.5 ? -1 : 1) * (15 + Math.random() * 25); // 起始偏 15~40
-        const startRaw = Math.round(Math.max(0, Math.min(100, pitchTrueRaw + offsetUnits)) * 4) / 4;
-        const slider = document.getElementById('pitchTuneSlider');
-        if (slider) slider.value = startRaw;
-        pitchTuneCents = (startRaw - pitchTrueRaw) * TUNE_SCALE;
-    }
-
+    pitchVelocityLayer = layer;
+    const track = pitchTracks[pitchSubMode];
+    [pitchTargetCents, pitchOtherCents] = makePitchOffsets(pitchSubMode, track && PITCH_CENTS_LADDER[track.ladderIdx]);
+    pitchTuneCents = pitchTargetCents;
     pitchQuestionActive = true;
-    pitchScored = false;
-    setPitchAnswerEnabled(true);
-    document.getElementById('btnPitchReplay').disabled = false;
-
-    const fb = document.getElementById('pitchFeedback');
-    fb.className = 'pitch-feedback';
-    fb.textContent = pitchSubMode === 'direction'
-        ? '🎧 请判断：目标音比基准音偏高还是偏低？'
-        : '🎧 拖动滑块让两个音「合一」（消除嗡嗡的拍频），调准后点「确认调准」。';
-
-    playPitchStimulus();
+    if (pitchSubMode === 'tuning') {
+        setPitchAnswerEnabled(true);
+        pitchFeedback('听两个音的拍频，调到最融合时确认。');
+        playPitchBoth(false);
+    } else {
+        playPitchStimulus();
+    }
     updatePitchStats();
-    saveState();
 }
 
-function stopPitchNotes() {
+function stopPitchPlayback() {
+    if (pitchStimulusTimer !== null) clearTimeout(pitchStimulusTimer);
+    pitchStimulusTimer = null;
     for (const source of pitchPlayingSources) {
         try { source.stop(); } catch (e) {}
     }
     pitchPlayingSources = [];
 }
 
-function stopPitchPlayback() {
-    if (pitchStimulusTimer !== null) clearTimeout(pitchStimulusTimer);
-    pitchStimulusTimer = null;
-    stopPitchNotes();
-}
-
 function playPitchNote(duration, cents) {
     const played = playNote(pitchBaseMidi, duration, true, pitchVelocityLayer, cents);
-    if (played) pitchPlayingSources.push(played.source);
+    if (!played) {
+        resetPitchRound();
+        pitchFeedback('采样无法播放，请重新加载后再试。本题不计分。', 'wrong');
+        return false;
+    }
+    pitchPlayingSources.push(played.source);
+    return true;
 }
 
-// 播放当前题的声音刺激（出题/重听时用）
+function pitchOffsets() {
+    return pitchSubMode === 'closer' ? [0, pitchTargetCents, pitchOtherCents] : [0, pitchTargetCents];
+}
+
+// 每个音等长。首次必须播完，避免用键盘提前作答；重听不会泄露答案。
 function playPitchStimulus() {
-    if (!pitchQuestionActive || pitchBaseMidi == null) return;
+    if (!pitchQuestionActive || pitchSubMode === 'tuning') return;
     stopPitchPlayback();
-    const cents = pitchSubMode === 'direction' ? pitchTargetCents : pitchTuneCents;
-    playPitchNote(1.3, 0);
-    pitchStimulusTimer = setTimeout(() => {
-        pitchStimulusTimer = null;
-        stopPitchNotes();
-        playPitchNote(1.6, cents);
-    }, 900);
+    const offsets = pitchOffsets();
+    const labels = offsets.length === 3 ? ['基准音', '候选 A', '候选 B'] : ['基准音', '目标音'];
+    function next(index) {
+        stopPitchPlayback();
+        if (index === offsets.length) {
+            setPitchAnswerEnabled(!pitchScored);
+            if (!pitchScored) pitchFeedback('播放完毕，可以作答或重听。');
+            return;
+        }
+        if (!playPitchNote(.95, offsets[index])) return;
+        if (!pitchScored) pitchFeedback('正在播放 ' + labels[index] + ' · ' + (index + 1) + ' / ' + offsets.length);
+        pitchStimulusTimer = setTimeout(() => next(index + 1), 1030);
+        setPitchAnswerEnabled(false);
+    }
+    next(0);
 }
 
 function replayPitch() {
-    if (!pitchQuestionActive) return;
+    if (!pitchQuestionActive || pitchStimulusTimer !== null) return;
+    if (!pitchScored) pitchReplayed = true;
     playPitchStimulus();
 }
 
-// 调准：单独重听基准音
-function playPitchRef() {
-    if (!pitchQuestionActive || pitchBaseMidi == null) return;
+function replayPitchPart(index) {
+    if (pitchSubMode !== 'closer' || !pitchQuestionActive || pitchStimulusTimer !== null) return;
     stopPitchPlayback();
-    playPitchNote(1.8, 0);
-}
-// 调准：单独试听当前调整音
-function playPitchAdjusted() {
-    if (!pitchQuestionActive || pitchBaseMidi == null) return;
-    stopPitchPlayback();
-    playPitchNote(1.8, pitchTuneCents);
-}
-// 调准：两音同时听（判断是否和谐 / 有无拍频）
-function playPitchBoth() {
-    if (!pitchQuestionActive || pitchBaseMidi == null) return;
-    stopPitchPlayback();
-    playPitchNote(2.4, 0);
-    playPitchNote(2.4, pitchTuneCents);
+    if (!pitchScored) pitchReplayed = true;
+    playPitchNote(.95, pitchOffsets()[index]);
 }
 
-// 偏差方向作答
+function playTuneParts(offsets, repeat = true) {
+    if (pitchSubMode !== 'tuning' || !pitchQuestionActive) return;
+    stopPitchPlayback();
+    if (repeat && !pitchScored) pitchReplayed = true;
+    for (const offset of offsets) if (!playPitchNote(offsets.length === 2 ? 2.4 : 1.8, offset)) break;
+}
+
+function playPitchRef() { playTuneParts([0]); }
+function playPitchAdjusted() { playTuneParts([pitchTuneCents]); }
+function playPitchBoth(repeat = true) { playTuneParts([0, pitchTuneCents], repeat); }
+
+function describePitchOffset(n) {
+    return n === 0 ? '与基准相同' : (n > 0 ? '偏高 ' : '偏低 ') + Math.abs(n) + ' 音分';
+}
+
 function answerPitchDirection(dir) {
-    if (!pitchQuestionActive || pitchScored || pitchSubMode !== 'direction') return;
-    const correct = (dir === 'up' && pitchTargetCents > 0) || (dir === 'down' && pitchTargetCents < 0);
-    finishPitchAnswer(correct,
-        `目标音实际偏${pitchTargetCents > 0 ? '高' : '低'} ${Math.abs(pitchTargetCents)} 音分`);
+    if (pitchSubMode === 'direction') answerPitchOption(dir === 'up' ? 0 : 1);
 }
 
-// 调准练习：滑块拖动实时更新目标音分（不自动发声，松手后由 onchange 试听单音）
+function answerPitchOption(selected) {
+    if (!pitchQuestionActive || pitchScored || pitchStimulusTimer !== null || pitchSubMode === 'tuning') return;
+    const mode = pitchSubMode;
+    const track = pitchTracks[mode];
+    const step = PITCH_CENTS_LADDER[track.ladderIdx];
+    const a = pitchTargetCents, b = pitchOtherCents;
+    let answer, detail;
+    const meta = { difficulty: step + ' 音分', replay: pitchReplayed, velocity: pitchVelocityLayer };
+    if (mode === 'closer') {
+        answer = Math.abs(a) < Math.abs(b) ? 0 : 1;
+        meta.side = a * b > 0 ? 'same' : 'opposite';
+        detail = (meta.side === 'same' ? '同侧' : '异侧') + '。A ' + describePitchOffset(a) +
+            '，B ' + describePitchOffset(b) + '，' + (answer ? 'B' : 'A') + ' 离基准近 ' + step + ' 音分。';
+    } else {
+        meta.offset = a;
+        if (mode === 'same') {
+            meta.equal = a === 0;
+            answer = meta.equal ? 0 : 1;
+        } else {
+            answer = a > 0 ? 0 : 1;
+        }
+        detail = '目标音' + describePitchOffset(a) + '。';
+    }
+    const correct = selected === answer;
+    pitchScored = true;
+    if (meta.equal || meta.side === 'same') countPitchResult(pitchGroups[mode], correct);
+    countPitchResult(pitchCounters[mode], correct);
+    advancePitchTrack(mode, correct);
+    recordPitchNote(pitchBaseName, correct, null);
+    pitchFeedback((correct ? '答对了！' : '答错了。') + detail + '基准音 ' + pitchBaseName + '。', correct ? 'correct' : 'wrong');
+    setPitchAnswerEnabled(false);
+    showPitchChoices(selected, answer);
+    updatePitchStats();
+    drawPitchCurve();
+    logPractice(mode, correct, meta);
+}
+
+// 调节量始终以中点为零，初始偏差只保存在题目中。
 function updateTuneFromSlider(raw) {
+    if (!pitchQuestionActive || pitchScored || pitchSubMode !== 'tuning') return;
     const value = Number(raw);
     if (!Number.isFinite(value)) return;
-    pitchTuneCents = (Math.max(0, Math.min(100, value)) - pitchTrueRaw) * TUNE_SCALE;
+    const change = Math.max(0, Math.min(100, value)) - 50;
+    pitchTuneCents = pitchTargetCents + change;
+    document.getElementById('pitchTuneSlider')?.setAttribute?.('aria-valuetext', change + ' 音分');
 }
 
-// 调准练习：按钮微调（deltaCents 为正=调高，负=调低），并试听单音
-function nudgeTune(deltaCents) {
-    if (!pitchQuestionActive || pitchSubMode !== 'tuning') return;
+function nudgeTune(delta) {
+    if (!pitchQuestionActive || pitchScored || pitchSubMode !== 'tuning') return;
     const slider = document.getElementById('pitchTuneSlider');
     if (!slider) return;
-    let raw = parseFloat(slider.value) + deltaCents / TUNE_SCALE;
-    raw = Math.max(0, Math.min(100, raw));
-    slider.value = raw;
-    updateTuneFromSlider(raw);
+    slider.value = Math.max(0, Math.min(100, Number(slider.value) + delta));
+    updateTuneFromSlider(slider.value);
     playPitchAdjusted();
 }
 
@@ -3148,14 +4571,15 @@ function pickWeightedPitchNote() {
 
     const weights = [];
     let sum = 0;
+    const prefix = {direction: 'dir', same: 'same', closer: 'closer', tuning: 'tune'}[pitchSubMode];
     for (let i = lo; i <= hi; i++) {
         const st = pitchNoteStats[ALL_NOTES[i].name];
-        const seen = st ? (pitchSubMode === 'direction' ? st.dirN : st.tuneN) : 0;
+        const seen = st?.[prefix + 'N'] || 0;
         let w;
         if (!seen) {
             w = 2.0;                                     // 没练过的音优先出现，保证覆盖
-        } else if (pitchSubMode === 'direction') {
-            w = 1.0 + (st.dirWrong / st.dirN) * 4.0;     // 错误率越高，权重越大（1~5）
+        } else if (pitchSubMode !== 'tuning') {
+            w = 1.0 + (st[prefix + 'Wrong'] / seen) * 4.0;     // 错误率越高，权重越大（1~5）
         } else {
             const avgResid = st.tuneResid / st.tuneN;
             w = 1.0 + Math.min(1, avgResid / 25) * 4.0;  // 平均残差越大越薄弱（25音分封顶，权重1~5）
@@ -3177,153 +4601,154 @@ function recordPitchNote(name, correct, residual) {
     if (!pitchNoteStats[name]) pitchNoteStats[name] = { dirN: 0, dirWrong: 0, tuneN: 0, tuneResid: 0 };
     const st = pitchNoteStats[name];
     if (residual == null) {
-        st.dirN++;
-        if (!correct) st.dirWrong++;
+        const prefix = pitchSubMode === 'direction' ? 'dir' : pitchSubMode;
+        st[prefix + 'N'] = (st[prefix + 'N'] || 0) + 1;
+        st[prefix + 'Wrong'] = (st[prefix + 'Wrong'] || 0) + Number(!correct);
     } else {
         st.tuneN++;
         st.tuneResid += residual;
     }
 }
 
-// 确认调准，按残差结算
+function countPitchResult(counters, correct) {
+    counters.total++;
+    if (correct) {
+        counters.correct++;
+        counters.streak++;
+    } else {
+        counters.wrong++;
+        counters.streak = 0;
+    }
+}
+
 function confirmTuning() {
     if (!pitchQuestionActive || pitchScored || pitchSubMode !== 'tuning') return;
     pitchScored = true;
     const residual = Math.abs(pitchTuneCents);
-    const counters = pitchCounters.tuning;
-    counters.total++;
-    pitchResidualHistory.push(residual);
-    if (pitchBestResidual == null || residual < pitchBestResidual) pitchBestResidual = residual;
-
     const passed = residual <= TUNE_PASS;
-    if (passed) { counters.correct++; counters.streak++; }
-    else { counters.wrong++; counters.streak = 0; }
+    countPitchResult(pitchCounters.tuning, passed);
+    pitchResidualHistory.push(residual);
+    if (pitchResidualHistory.length > 500) pitchResidualHistory.shift();
+    if (pitchBestResidual == null || residual < pitchBestResidual) pitchBestResidual = residual;
     recordPitchNote(pitchBaseName, passed, residual);
-
-    const dirWord = pitchTuneCents > 0.5 ? '仍偏高' : (pitchTuneCents < -0.5 ? '仍偏低' : '几乎正中');
-    const fb = document.getElementById('pitchFeedback');
-    fb.className = 'pitch-feedback ' + (passed ? 'correct' : 'wrong');
-    fb.textContent = (passed ? '✅ 达标！' : '❌ 还差点，') +
-        `残差 ${residual.toFixed(1)} 音分（${dirWord}），达标线 ≤ ${TUNE_PASS} 音分。基准音：${pitchBaseName}。点「下一题」继续。`;
-
+    const direction = pitchTuneCents > 0 ? '偏高' : pitchTuneCents < 0 ? '偏低' : '已对齐';
+    pitchFeedback((passed ? '达标！' : '继续练习。') + '残差 ' + residual + ' 音分（' + direction +
+        '），基准音 ' + pitchBaseName + '。', passed ? 'correct' : 'wrong');
     setPitchAnswerEnabled(false);
     updatePitchStats();
     drawPitchCurve();
-    saveState();
+    logPractice('tuning', passed, { difficulty: '残差 ≤ 5 音分', replay: pitchReplayed,
+        velocity: pitchVelocityLayer, offset: pitchTuneCents, residual });
 }
 
-// 偏差方向结算：更新统计 + 自适应阶梯（2-down-1-up）
-function finishPitchAnswer(correct, detail) {
-    pitchScored = true;
-    const stepCents = PITCH_CENTS_LADDER[pitchLadderIdx];
-    const counters = pitchCounters.direction;
-    counters.total++;
-    pitchJndHistory.push(stepCents);
-
-    const gateIdx = PITCH_CENTS_LADDER.indexOf(5);   // 5 音分「门槛」档位
-    const lastIdx = PITCH_CENTS_LADDER.length - 1;
-    if (correct) {
-        counters.correct++; counters.streak++;
-        if (pitchMinJnd == null || stepCents < pitchMinJnd) pitchMinJnd = stepCents;
-
-        if (!pitchReversed && pitchLadderIdx < gateIdx) {
-            // 粗搜阶段且仍在 5 音分以上：每答对快速下探 2 档（但不越过 5 音分这道门）
-            pitchLadderIdx = Math.min(gateIdx, pitchLadderIdx + 2);
-            pitchConsecCorrect = 0;
-        } else {
-            // 细搜 / 已到门槛：按「下一档」要求的连对数解锁，越难越苛刻
-            pitchConsecCorrect++;
-            if (pitchLadderIdx < lastIdx) {
-                const nextStep = PITCH_CENTS_LADDER[pitchLadderIdx + 1];
-                // ≥5音分: 连对2次；4音分: 3次；3音分: 4次；2音分: 5次
-                const need = nextStep >= 5 ? 2 : (nextStep === 4 ? 3 : (nextStep === 3 ? 4 : 5));
-                if (pitchConsecCorrect >= need) {
-                    pitchLadderIdx++;
-                    pitchConsecCorrect = 0;
-                }
-            }
-        }
-    } else {
-        counters.wrong++; counters.streak = 0;
-        pitchReversed = true;   // 首次答错 → 进入细搜
-        pitchConsecCorrect = 0;
-        pitchLadderIdx = Math.max(0, pitchLadderIdx - 1);   // 答错 → 降 1 档
+// 曲线记录的是实际出题难度，不能把偶然答对的最低值当作听觉阈值。
+function advancePitchTrack(mode, correct) {
+    const track = pitchTracks[mode];
+    const step = PITCH_CENTS_LADDER[track.ladderIdx];
+    track.jndHistory.push(step);
+    if (track.jndHistory.length > 500) track.jndHistory.shift();
+    const gate = PITCH_CENTS_LADDER.indexOf(5);
+    if (!correct) {
+        track.reversed = true;
+        track.consecutive = 0;
+        track.ladderIdx = Math.max(mode === 'closer' ? 1 : 0, track.ladderIdx - 1);
+        return;
     }
-    recordPitchNote(pitchBaseName, correct, null);
+    track.minJnd = Math.min(track.minJnd ?? step, step);
+    if (!track.reversed && track.ladderIdx < gate) {
+        track.ladderIdx = Math.min(gate, track.ladderIdx + 2);
+        track.consecutive = 0;
+        return;
+    }
+    const next = PITCH_CENTS_LADDER[track.ladderIdx + 1];
+    const need = ({ 4: 3, 3: 4, 2: 5 })[next] ?? 2;
+    if (next && ++track.consecutive >= need) {
+        track.ladderIdx++;
+        track.consecutive = 0;
+    }
+}
 
-    const fb = document.getElementById('pitchFeedback');
-    fb.className = 'pitch-feedback ' + (correct ? 'correct' : 'wrong');
-    fb.textContent = (correct ? '✅ 正确！' : '❌ 不对，') + detail + `（基准音：${pitchBaseName}）。可点「重听」对比，或「下一题」继续。`;
-
-    setPitchAnswerEnabled(false);
-    updatePitchStats();
-    drawPitchCurve();
-    saveState();
+function pitchBreakdown(mode) {
+    const total = pitchCounters[mode];
+    const group = pitchGroups[mode];
+    if (mode === 'same') {
+        return '漏判 ' + (total.wrong - group.wrong) + ' / ' + (total.total - group.total) +
+            '　·　误报 ' + group.wrong + ' / ' + group.total;
+    }
+    if (mode === 'closer') {
+        return '同侧答对 ' + group.correct + ' / ' + group.total + '　·　异侧答对 ' +
+            (total.correct - group.correct) + ' / ' + (total.total - group.total);
+    }
+    if (mode === 'tuning') {
+        const values = pitchResidualHistory.slice(-20).sort((a, b) => a - b);
+        if (!values.length) return '确认调准后查看近期表现';
+        const n = values.length;
+        const median = (values[Math.floor(n / 2)] + values[Math.floor((n - 1) / 2)]) / 2;
+        return '最近 ' + n + ' 题达标 ' + values.filter(x => x <= TUNE_PASS).length +
+            ' 题　·　残差中位数 ' + Number(median.toFixed(2)) + ' 音分';
+    }
+    return '答错退一档，跳过不计分。';
 }
 
 function updatePitchStats() {
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     const { correct, total, streak } = pitchCounters[pitchSubMode];
-    set('pitchStreak', streak);
-    set('pitchTotal', total);
-    set('pitchAccuracy', total > 0 ? Math.round(correct / total * 100) + '%' : '-');
+    setPitchText('pitchStreak', streak);
+    setPitchText('pitchTotal', total);
+    setPitchText('pitchAccuracy', total > 0 ? Math.round(correct / total * 100) + '%' : '-');
+    setPitchText('pitchSubStats', pitchBreakdown(pitchSubMode));
     const archive = document.getElementById('pitchLegacyArchive');
     if (archive) {
         archive.hidden = !pitchLegacyCombined;
         if (pitchLegacyCombined) {
             const { total, correct, wrong, streak } = pitchLegacyCombined;
-            archive.textContent = `旧版合并记录（仅归档，不计入本练习）：共 ${total ?? '–'} 题 · 对 ${correct ?? '–'} · 错 ${wrong ?? '–'} · 迁移时连对 ${streak ?? '–'}。旧版曲线和最佳成绩仍保留在各自练习中。`;
+            archive.textContent = `旧版合并记录（仅归档）共 ${total ?? '–'} 题，正确 ${correct ?? '–'}，错误 ${wrong ?? '–'}，连对 ${streak ?? '–'}。`;
         }
     }
-    if (pitchSubMode === 'direction') {
-        set('pitchStatLabel1', '当前难度');
-        set('pitchStatVal1', PITCH_CENTS_LADDER[pitchLadderIdx] + ' 音分');
-        set('pitchStatLabel2', '最小可辨');
-        set('pitchStatVal2', pitchMinJnd != null ? pitchMinJnd + ' 音分' : '-');
+    const track = pitchTracks[pitchSubMode];
+    const best = track ? track.minJnd : pitchBestResidual;
+    setPitchText('pitchAction', pitchScored ? '下一题' : pitchQuestionActive ? '换一题' : '出题');
+    setPitchText('pitchStatLabel1', track ? (pitchScored ? '下题难度' : '当前难度') : '达标线');
+    setPitchText('pitchStatVal1', (track ? PITCH_CENTS_LADDER[track.ladderIdx] : '≤ ' + TUNE_PASS) + ' 音分');
+    setPitchText('pitchStatLabel2', track ? '历史最小答对值' : '最佳残差');
+    setPitchText('pitchStatVal2', best == null ? '–' : Number(best.toFixed(2)) + ' 音分');
+    setPitchText('pitchAccuracyLabel', track ? '正确率' : '达标率');
+}
+
+function clearPitchStats(mode) {
+    if (!PITCH_MODES.includes(mode)) return;
+    pitchCounters[mode] = emptyPitchCounters();
+    if (mode === 'tuning') {
+        pitchBestResidual = null;
+        pitchResidualHistory = [];
     } else {
-        set('pitchStatLabel1', '达标线');
-        set('pitchStatVal1', '≤ ' + TUNE_PASS + ' 音分');
-        set('pitchStatLabel2', '最佳残差');
-        set('pitchStatVal2', pitchBestResidual != null ? pitchBestResidual.toFixed(1) + ' 音分' : '-');
+        pitchTracks[mode] = emptyPitchTrack(mode);
+        if (pitchGroups[mode]) pitchGroups[mode] = emptyPitchCounters();
+    }
+    for (const [name, st] of Object.entries(pitchNoteStats)) {
+        if (mode === 'direction') { st.dirN = 0; st.dirWrong = 0; }
+        else if (mode === 'tuning') { st.tuneN = 0; st.tuneResid = 0; }
+        else { delete st[mode + 'N']; delete st[mode + 'Wrong']; }
+        if (!st.dirN && !st.tuneN && !st.sameN && !st.closerN) delete pitchNoteStats[name];
+    }
+    if (pitchSubMode === mode) {
+        resetPitchRound();
+        updatePitchStats();
+        drawPitchCurve();
     }
 }
 
 function resetPitchStats() {
-    const isDirection = pitchSubMode === 'direction';
-    const label = isDirection ? '偏差方向' : '调准练习';
-    if (!confirm(`确定要清空「${label}」的统计、练习曲线和成绩吗？另一个练习和旧版归档不会受影响。`)) return;
-    pitchCounters[pitchSubMode] = emptyPitchCounters();
-    if (isDirection) {
-        pitchMinJnd = null; pitchLadderIdx = 0; pitchConsecCorrect = 0; pitchReversed = false;
-        pitchJndHistory = [];
-    } else {
-        pitchBestResidual = null;
-        pitchResidualHistory = [];
-    }
-    for (const [name, st] of Object.entries(pitchNoteStats)) {
-        if (isDirection) { st.dirN = 0; st.dirWrong = 0; }
-        else { st.tuneN = 0; st.tuneResid = 0; }
-        if (!st.dirN && !st.tuneN) delete pitchNoteStats[name];
-    }
-    resetPitchRound();
-    updatePitchStats();
-    drawPitchCurve();
-    saveState();
+    resetPractice(pitchSubMode);
 }
 
-// 成绩曲线（纵轴音分，越低越好）：偏差方向=听辨阈值；调准=残差
 function drawPitchCurve() {
     const canvas = document.getElementById('pitchCurveCanvas');
     if (!canvas) return;
-    const isDir = (pitchSubMode === 'direction');
-    const history = isDir ? pitchJndHistory : pitchResidualHistory;
-    const best = isDir ? pitchMinJnd : pitchBestResidual;
-
-    const titleEl = document.getElementById('pitchCurveTitle');
-    if (titleEl) titleEl.textContent = isDir
-        ? '📉 听辨阈值曲线（数值越低越好，单位：音分）'
-        : '📉 调准残差曲线（数值越低越好，单位：音分）';
-
+    const track = pitchTracks[pitchSubMode];
+    const history = track ? track.jndHistory : pitchResidualHistory;
+    const best = track ? track.minJnd : pitchBestResidual;
+    setPitchText('pitchCurveTitle', track ? '练习难度曲线（音分）' : '调准残差曲线（音分）');
+    if (!canvas.getContext) return;
     const ctx = canvas.getContext('2d');
     const cssW = canvas.clientWidth || 600;
     const cssH = 150;
@@ -3333,19 +4758,19 @@ function drawPitchCurve() {
     const padL = 40, padR = 12, padT = 12, padB = 20;
     ctx.clearRect(0, 0, W, H);
 
-    const maxC = 50;
+    const maxC = !track && history.some(c => c > 50) ? 100 : 50;
     ctx.strokeStyle = 'rgba(255,255,255,0.1)';
-    ctx.fillStyle = '#888';
-    ctx.font = '10px sans-serif';
+    ctx.fillStyle = '#b4c3da';
+    ctx.font = '12px sans-serif';
     ctx.lineWidth = 1;
-    [0, 25, 50].forEach(v => {
+    [0, maxC / 2, maxC].forEach(v => {
         const y = padT + (H - padT - padB) * (v / maxC);
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
         ctx.fillText(v + '\u00A2', 6, y + 3);
     });
 
     if (history.length === 0) {
-        ctx.fillStyle = '#666';
+        ctx.fillStyle = '#b4c3da';
         ctx.fillText('暂无数据，开始答题后生成曲线', padL + 10, H / 2);
         return;
     }
@@ -3369,35 +4794,53 @@ function drawPitchCurve() {
     ctx.beginPath(); ctx.arc(lx, ly, 3, 0, Math.PI * 2); ctx.fill();
     if (best != null) {
         ctx.fillStyle = '#4dd0e1';
-        const bestStr = Number.isInteger(best) ? best : best.toFixed(1);
-        ctx.fillText('最佳 ' + bestStr + '\u00A2', padL + 6, padT + 10);
+        const bestStr = Number(best.toFixed(2));
+        ctx.fillText((track ? '历史最小答对值 ' : '最佳残差 ') + bestStr + '\u00A2', padL + 6, padT + 10);
     }
 }
 
-// 旧版的命中率和连对混合了两种练习，不能从已截断的曲线反推。
+// 方向和调准保持旧备份字段，两个新模式各保存自己的计数、细分和阶梯。
+function snapshotPitchProgress() {
+    const pack = mode => ({
+        counters: { ...pitchCounters[mode] }, group: { ...pitchGroups[mode] }, ...pitchTracks[mode]
+    });
+    return {
+        direction: { ...pitchCounters.direction }, tuning: { ...pitchCounters.tuning },
+        same: pack('same'), closer: pack('closer'), ...pitchTracks.direction,
+        legacyCombined: pitchLegacyCombined, subMode: pitchSubMode,
+        bestResidual: pitchBestResidual, residualHistory: pitchResidualHistory, noteStats: pitchNoteStats
+    };
+}
+
 function restorePitchProgress(p) {
-    const withDefaults = counters => ({ ...emptyPitchCounters(), ...counters });
-    pitchCounters.direction = withDefaults(p.direction);
-    pitchCounters.tuning = withDefaults(p.tuning);
-    const onlyCounters = counters => Object.fromEntries(['correct', 'wrong', 'total', 'streak']
-        .filter(key => Object.hasOwn(counters, key)).map(key => [key, counters[key]]));
-    const oldCounts = onlyCounters(p);
+    const counters = data => ({ ...emptyPitchCounters(), ...data });
+    pitchCounters.direction = counters(p.direction);
+    pitchCounters.tuning = counters(p.tuning);
+    const onlyCounters = data => Object.fromEntries(['correct', 'wrong', 'total', 'streak']
+        .filter(key => Object.hasOwn(data, key)).map(key => [key, data[key]]));
+    const legacy = onlyCounters(p);
     pitchLegacyCombined = p.legacyCombined
         ? onlyCounters(p.legacyCombined)
-        : Object.values(oldCounts).some(n => n > 0) ? oldCounts : null;
-    pitchMinJnd = p.minJnd ?? null;
-    pitchLadderIdx = p.ladderIdx ?? 0;
-    pitchJndHistory = p.jndHistory ?? [];
-    if (p.subMode) pitchSubMode = p.subMode;
+        : Object.values(legacy).some(n => n > 0) ? legacy : null;
+    for (const mode of Object.keys(pitchTracks)) {
+        const data = mode === 'direction' ? p : p[mode];
+        const track = emptyPitchTrack(mode);
+        for (const key of Object.keys(track)) track[key] = data?.[key] ?? track[key];
+        pitchTracks[mode] = track;
+        if (mode !== 'direction') {
+            pitchCounters[mode] = counters(data?.counters);
+            pitchGroups[mode] = counters(data?.group);
+        }
+    }
+    pitchSubMode = p.subMode || 'direction';
     pitchBestResidual = p.bestResidual ?? null;
     pitchResidualHistory = p.residualHistory ?? [];
-    pitchReversed = !!p.reversed;
     pitchNoteStats = p.noteStats ?? {};
 }
 
 // ===================== 练习记录 导出 / 导入 =====================
 
-const PROGRESS_KEYS = ['settings', 'stats', 'noteStats', 'resultHistory', 'pitch', 'melodyBest'];
+const PROGRESS_KEYS = ['settings', 'stats', 'noteStats', 'resultHistory', 'pitch', 'melodyBest', 'practiceLog'];
 const PROGRESS_MAX_SIZE = 1024 * 1024; // 正常导出即使包含满 500 条历史曲线也远小于此上限
 
 function parseProgress(raw) {
@@ -3416,6 +4859,7 @@ function parseProgress(raw) {
     if (!isRecord(obj) || !PROGRESS_KEYS.some(key => Object.hasOwn(obj, key)) ||
         (obj.version !== undefined && obj.version !== 1 && obj.version !== 2)) invalid();
     if (obj.melodyBest !== undefined && (obj.version !== 2 || !isValidMelodyBest(obj.melodyBest))) invalid();
+    if (obj.practiceLog !== undefined && (obj.version !== 2 || !validPracticeLog(obj.practiceLog))) invalid();
     if (obj.settings !== undefined) {
         if (!isRecord(obj.settings) || !SETTING_IDS.every(id => {
             const value = obj.settings[id];
@@ -3432,20 +4876,29 @@ function parseProgress(raw) {
         const p = obj.pitch;
         const validCounters = x => isRecord(x) && ['correct', 'wrong', 'total', 'streak'].every(key => count(x[key])) &&
             x.correct + x.wrong === x.total && x.streak <= x.correct;
-        if (!isRecord(p) || !fields(p, ['correct', 'wrong', 'total', 'streak'], count) ||
+        const validTrack = (x, floor) => isRecord(x) &&
+            (x.minJnd == null || cents(x.minJnd)) &&
+            (x.ladderIdx === undefined || (count(x.ladderIdx) && x.ladderIdx >= floor && x.ladderIdx < PITCH_CENTS_LADDER.length)) &&
+            (x.consecutive === undefined || (count(x.consecutive) && x.consecutive < 5)) &&
+            (x.reversed === undefined || typeof x.reversed === 'boolean') &&
+            (x.jndHistory === undefined || history(x.jndHistory, cents));
+        const validNewPitch = (x, floor) => x === undefined || (validTrack(x, floor) &&
+            validCounters(x.counters) && validCounters(x.group) &&
+            x.group.correct <= x.counters.correct && x.group.wrong <= x.counters.wrong);
+        if (!validTrack(p, 0) || !fields(p, ['correct', 'wrong', 'total', 'streak'], count) ||
             ((p.direction !== undefined || p.tuning !== undefined) &&
                 (obj.version !== 2 || !validCounters(p.direction) || !validCounters(p.tuning))) ||
+            !validNewPitch(p.same, 0) || !validNewPitch(p.closer, 1) ||
             (p.legacyCombined !== undefined && p.legacyCombined !== null &&
                 (obj.version !== 2 || !isRecord(p.legacyCombined) ||
                     !fields(p.legacyCombined, ['correct', 'wrong', 'total', 'streak'], count))) ||
-            !fields(p, ['minJnd', 'bestResidual'], v => v === null || cents(v)) ||
-            (p.ladderIdx !== undefined && (!count(p.ladderIdx) || p.ladderIdx >= PITCH_CENTS_LADDER.length)) ||
-            (p.subMode !== undefined && !['direction', 'tuning'].includes(p.subMode)) ||
-            (p.reversed !== undefined && typeof p.reversed !== 'boolean') ||
-            (p.jndHistory !== undefined && !history(p.jndHistory, cents)) ||
+            (p.bestResidual != null && !cents(p.bestResidual)) ||
+            (p.subMode !== undefined && !PITCH_MODES.includes(p.subMode)) ||
             (p.residualHistory !== undefined && !history(p.residualHistory, cents)) ||
-            (p.noteStats !== undefined && !noteMap(p.noteStats,
-                v => count(v.dirN) && count(v.dirWrong) && count(v.tuneN) && cents(v.tuneResid)))) invalid();
+            (p.noteStats !== undefined && !noteMap(p.noteStats, v =>
+                count(v.dirN) && count(v.dirWrong) && count(v.tuneN) && cents(v.tuneResid) &&
+                ['same', 'closer'].every(k => (v[k+'N'] === undefined && v[k+'Wrong'] === undefined) ||
+                    (count(v[k+'N']) && count(v[k+'Wrong']) && v[k+'Wrong'] <= v[k+'N']))))) invalid();
     }
     return obj;
 }
@@ -3487,7 +4940,7 @@ function importProgress(input) {
         const melodyNotice = obj.melodyBest === undefined
             ? '旧备份不含听音接龙最佳轮数，会保留当前纪录。'
             : '听音接龙最佳轮数将以备份为准。';
-        if (!confirm('导入会覆盖当前音感和音准练习记录及设置。' + melodyNotice + '确定要继续吗？')) return;
+        if (!confirm('导入将替换当前练习记录和设置，建议先备份。' + melodyNotice + '确定要继续吗？')) return;
         // 旧备份没有最佳轮数时，把当前值放进同一份记录，避免两个存储键出现半更新。
         if (obj.melodyBest === undefined) {
             obj.version = 2;
@@ -3666,6 +5119,7 @@ function advanceMelody() {
         renderMelody();
         return;
     }
+    melodyRound.replay = false;
     if (melodyRound.phase === 'round-won') {
         appendMelodyNote();
     } else if (['idle', 'lost', 'won'].includes(melodyRound.phase)) {
@@ -3705,12 +5159,21 @@ function chooseMelodyNote(note) {
         }
         melodyRound.phase = melodyRound.sequence.length === MELODY_MAX_LENGTH ? 'won' : 'round-won';
     }
+    if (melodyRound.phase !== 'answering') {
+        logPractice('melody', melodyRound.phase !== 'lost', {
+            difficulty: melodyRound.sequence.length + ' 音', replay: melodyRound.replay,
+            velocity: VELOCITY_LAYERS.includes('mf') ? 'mf' : VELOCITY_LAYERS[0]
+        });
+    }
     renderMelody();
 }
 
 function updateGamesMenu(mode, submode) {
     const details = document.getElementById('gamesMenu');
     const summary = document.getElementById('gamesMenuToggle');
+    if (mode === 'sort') mode = 'melody';
+    if (mode === 'deviation') mode = 'interval';
+    if (mode === 'pitch' && submode !== 'tuning') submode = 'direction';
     let currentGame = false;
     details.querySelectorAll('[data-game-mode]').forEach(button => {
         if (button.dataset.gameMode === mode && (!button.dataset.pitchSubmode || button.dataset.pitchSubmode === submode)) {
@@ -3766,7 +5229,10 @@ function setupMelody(backupBest) {
     restoreMelodyBest(backupBest);
     document.getElementById('melodyAdvance').addEventListener('click', advanceMelody);
     document.getElementById('melodyReplay').addEventListener('click', () => {
-        if (['answering', 'interrupted'].includes(melodyRound.phase)) listenToMelody();
+        if (['answering', 'interrupted'].includes(melodyRound.phase)) {
+            if (melodyRound.phase === 'answering') melodyRound.replay = true;
+            listenToMelody();
+        }
     });
     document.querySelectorAll('#melodyKeys button').forEach(button => {
         button.addEventListener('click', () => chooseMelodyNote(Number(button.dataset.melodyNote)));
@@ -3876,6 +5342,7 @@ async function listenToInterval() {
         return;
     }
     if (!intervalRound.question || intervalRound.playing || currentMode !== 'interval') return;
+    if (intervalRound.heard) intervalRound.question.replay = true;
     const token = ++intervalRound.token;
     intervalRound.playing = true;
     intervalRound.failedPlayback = false;
@@ -3942,7 +5409,13 @@ function answerInterval(index) {
     const selected = intervalRound.question.choices[index];
     if (selected === undefined) return;
     intervalRound.selected = selected;
-    if (selected === intervalRound.question.distance) ++intervalRound.score;
+    const correct = selected === intervalRound.question.distance;
+    if (correct) ++intervalRound.score;
+    logPractice('interval', correct, {
+        difficulty: intervalRound.index <= 3 ? '基础 · 上行' : '进阶 · 双向',
+        replay: intervalRound.question.replay,
+        velocity: VELOCITY_LAYERS.includes('mf') ? 'mf' : VELOCITY_LAYERS[0]
+    });
     renderInterval();
 }
 
@@ -3959,6 +5432,7 @@ function setupInterval() {
 
 async function init() {
     const saved = loadState();
+    restorePracticeLog(saved.practiceLog);
     setupGamesMenu();
     setupMelody(saved.melodyBest);
     setupInterval();
@@ -3972,6 +5446,7 @@ async function init() {
 
     // 恢复本地保存的设置与统计数据
     applySavedSettings(saved.settings);
+    scrollPianoToRange([lowNoteIndex, highNoteIndex], false);
     if (saved.stats) {
         correctCount = saved.stats.correctCount || 0;
         wrongCount = saved.stats.wrongCount || 0;
@@ -3988,8 +5463,6 @@ async function init() {
     window.addEventListener('resize', drawCurve);
     // 初始化音准模式 UI
     setPitchSubMode(pitchSubMode, false);
-    updatePitchStats();
-    drawPitchCurve();
     window.addEventListener('resize', drawPitchCurve);
 
     // 用户交互时初始化/恢复 AudioContext（浏览器自动播放策略）

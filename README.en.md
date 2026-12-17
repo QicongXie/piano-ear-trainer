@@ -5,8 +5,7 @@
   <b>English</b>
 </p>
 
-A web-based piano ear-training tool built on the real Salamander Grand Piano samples. Beyond regular **single-note ear training**, it features dedicated **intonation training** — learning to hear and tune the microtones that fall *between* the piano keys. This is especially useful for players of fretless / continuous-pitch instruments such as violin or erhu who need to polish their intonation.
-
+Train note recognition, fine pitch discrimination, tuning and melodic intonation with Salamander Grand Piano samples. In 1.1, practice at your own pace, replay questions and follow your progress without a separate exam. The interface is in Simplified Chinese.
 
 ## 🌐 Live Demo
 
@@ -14,50 +13,42 @@ No installation needed — open and play (static build on GitHub Pages):
 
 **👉 https://qicongxie.github.io/piano-ear-trainer/**
 
+This guide covers the 1.1 source. The live site updates only after deployment from the publishing branch.
+
 ## 📸 Screenshots
 
 ### Practice and exercise menu
 
 ![Ear-training interface and mini-games menu](docs/screenshot-desktop-practice.jpg)
 
-## ✨ Features
+## ✨ Practice in 1.1
 
-Ear Training and Free Play are in the main navigation; Pitch Direction, Tuning, Melody Memory, and Interval Challenge are listed directly in the ear-training mini-games menu. The app includes live stats, progress curves, record export/import, and mobile support. Backups include the Melody Memory best round count. Importing a backup without that field preserves the best score on the current device.
+Use the top bar for **Ear Training, Free Play, Mini-games and My Records**. Set the range in Ear Training (A0 to C8, default C4 to A6). Games ask you to widen a range that is too narrow. Free Play always offers all 88 keys.
 
-Pitch Direction and Tuning track accuracy, streaks, and attempts separately and can be reset independently. Combined totals are archived separately and do not count toward either exercise. Each exercise keeps its own curve and best result.
+**Ear Training** plays a note for you to identify on the keyboard. Choose no reference, a chromatic or diatonic scale, a context window, the tonic, a standard A or an interval. Wrong answers can show direction, distance or no hint. Choose fixed or random velocity across six layers, focus on weak notes and view cumulative accuracy.
 
-The home-screen range applies to every exercise and mini-game, but not Free Play. If an exercise cannot fit in the selected range, it asks you to widen the range instead of playing outside it.
+### Mini-games
 
-### 🎶 Melody Memory
+| Menu | Activities |
+|---|---|
+| 微分音听辨 · Fine pitch | **Higher or Lower** asks about the second note. In **Same or Different**, about half the pairs are identical. Track misses and false alarms separately. **Which Is Closer?** plays a reference, A and B. Pick the closer note and compare results for candidates on the same or opposite sides of the reference. |
+| 调准练习 · Tuning | The slider starts in the middle. The target starts 15 to 40 cents sharp or flat. Play the notes separately or together to hear beats. Adjust in 0.25-cent steps or use the 1-cent buttons. Finish within 5 cents to meet the goal. |
+| 音高记忆 · Pitch memory | **Melody Memory** grows from three to eight notes. Reproduce the sequence using up to five keys. **Pitch Sort** asks you to order three to five cards from low to high by dragging or selecting and using arrows. Choose distinct keys or small shifts of one key. |
+| 音程训练 · Intervals | **Interval Challenge** has five questions. The first three ascend and the last two may descend. **Interval Intonation** plays an ascending or descending perfect fourth, fifth or octave. Judge the second note relative to its target as flat, in tune or sharp. |
+| 旋律找错 · Melody check | Pick the single mistuned note in a phrase of 5 to 12 notes, or choose “全准” if all are in tune. Play a reference first or listen blind. Set speed and deviation, then review the answer and replay. |
 
-Open Melody Memory from the ear-training mini-games menu. Listen to a piano phrase, then reproduce it with up to five note buttons, depending on your selected range. Clear a round to add one note, starting at three and ending at eight. Replay as often as you like; your best round count is saved in this browser separately from your other practice stats.
+### Fine pitch scoring
 
-### 🎼 Interval Challenge
+One semitone equals 100 cents. Each fine pitch activity tracks difficulty, accuracy and streak independently. Listen before answering, replay freely and skip an unanswered question without losing a streak or difficulty level.
 
-Listen to two piano notes and identify their interval over five questions. The first three intervals ascend; the last two may descend. Replay any question and see the note names, semitone count, and an explanation after answering.
+- Higher or Lower and Same or Different start at 50 cents. Which Is Closer starts at 40 cents. Its difficulty is the gap between the two absolute distances from the reference. If A is 25 cents flat and B is 15 cents sharp, B is closer by 10 cents.
+- Before your first miss, each correct answer advances two levels down to a limit of 5 cents. After that, two consecutive correct answers usually advance one level. Entering the 4-, 3- and 2-cent levels requires streaks of 3, 4 and 5 respectively. A miss moves you back one level. The smallest correct difference records a single past success.
 
-### 🎵 Ear Training (single-note recognition)
+### My Records
 
-- **Custom range**: set any low/high boundary between A0–C8.
-- **Reference modes**: none (pure listening), full chromatic scale, diatonic scale, context window, tonic only, standard A (A4=440Hz), interval reference.
-- **Hints**: direction (higher/lower) / interval distance / none; wrong keys are annotated with direction & distance.
-- **Velocity**: fixed or random, across 6 layers (pp / p / mp / mf / f / ff).
-- **Smart questions**: weak-note first — questions are weighted by each note's historical error rate.
-- **Live stats**: correct, wrong, total, streak (with best), accuracy.
-- **Progress curve**: cumulative accuracy over time.
-
-### 🎯 Intonation Training (microtones / "between the keys") — the highlight
-
-Detunes the real piano samples by exact **cents** (1 semitone = 100 cents) to train pitch acuity beyond equal temperament. Two sub-modes:
-
-- **Deviation direction**: hear the reference note then the target, decide whether the target is **higher / lower**.
-  - Adaptive staircase: starts at 50 cents, **descends quickly** while you're correct, then switches to a **fine search** after your first miss to converge on your discrimination limit.
-  - Reaches down to **2 cents** (well beyond typical human limits); the sub-5-cent tiers require **more consecutive correct answers to unlock** (3 / 4 / 5).
-- **Tuning practice**: a detuned target note is played against the reference; drag the slider to tune it into unison.
-  - Scored by **residual error (cents)**, pass line ≤ 5 cents; the "in-tune" slider position is randomly hidden each round to prevent visual cheating.
-  - Independent auditions: replay reference / preview adjusted note / play both together (to hear beats & consonance).
-- **Weak-region weighting** (optional, on by default): weights questions by each region's history (error rate / average residual) to focus on your weak spots.
-- **Score curves**: discrimination-threshold curve / tuning-residual curve — lower is better, with your best marked.
+- **Six-axis profile** uses single notes, Higher or Lower, Tuning, Melody Memory, Interval Intonation and Melody Check. It shows tuning goal rates and answer accuracy for the other tasks. Sessions accumulate across days under matching conditions. Early results show raw counts. A radar chart appears at 20 questions on every axis. At 40 on each, it compares the latest 20 with the previous 20. Each question contributes to at most one axis.
+- **History** filters by activity and practice conditions. Compare first-listen and replayed answers. Only the first submission counts. Each activity retains its latest 320 detailed entries and cumulative totals. You can reset an activity separately.
+- **Backup** exports or imports JSON. Export first as importing replaces local settings and scores. Older scores without individual question details stay with their original exercises. Combined legacy scores remain archived. If the backup omits the Melody Memory best round count, the local record is retained.
 
 ### 🎹 Free Play
 
@@ -65,23 +56,22 @@ A virtual 88-key piano playable by mouse, touch, or computer keyboard. The compu
 
 On a phone, open Free Play and turn it sideways. The keyboard expands automatically on touch devices in shorter landscape layouts; in portrait you can also tap the expand button. Swipe or use the arrows to scroll an octave at a time. Scrolling moves the view without changing the pitch of the computer keyboard mapping. Use Exit to return to the regular view; it stays closed until you rotate again.
 
-### 🧰 General
-
-- **Real piano timbre**: high-quality Salamander Grand Piano V3 samples, velocity-layered and lazy-loaded.
-- **Persistence + export/import**: all settings, stats, weak-note distribution and progress curves are saved in the browser; export to JSON and import on another computer to keep your targeted practice.
-- **Mobile-friendly**: responsive layout (the piano scrolls horizontally on phones).
-- **Keyboard shortcuts**: press `A` for a new question in Ear Training or Intonation. See the other modes below.
+Piano samples load on demand by velocity layer. If a sample fails to load, use the retry button before continuing.
 
 ## ⌨️ Keyboard Shortcuts
 
 | Mode | Keys |
 |---|---|
 | Ear Training | `A` new · `S` replay · `D` play reference · `F` reveal answer |
-| Intonation · Direction | `A` new · `S` replay · `D` higher · `F` lower |
-| Intonation · Tuning | `A` new · `S` tune down · `D` tune up · `F` confirm · `Z` replay reference · `X` preview adjusted · `C` play both |
+| Fine pitch · Higher or Lower | `A` new · `S` replay · `D` higher · `F` lower |
+| Fine pitch · Same or Different | `A` new · `S` replay · `D` same · `F` different |
+| Fine pitch · Which Is Closer? | `A` new · `S` replay · `D` choose A · `F` choose B |
+| Tuning | `A` new · `S` tune down · `D` tune up · `F` confirm · `Z` replay reference · `X` preview adjusted · `C` play both |
 | Free Play | Lower range: `Z X C V B N M , . /` (white), `S D G H J L ;` (black). Upper: `Q W E R T Y U I O P` (white), `2 3 4 6 7 9 0` (black). Shift range with `[` / `]`. |
 | Melody Memory | `1`–`5` play the corresponding note |
 | Interval Challenge | `1`–`4` select an answer |
+| Interval Intonation and Melody Check | `A` new · `S` replay · `1`–`9` choose by displayed position. Use on-screen buttons for later positions. |
+| Pitch Sort | `A` new · number keys audition and select by current position · `←` / `→` move · press the on-screen confirm button |
 
 ## 🚀 Local Setup
 
@@ -94,6 +84,17 @@ python3 -m http.server 7860 --bind 127.0.0.1 --directory docs
 ```
 
 GitHub Pages serves the same front end and MP3 samples from `docs/`; no Flask or audio conversion is needed. The online and local versions store progress separately. Export and import a JSON backup when switching addresses, ports, browsers, or devices.
+
+### Create a single offline file
+
+With Node.js installed, run these commands from the repository root. Replace `/path` with an existing output directory. Keep the output separate from `docs/index.html`.
+
+```bash
+node build-docs.js
+node scripts/standalone.cjs /path/ear-offline.html
+```
+
+Open the resulting file directly in a browser. It embeds all 180 MP3s from `docs/samples/` (30 sampled notes across six velocity layers). Personal records travel separately via JSON. Some browsers restrict storage for local files.
 
 ### Local Flask build
 
@@ -162,23 +163,29 @@ If the port is already in use, the script exits without stopping the other proce
 
 ## 🛠️ Development & Static Deployment
 
-**Only `templates/index.html` (the Flask template) is hand-maintained.** The `docs/index.html` used by GitHub Pages / EdgeOne is a **static build artifact** generated by `build-docs.js` (it hardcodes the config placeholders and rewrites sample paths to relative). **Do not edit `docs/index.html` by hand.**
+Edit `templates/index.html` and the HTML, CSS and JS fragments in `templates/practice/`. Flask loads them via Jinja. For static builds, `scripts/template.cjs` expands the same includes and the build sets defaults and relative sample paths. Regenerate `docs/index.html` from these sources.
 
-### Generate the static build
+### Build and test
 
 ```bash
-node build-docs.js   # generate docs/index.html from templates/index.html
+node build-docs.js
+node --test tests/*.test.cjs
 ```
 
-### Auto-sync (install the git hook once)
+Regular builds use the checked-in samples and calibration table. If you replace the audio in `docs/samples/`, install NumPy and ffmpeg and optionally remeasure the fundamental pitch offsets per velocity layer. These commands update `templates/practice/calibration.js` and rebuild the static page.
 
-With the pre-commit hook installed, any commit touching `templates/index.html` regenerates `docs/index.html` and stages it automatically:
+```bash
+python3 scripts/calibrate.py
+node build-docs.js
+```
+
+### Optional Git hook
+
+If staged changes touch `templates/`, `scripts/template.cjs` or `build-docs.js`, the pre-commit hook rebuilds the static page from working-tree files and stages it. If you already use a local hook, merge the two instead of overwriting it.
 
 ```bash
 cp scripts/git-hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 ```
-
-> The audio samples in `docs/samples/` are not managed by the script and are always kept in the repo.
 
 ### Deploy to GitHub Pages
 
@@ -192,7 +199,7 @@ Since `docs/index.html` is committed as a finished artifact, deploy it as a stat
 2. Build settings: leave the **build command empty**, set the **output/root directory to `docs`**, framework preset **None / Static**;
 3. Access via the default domain, or bind your own (custom domains in mainland China require ICP filing).
 
-> After changing `templates/index.html`, regenerate and commit `docs/index.html` first (the pre-commit hook does this automatically); EdgeOne redeploys on the next push.
+> After changing `templates/`, regenerate and commit `docs/index.html` first (the pre-commit hook does this automatically); EdgeOne redeploys on the next push.
 
 ## 📁 Project Structure
 
@@ -204,10 +211,15 @@ piano-ear-trainer/
 ├── run.sh                  # start script (nohup background)
 ├── setup.sh                # one-step setup (LFS pull + extract + preprocess)
 ├── scripts/
+│   ├── template.cjs        # expand shared includes for static builds and tests
+│   ├── standalone.cjs      # generate an offline HTML file with audio
+│   ├── calibrate.py        # refresh piano pitch offsets
 │   └── git-hooks/
 │       └── pre-commit      # git hook that rebuilds docs/index.html on commit
+├── tests/                  # Node.js tests
 ├── templates/
-│   └── index.html          # frontend (local Flask version; the only hand-edited source)
+│   ├── index.html          # main page and Flask template
+│   └── practice/           # navigation, game, calibration and history fragments
 ├── docs/                   # GitHub Pages / EdgeOne static build (samples + screenshots)
 │   ├── index.html          # [generated] built from templates by build-docs.js
 │   ├── samples/            # audio samples for the static site

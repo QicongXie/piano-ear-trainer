@@ -1,0 +1,116 @@
+        <section id="extraPanel" class="practice-shell" aria-labelledby="extraTitle" hidden>
+            <div class="extra-heading">
+                <h2 id="extraTitle"></h2>
+                <span id="extraRange"></span>
+            </div>
+            <div id="extraDetectTabs" class="practice-tabs" role="group" aria-label="找错方式" hidden>
+                <button type="button" data-detect="compare">对照找错</button>
+                <button type="button" data-detect="blind">盲听找错</button>
+            </div>
+            <div id="extraSettings">
+                <div data-extra-mode="deviation" hidden>
+                    <label>方向
+                        <select id="extraDirection">
+                            <option value="up">上行</option>
+                            <option value="down">下行</option>
+                        </select>
+                    </label>
+                    <label>音程
+                        <select id="extraInterval">
+                            <option value="5">纯四度</option>
+                            <option value="7" selected>纯五度</option>
+                            <option value="12">纯八度</option>
+                        </select>
+                    </label>
+                    <label>偏差档
+                        <select id="extraDeviation">
+                            <option value="50">50 音分</option>
+                            <option value="40">40 音分</option>
+                            <option value="30">30 音分</option>
+                            <option value="25">25 音分</option>
+                            <option value="20" selected>20 音分</option>
+                            <option value="15">15 音分</option>
+                            <option value="10">10 音分</option>
+                            <option value="5">5 音分</option>
+                        </select>
+                    </label>
+                </div>
+                <div data-extra-mode="sort" hidden>
+                    <label>数量
+                        <select id="extraCount">
+                            <option value="3">3 张</option>
+                            <option value="4" selected>4 张</option>
+                            <option value="5">5 张</option>
+                        </select>
+                    </label>
+                    <label>音高范围
+                        <select id="extraGap">
+                            <option value="0">不同琴键</option>
+                            <option value="30">同一琴键 · 至少 30 音分</option>
+                            <option value="20">同一琴键 · 至少 20 音分</option>
+                            <option value="15" selected>同一琴键 · 至少 15 音分</option>
+                            <option value="10">同一琴键 · 至少 10 音分</option>
+                            <option value="5">同一琴键 · 至少 5 音分</option>
+                        </select>
+                    </label>
+                </div>
+                <div data-extra-mode="detect" hidden>
+                    <select id="extraDetectMode" aria-label="找错方式" hidden>
+                        <option value="compare">对照</option>
+                        <option value="blind">盲听</option>
+                    </select>
+                    <label>长度
+                        <select id="extraLength">
+                            <option value="5">5 音</option>
+                            <option value="6">6 音</option>
+                            <option value="7">7 音</option>
+                            <option value="8">8 音</option>
+                            <option value="9">9 音</option>
+                            <option value="10">10 音</option>
+                            <option value="11">11 音</option>
+                            <option value="12">12 音</option>
+                        </select>
+                    </label>
+                    <label>速度
+                        <select id="extraSpeed">
+                            <option value="760">慢速</option>
+                            <option value="550" selected>中速</option>
+                            <option value="380">快速</option>
+                        </select>
+                    </label>
+                    <label>偏差档
+                        <select id="extraDrift">
+                            <option value="50">50 音分</option>
+                            <option value="40">40 音分</option>
+                            <option value="30">30 音分</option>
+                            <option value="25" selected>25 音分</option>
+                            <option value="20">20 音分</option>
+                            <option value="15">15 音分</option>
+                            <option value="10">10 音分</option>
+                            <option value="5">5 音分</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <div id="extraStage">
+                <p id="extraPrompt"></p>
+                <div id="extraListen" hidden>
+                    <button type="button" id="extraReference">▶ 标准句</button>
+                    <button type="button" id="extraReplay" class="secondary">▶ 重听</button>
+                    <button type="button" id="extraStop">停止</button>
+                </div>
+                <div id="extraChart" hidden></div>
+                <div id="extraAnswers" role="group" aria-label="选择答案"></div>
+                <div id="extraArrange" hidden>
+                    <button type="button" id="extraLeft">← 左移</button>
+                    <button type="button" id="extraRight">右移 →</button>
+                    <button type="button" id="extraSubmit" class="primary">确认顺序</button>
+                </div>
+                <div id="extraFeedback" role="status"></div>
+            </div>
+            <div class="extra-footer">
+                <div id="extraStats"></div>
+                <button type="button" id="extraNext" class="primary" aria-keyshortcuts="A">开始练习</button>
+            </div>
+            <button type="button" id="extraReset">重置此项记录</button>
+        </section>

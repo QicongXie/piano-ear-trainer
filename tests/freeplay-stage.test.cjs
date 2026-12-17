@@ -1,9 +1,8 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
-const html = readFileSync(require('node:path').join(__dirname, '../templates/index.html'), 'utf8');
+const html = require('../scripts/template.cjs')(process.env.PIANO_TEMPLATE);
 const script = html.split('<script>').at(-1).split('</script>')[0]
     .replace('{{ velocity_layers | tojson }}', '["mf"]').replace(/\binit\(\);\s*$/, '');
 
